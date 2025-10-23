@@ -1,4 +1,4 @@
-import chefImage from "@/assets/chef-maxim.jpg";
+import chefImage from "@/assets/chef-maxim-real.jpg";
 
 const ChefSection = () => {
   return (
