@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, LogOut } from "lucide-react";
+import { Loader2, LogOut, Download } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
 
 interface Reservation {
@@ -115,6 +115,40 @@ const AdminDashboard = () => {
     navigate("/admin");
   };
 
+  const exportToCSV = () => {
+    const headers = ["Nombre", "Email", "Teléfono", "Fecha", "Hora", "Personas", "Mensaje", "Estado"];
+    const rows = reservations.map(r => [
+      r.name,
+      r.email,
+      r.phone,
+      new Date(r.date).toLocaleDateString("es-ES"),
+      r.time,
+      r.guests.toString(),
+      r.message || "",
+      r.status === "pending" ? "Pendiente" : r.status === "confirmed" ? "Confirmada" : "Cancelada"
+    ]);
+
+    const csvContent = [
+      headers.join(","),
+      ...rows.map(row => row.map(cell => `"${cell}"`).join(","))
+    ].join("\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    link.setAttribute("href", url);
+    link.setAttribute("download", `reservas_${new Date().toISOString().split('T')[0]}.csv`);
+    link.style.visibility = "hidden";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    toast({
+      title: "CSV exportado",
+      description: "Las reservas se han exportado correctamente.",
+    });
+  };
+
   if (!session || isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -127,8 +161,14 @@ const AdminDashboard = () => {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-serif font-bold text-accent">GALIA - Administration</h1>
+          <h1 className="text-2xl font-serif font-bold text-primary">GALIA - Administration</h1>
           <div className="flex items-center gap-4">
+            <Button variant="outline" onClick={() => navigate("/admin/menu")}>
+              Menú
+            </Button>
+            <Button variant="outline" onClick={() => navigate("/admin/gallery")}>
+              Galería
+            </Button>
             <Button variant="outline" onClick={() => navigate("/")}>
               Retour au site
             </Button>
@@ -141,11 +181,17 @@ const AdminDashboard = () => {
       </header>
 
       <main className="container mx-auto px-4 py-8">
-        <div className="mb-6">
-          <h2 className="text-3xl font-semibold text-foreground mb-2">Réservations</h2>
-          <p className="text-muted-foreground">
-            {reservations.length} réservation{reservations.length !== 1 ? "s" : ""} au total
-          </p>
+        <div className="mb-6 flex items-center justify-between">
+          <div>
+            <h2 className="text-3xl font-semibold text-foreground mb-2">Réservations</h2>
+            <p className="text-muted-foreground">
+              {reservations.length} réservation{reservations.length !== 1 ? "s" : ""} au total
+            </p>
+          </div>
+          <Button onClick={exportToCSV} variant="outline">
+            <Download className="w-4 h-4 mr-2" />
+            Exportar CSV
+          </Button>
         </div>
 
         {reservations.length === 0 ? (

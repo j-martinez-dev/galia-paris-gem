@@ -1,29 +1,40 @@
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+interface MenuItem {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+}
+
 const MenuSection = () => {
-  const starters = [
-    { name: "Tartare de saumon", description: "Avocat, citron vert, coriandre", price: "18€" },
-    { name: "Foie gras maison", description: "Chutney de figues, pain brioché", price: "22€" },
-    { name: "Carpaccio de bœuf", description: "Parmesan, roquette, pignons", price: "16€" },
-  ];
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
 
-  const mains = [
-    { name: "Filet de bar", description: "Légumes de saison, beurre blanc", price: "32€" },
-    { name: "Magret de canard", description: "Purée de patate douce, jus au miel", price: "28€" },
-    { name: "Risotto aux truffes", description: "Champignons sauvages, parmesan", price: "26€" },
-  ];
+  useEffect(() => {
+    const fetchMenuItems = async () => {
+      const { data } = await supabase
+        .from("menu_items")
+        .select("*")
+        .eq("is_available", true)
+        .order("category")
+        .order("display_order");
 
-  const desserts = [
-    { name: "Tarte au citron meringuée", description: "Sablé breton, meringue italienne", price: "12€" },
-    { name: "Fondant au chocolat", description: "Cœur coulant, glace vanille", price: "11€" },
-    { name: "Crème brûlée", description: "Vanille de Madagascar", price: "10€" },
-  ];
+      if (data) {
+        setMenuItems(data);
+      }
+    };
 
-  const drinks = [
-    { name: "Vins français sélectionnés", description: "Bordeaux, Bourgogne, Champagne", price: "8-15€" },
-    { name: "Cocktails signature", description: "Créations du bar", price: "14€" },
-    { name: "Digestifs", description: "Cognac, Armagnac, Liqueurs", price: "10-18€" },
-  ];
+    fetchMenuItems();
+  }, []);
 
-  const MenuCategory = ({ title, items }: { title: string; items: typeof starters }) => (
+  const starters = menuItems.filter(item => item.category === 'starter');
+  const mains = menuItems.filter(item => item.category === 'main');
+  const desserts = menuItems.filter(item => item.category === 'dessert');
+  const drinks = menuItems.filter(item => item.category === 'drink');
+
+  const MenuCategory = ({ title, items }: { title: string; items: MenuItem[] }) => (
     <div className="mb-12">
       <h3 className="text-3xl font-serif font-bold text-primary mb-10 text-center">
         {title}
@@ -33,7 +44,7 @@ const MenuSection = () => {
           <div key={index} className="border-b border-border pb-6 last:border-0">
             <div className="flex justify-between items-start mb-2">
               <h4 className="text-xl font-semibold text-foreground">{item.name}</h4>
-              <span className="text-xl font-semibold text-accent ml-4">{item.price}</span>
+              <span className="text-xl font-semibold text-accent ml-4">{item.price.toFixed(2)}€</span>
             </div>
             <p className="text-muted-foreground text-base">{item.description}</p>
           </div>

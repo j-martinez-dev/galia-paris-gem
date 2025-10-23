@@ -1,13 +1,31 @@
-import dish1 from "@/assets/dish-1.jpg";
-import dish2 from "@/assets/dish-2.jpg";
-import dish3 from "@/assets/dish-3.jpg";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+interface GalleryImage {
+  id: string;
+  title: string;
+  image_url: string;
+}
 
 const Gallery = () => {
-  const images = [
-    { src: dish1, alt: "Plat signature du Restaurant Galia" },
-    { src: dish2, alt: "Dessert gastronomique" },
-    { src: dish3, alt: "Accord mets et vins" },
-  ];
+  const [images, setImages] = useState<GalleryImage[]>([]);
+
+  useEffect(() => {
+    const fetchImages = async () => {
+      const { data } = await supabase
+        .from("gallery_images")
+        .select("*")
+        .eq("is_visible", true)
+        .order("display_order")
+        .limit(6);
+
+      if (data) {
+        setImages(data);
+      }
+    };
+
+    fetchImages();
+  }, []);
 
   return (
     <section id="gallery" className="py-32 bg-card">
@@ -23,13 +41,13 @@ const Gallery = () => {
               className="relative aspect-square overflow-hidden rounded-lg group cursor-pointer shadow-lg"
             >
               <img
-                src={image.src}
-                alt={image.alt}
+                src={image.image_url}
+                alt={image.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-primary/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                 <p className="text-card text-lg font-semibold px-4 text-center">
-                  {image.alt}
+                  {image.title}
                 </p>
               </div>
             </div>
