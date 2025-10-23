@@ -1,32 +1,40 @@
-import { Award, Star, Users } from "lucide-react";
+import { Award, Star, Users, Trophy } from "lucide-react";
 
 const Distinctions = () => {
   const awards = [
     {
+      icon: Trophy,
+      title: "Top 20 Restaurants de París",
+      description: "Clasificado entre los 20 mejores restaurantes de París (2016)",
+    },
+    {
       icon: Star,
-      title: "Cuisine Bistronomique",
-      description: "Une approche moderne de la gastronomie française",
+      title: "Distinction Gault & Millau",
+      description: "Reconocido por la prestigiosa guía gastronómica francesa",
     },
     {
       icon: Award,
-      title: "Produits Frais & Raffinés",
-      description: "Sélection rigoureuse des meilleurs producteurs",
+      title: "Maître Restaurateur",
+      description: "Título otorgado por el Estado francés que garantiza la excelencia culinaria",
     },
     {
       icon: Users,
-      title: "Expérience Culinaire Unique",
-      description: "Une fusion franco-sud-américaine exceptionnelle",
+      title: "Miembro Euro-Toques",
+      description: "Parte de la asociación europea de chefs comprometidos con la calidad",
     },
   ];
 
   return (
     <section id="distinctions" className="py-32 bg-background">
       <div className="container mx-auto px-4">
-        <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-20 text-primary">
-          Excellence
+        <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-8 text-primary">
+          Distinciones & Premios
         </h2>
+        <p className="text-center text-muted-foreground mb-20 max-w-2xl mx-auto text-lg">
+          Reconocimientos que avalan nuestra excelencia gastronómica
+        </p>
 
-        <div className="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 max-w-6xl mx-auto">
           {awards.map((award, index) => (
             <div
               key={index}
@@ -43,9 +51,9 @@ const Distinctions = () => {
 
         <div className="mt-20 text-center max-w-3xl mx-auto">
           <p className="text-lg text-foreground/80 leading-relaxed">
-            Depuis 2015, le Restaurant Galia s'est imposé comme une référence de la 
-            gastronomie parisienne, proposant une cuisine créative qui mêle tradition 
-            et innovation, dans un cadre élégant et chaleureux.
+            Desde 2015, el Restaurant Galia se ha consolidado como referencia de la gastronomía 
+            parisiana, destacando por su cocina innovadora que fusiona la tradición francesa 
+            con las raíces sudamericanas del Chef Maxim Godigna.
           </p>
         </div>
       </div>
