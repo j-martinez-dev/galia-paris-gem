@@ -54,11 +54,6 @@ const Navigation = () => {
             >
               Réserver
             </button>
-            <Link to="/admin">
-              <Button variant="outline" size="sm">
-                Admin
-              </Button>
-            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -103,11 +98,6 @@ const Navigation = () => {
             >
               Réserver
             </button>
-            <Link to="/admin" onClick={() => setIsOpen(false)}>
-              <Button variant="outline" size="sm" className="w-full">
-                Admin
-              </Button>
-            </Link>
           </div>
         )}
       </div>
