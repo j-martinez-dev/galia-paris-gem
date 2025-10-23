@@ -1,0 +1,212 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Loader2, LogOut } from "lucide-react";
+import { Session } from "@supabase/supabase-js";
+
+interface Reservation {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  date: string;
+  time: string;
+  guests: number;
+  message: string | null;
+  status: string;
+  created_at: string;
+}
+
+const AdminDashboard = () => {
+  const [session, setSession] = useState<Session | null>(null);
+  const [reservations, setReservations] = useState<Reservation[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setSession(session);
+        if (!session) {
+          navigate("/admin");
+        }
+      }
+    );
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      if (!session) {
+        navigate("/admin");
+      } else {
+        fetchReservations();
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [navigate]);
+
+  const fetchReservations = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("reservations")
+        .select("*")
+        .order("date", { ascending: true })
+        .order("time", { ascending: true });
+
+      if (error) throw error;
+      setReservations(data || []);
+    } catch (error) {
+      console.error("Erreur lors du chargement des réservations:", error);
+      toast({
+        title: "Erreur",
+        description: "Impossible de charger les réservations.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const updateReservationStatus = async (id: string, status: string) => {
+    try {
+      const { error } = await supabase
+        .from("reservations")
+        .update({ status })
+        .eq("id", id);
+
+      if (error) throw error;
+
+      toast({
+        title: "Statut mis à jour",
+        description: "Le statut de la réservation a été modifié.",
+      });
+
+      fetchReservations();
+    } catch (error) {
+      console.error("Erreur lors de la mise à jour:", error);
+      toast({
+        title: "Erreur",
+        description: "Impossible de mettre à jour le statut.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    navigate("/admin");
+  };
+
+  if (!session || isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-8 h-8 animate-spin text-accent" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-border bg-card">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <h1 className="text-2xl font-serif font-bold text-accent">GALIA - Administration</h1>
+          <div className="flex items-center gap-4">
+            <Button variant="outline" onClick={() => navigate("/")}>
+              Retour au site
+            </Button>
+            <Button variant="outline" onClick={handleLogout}>
+              <LogOut className="w-4 h-4 mr-2" />
+              Déconnexion
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-8">
+        <div className="mb-6">
+          <h2 className="text-3xl font-semibold text-foreground mb-2">Réservations</h2>
+          <p className="text-muted-foreground">
+            {reservations.length} réservation{reservations.length !== 1 ? "s" : ""} au total
+          </p>
+        </div>
+
+        {reservations.length === 0 ? (
+          <div className="text-center py-12 bg-card rounded-lg border border-border">
+            <p className="text-muted-foreground text-lg">Aucune réservation pour le moment.</p>
+          </div>
+        ) : (
+          <div className="bg-card rounded-lg border border-border overflow-hidden">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Heure</TableHead>
+                  <TableHead>Nom</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Téléphone</TableHead>
+                  <TableHead>Personnes</TableHead>
+                  <TableHead>Message</TableHead>
+                  <TableHead>Statut</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {reservations.map((reservation) => (
+                  <TableRow key={reservation.id}>
+                    <TableCell>
+                      {new Date(reservation.date).toLocaleDateString("fr-FR")}
+                    </TableCell>
+                    <TableCell>{reservation.time}</TableCell>
+                    <TableCell className="font-medium">{reservation.name}</TableCell>
+                    <TableCell>{reservation.email}</TableCell>
+                    <TableCell>{reservation.phone}</TableCell>
+                    <TableCell>{reservation.guests}</TableCell>
+                    <TableCell className="max-w-xs truncate">
+                      {reservation.message || "-"}
+                    </TableCell>
+                    <TableCell>
+                      <Select
+                        value={reservation.status}
+                        onValueChange={(value) =>
+                          updateReservationStatus(reservation.id, value)
+                        }
+                      >
+                        <SelectTrigger className="w-32">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="pending">En attente</SelectItem>
+                          <SelectItem value="confirmed">Confirmée</SelectItem>
+                          <SelectItem value="cancelled">Annulée</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default AdminDashboard;
