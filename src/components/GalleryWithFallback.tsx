@@ -28,7 +28,12 @@ const GalleryWithFallback = () => {
         .order("display_order");
 
       if (data && data.length > 0) {
-        setImages(data);
+        // Filter out invalid URLs (those starting with /src/assets/ which are dev paths)
+        const validImages = data.filter(img => !img.image_url.startsWith('/src/assets/'));
+        
+        if (validImages.length > 0) {
+          setImages(validImages);
+        }
       }
     };
 
