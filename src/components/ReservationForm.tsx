@@ -5,6 +5,7 @@ import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useTranslation } from "react-i18next";
 import {
   Form,
   FormControl,
@@ -25,12 +26,12 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 const reservationSchema = z.object({
-  name: z.string().min(2, "Le nom doit contenir au moins 2 caractères").max(100),
-  email: z.string().email("Email invalide").max(255),
-  phone: z.string().min(10, "Numéro de téléphone invalide").max(20),
-  date: z.string().min(1, "La date est requise"),
-  time: z.string().min(1, "L'heure est requise"),
-  guests: z.string().min(1, "Le nombre de personnes est requis"),
+  name: z.string().min(2).max(100),
+  email: z.string().email().max(255),
+  phone: z.string().min(10).max(20),
+  date: z.string().min(1),
+  time: z.string().min(1),
+  guests: z.string().min(1),
   message: z.string().max(1000).optional(),
 });
 
@@ -39,6 +40,7 @@ type ReservationFormData = z.infer<typeof reservationSchema>;
 const ReservationForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const form = useForm<ReservationFormData>({
     resolver: zodResolver(reservationSchema),
@@ -95,7 +97,7 @@ const ReservationForm = () => {
     <section id="reservations" className="py-32 bg-background">
       <div className="container mx-auto px-4">
         <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-6 text-primary">
-          Réservation
+          {t("reservation.title")}
         </h2>
         <p className="text-center text-muted-foreground mb-20 max-w-2xl mx-auto text-lg">
           Réservez votre table pour une expérience gastronomique inoubliable
@@ -112,9 +114,9 @@ const ReservationForm = () => {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nom complet</FormLabel>
+                    <FormLabel>{t("reservation.name")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Votre nom" {...field} />
+                      <Input placeholder={t("reservation.name")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -126,9 +128,9 @@ const ReservationForm = () => {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t("reservation.email")}</FormLabel>
                     <FormControl>
-                      <Input type="email" placeholder="votre@email.com" {...field} />
+                      <Input type="email" placeholder={t("reservation.email")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -140,9 +142,9 @@ const ReservationForm = () => {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Téléphone</FormLabel>
+                    <FormLabel>{t("reservation.phone")}</FormLabel>
                     <FormControl>
-                      <Input type="tel" placeholder="+33 6 12 34 56 78" {...field} />
+                      <Input type="tel" placeholder={t("reservation.phone")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -154,17 +156,17 @@ const ReservationForm = () => {
                 name="guests"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nombre de personnes</FormLabel>
+                    <FormLabel>{t("reservation.guests")}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Choisir" />
+                          <SelectValue placeholder={t("reservation.guests")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
                           <SelectItem key={num} value={num.toString()}>
-                            {num} {num === 1 ? "personne" : "personnes"}
+                            {num}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -179,7 +181,7 @@ const ReservationForm = () => {
                 name="date"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Date</FormLabel>
+                    <FormLabel>{t("reservation.date")}</FormLabel>
                     <FormControl>
                       <Input type="date" {...field} />
                     </FormControl>
@@ -193,11 +195,11 @@ const ReservationForm = () => {
                 name="time"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Heure</FormLabel>
+                    <FormLabel>{t("reservation.time")}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Choisir l'heure" />
+                          <SelectValue placeholder={t("reservation.time")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -219,10 +221,10 @@ const ReservationForm = () => {
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Message (optionnel)</FormLabel>
+                  <FormLabel>{t("reservation.message")}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Allergies, préférences, occasion spéciale..."
+                      placeholder={t("reservation.message")}
                       className="resize-none"
                       {...field}
                     />
@@ -241,10 +243,10 @@ const ReservationForm = () => {
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Envoi en cours...
+                  {t("reservation.submitting")}
                 </>
               ) : (
-                "Réserver"
+                t("reservation.submit")
               )}
             </Button>
           </form>

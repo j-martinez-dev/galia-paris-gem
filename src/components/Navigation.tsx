@@ -1,10 +1,22 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { t, i18n } = useTranslation();
+
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+  };
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -28,32 +40,51 @@ const Navigation = () => {
               onClick={() => scrollToSection("chef")}
               className="text-foreground hover:text-accent transition-colors"
             >
-              Le Chef
+              {t("nav.chef")}
             </button>
             <button
               onClick={() => scrollToSection("menu")}
               className="text-foreground hover:text-accent transition-colors"
             >
-              Menu
+              {t("nav.menu")}
             </button>
             <button
               onClick={() => scrollToSection("distinctions")}
               className="text-foreground hover:text-accent transition-colors"
             >
-              Distinctions
+              {t("nav.distinctions")}
             </button>
             <button
               onClick={() => scrollToSection("gallery")}
               className="text-foreground hover:text-accent transition-colors"
             >
-              Galerie
+              {t("nav.gallery")}
             </button>
             <button
               onClick={() => scrollToSection("reservations")}
               className="text-foreground hover:text-accent transition-colors"
             >
-              Réserver
+              {t("nav.reserve")}
             </button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm">
+                  <Globe className="w-4 h-4 mr-2" />
+                  {i18n.language.toUpperCase()}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem onClick={() => changeLanguage("es")}>
+                  Español
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => changeLanguage("en")}>
+                  English
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => changeLanguage("fr")}>
+                  Français
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
           {/* Mobile Menu Button */}
@@ -72,32 +103,53 @@ const Navigation = () => {
               onClick={() => scrollToSection("chef")}
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
             >
-              Le Chef
+              {t("nav.chef")}
             </button>
             <button
               onClick={() => scrollToSection("menu")}
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
             >
-              Menu
+              {t("nav.menu")}
             </button>
             <button
               onClick={() => scrollToSection("distinctions")}
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
             >
-              Distinctions
+              {t("nav.distinctions")}
             </button>
             <button
               onClick={() => scrollToSection("gallery")}
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
             >
-              Galerie
+              {t("nav.gallery")}
             </button>
             <button
               onClick={() => scrollToSection("reservations")}
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
             >
-              Réserver
+              {t("nav.reserve")}
             </button>
+            <div className="pt-4 border-t border-border">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" className="w-full">
+                    <Globe className="w-4 h-4 mr-2" />
+                    {i18n.language.toUpperCase()}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem onClick={() => changeLanguage("es")}>
+                    Español
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => changeLanguage("en")}>
+                    English
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => changeLanguage("fr")}>
+                    Français
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
           </div>
         )}
       </div>

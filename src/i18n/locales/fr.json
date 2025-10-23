@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "chef": "Le Chef",
+    "menu": "Menu",
+    "distinctions": "Distinctions",
+    "gallery": "Galerie",
+    "reserve": "Réserver"
+  },
+  "hero": {
+    "title": "Galia",
+    "subtitle": "Haute cuisine française aux racines sud-américaines",
+    "cta": "Réserver une table"
+  },
+  "chef": {
+    "title": "Le Chef",
+    "subtitle": "Maxim Godigna",
+    "description": "Chef exécutif et propriétaire du Restaurant Galia, Maxim Godigna fusionne la tradition culinaire française avec les saveurs vibrantes d'Amérique du Sud. Avec plus de 20 ans d'expérience dans des restaurants prestigieux, sa cuisine reflète une passion pour les ingrédients frais et les techniques raffinées."
+  },
+  "menu": {
+    "title": "Notre Menu",
+    "starter": "Entrées",
+    "main": "Plats Principaux",
+    "dessert": "Desserts",
+    "drink": "Boissons"
+  },
+  "distinctions": {
+    "title": "Distinctions & Récompenses",
+    "subtitle": "Reconnaissances qui attestent de notre excellence gastronomique",
+    "top20": "Top 20 Restaurants de Paris",
+    "top20Desc": "Classé parmi les 20 meilleurs restaurants de Paris (2016)",
+    "gaultMillau": "Distinction Gault & Millau",
+    "gaultMillauDesc": "Reconnu par le prestigieux guide gastronomique français",
+    "maitre": "Maître Restaurateur",
+    "maitreDesc": "Titre décerné par l'État français garantissant l'excellence culinaire",
+    "euroToques": "Membre Euro-Toques",
+    "euroToquesDesc": "Membre de l'association européenne de chefs engagés pour la qualité",
+    "gastro": "Reconnaissance Gastronomique",
+    "gastroDesc": "Distinction pour l'excellence en haute cuisine française",
+    "footer": "Depuis 2015, le Restaurant Galia s'est imposé comme une référence de la gastronomie parisienne, se distinguant par sa cuisine innovante qui fusionne la tradition française avec les racines sud-américaines du Chef Maxim Godigna."
+  },
+  "gallery": {
+    "title": "Galerie"
+  },
+  "reservation": {
+    "title": "Réserver une Table",
+    "name": "Nom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "date": "Date",
+    "time": "Heure",
+    "guests": "Nombre de convives",
+    "message": "Message (optionnel)",
+    "submit": "Confirmer la Réservation",
+    "submitting": "Envoi en cours..."
+  },
+  "footer": {
+    "address": "123 Rue de la Gastronomie, 75001 Paris, France",
+    "phone": "Téléphone",
+    "email": "Email",
+    "hours": "Horaires d'Ouverture",
+    "lunch": "Déjeuner : 12h00 - 14h30",
+    "dinner": "Dîner : 19h00 - 22h30",
+    "closed": "Fermé les dimanches et lundis",
+    "rights": "Tous droits réservés."
+  }
+}

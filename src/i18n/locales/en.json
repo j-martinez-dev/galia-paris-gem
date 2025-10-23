@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "chef": "The Chef",
+    "menu": "Menu",
+    "distinctions": "Awards",
+    "gallery": "Gallery",
+    "reserve": "Reserve"
+  },
+  "hero": {
+    "title": "Galia",
+    "subtitle": "French haute cuisine with South American roots",
+    "cta": "Book a table"
+  },
+  "chef": {
+    "title": "The Chef",
+    "subtitle": "Maxim Godigna",
+    "description": "Executive chef and owner of Restaurant Galia, Maxim Godigna blends French culinary tradition with the vibrant flavors of South America. With over 20 years of experience in prestigious restaurants, his cuisine reflects a passion for fresh ingredients and refined techniques."
+  },
+  "menu": {
+    "title": "Our Menu",
+    "starter": "Starters",
+    "main": "Main Courses",
+    "dessert": "Desserts",
+    "drink": "Drinks"
+  },
+  "distinctions": {
+    "title": "Awards & Distinctions",
+    "subtitle": "Recognition that validates our gastronomic excellence",
+    "top20": "Top 20 Restaurants in Paris",
+    "top20Desc": "Ranked among the 20 best restaurants in Paris (2016)",
+    "gaultMillau": "Gault & Millau Distinction",
+    "gaultMillauDesc": "Recognized by the prestigious French gastronomic guide",
+    "maitre": "Maître Restaurateur",
+    "maitreDesc": "Title awarded by the French State guaranteeing culinary excellence",
+    "euroToques": "Euro-Toques Member",
+    "euroToquesDesc": "Part of the European association of chefs committed to quality",
+    "gastro": "Gastronomic Recognition",
+    "gastroDesc": "Distinction for excellence in French haute cuisine",
+    "footer": "Since 2015, Restaurant Galia has established itself as a reference in Parisian gastronomy, standing out for its innovative cuisine that fuses French tradition with Chef Maxim Godigna's South American roots."
+  },
+  "gallery": {
+    "title": "Gallery"
+  },
+  "reservation": {
+    "title": "Book a Table",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "date": "Date",
+    "time": "Time",
+    "guests": "Number of guests",
+    "message": "Message (optional)",
+    "submit": "Confirm Reservation",
+    "submitting": "Sending..."
+  },
+  "footer": {
+    "address": "123 Rue de la Gastronomie, 75001 Paris, France",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Opening Hours",
+    "lunch": "Lunch: 12:00 PM - 2:30 PM",
+    "dinner": "Dinner: 7:00 PM - 10:30 PM",
+    "closed": "Closed on Sundays and Mondays",
+    "rights": "All rights reserved."
+  }
+}

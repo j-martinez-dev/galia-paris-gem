@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useTranslation } from "react-i18next";
 
 interface MenuItem {
   id: string;
@@ -11,6 +12,7 @@ interface MenuItem {
 
 const MenuSection = () => {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const fetchMenuItems = async () => {
@@ -57,17 +59,17 @@ const MenuSection = () => {
     <section id="menu" className="py-32 bg-card">
       <div className="container mx-auto px-4">
         <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-6 text-primary">
-          Notre Menu
+          {t("menu.title")}
         </h2>
         <p className="text-center text-muted-foreground mb-20 max-w-2xl mx-auto text-lg">
           Une carte hebdomadaire inspirée par les saisons et la créativité du chef
         </p>
 
         <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          <MenuCategory title="Entrées" items={starters} />
-          <MenuCategory title="Plats" items={mains} />
-          <MenuCategory title="Desserts" items={desserts} />
-          <MenuCategory title="Boissons" items={drinks} />
+          <MenuCategory title={t("menu.starter")} items={starters} />
+          <MenuCategory title={t("menu.main")} items={mains} />
+          <MenuCategory title={t("menu.dessert")} items={desserts} />
+          <MenuCategory title={t("menu.drink")} items={drinks} />
         </div>
       </div>
     </section>

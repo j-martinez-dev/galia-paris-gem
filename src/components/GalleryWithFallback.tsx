@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useTranslation } from "react-i18next";
 import dish1 from "@/assets/dish-1.jpg";
 import dish2 from "@/assets/dish-2.jpg";
 import dish3 from "@/assets/dish-3.jpg";
@@ -18,6 +19,7 @@ const defaultImages = [
 
 const GalleryWithFallback = () => {
   const [images, setImages] = useState<GalleryImage[]>(defaultImages);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const fetchImages = async () => {
@@ -28,7 +30,6 @@ const GalleryWithFallback = () => {
         .order("display_order");
 
       if (data && data.length > 0) {
-        // Filter out invalid URLs (those starting with /src/assets/ which are dev paths)
         const validImages = data.filter(img => !img.image_url.startsWith('/src/assets/'));
         
         if (validImages.length > 0) {
@@ -44,7 +45,7 @@ const GalleryWithFallback = () => {
     <section id="gallery" className="py-32 bg-card">
       <div className="container mx-auto px-4">
         <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-20 text-primary">
-          Galerie
+          {t("gallery.title")}
         </h2>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
