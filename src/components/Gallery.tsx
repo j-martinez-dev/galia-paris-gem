@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { seedGalleryImages } from "@/utils/seedGallery";
 
 interface GalleryImage {
   id: string;
@@ -12,6 +13,8 @@ const Gallery = () => {
 
   useEffect(() => {
     const fetchImages = async () => {
+      await seedGalleryImages();
+      
       const { data } = await supabase
         .from("gallery_images")
         .select("*")
