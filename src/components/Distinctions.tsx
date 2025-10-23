@@ -1,20 +1,22 @@
-import { Award, Star, Users, Trophy } from "lucide-react";
+import { Users } from "lucide-react";
 import award1 from "@/assets/award1.png";
+import award2 from "@/assets/award2.png";
+import award3 from "@/assets/award3.png";
 
 const Distinctions = () => {
   const awards = [
     {
-      icon: Trophy,
+      image: award1,
       title: "Top 20 Restaurants de París",
       description: "Clasificado entre los 20 mejores restaurantes de París (2016)",
     },
     {
-      icon: Star,
+      image: award2,
       title: "Distinction Gault & Millau",
       description: "Reconocido por la prestigiosa guía gastronómica francesa",
     },
     {
-      image: award1,
+      image: award3,
       title: "Maître Restaurateur",
       description: "Título otorgado por el Estado francés que garantiza la excelencia culinaria",
     },
