@@ -49,10 +49,16 @@ export type Database = {
           category: string
           created_at: string
           description: string
+          description_en: string
+          description_es: string
+          description_fr: string
           display_order: number
           id: string
           is_available: boolean
           name: string
+          name_en: string
+          name_es: string
+          name_fr: string
           price: number
           updated_at: string
         }
@@ -60,10 +66,16 @@ export type Database = {
           category: string
           created_at?: string
           description: string
+          description_en: string
+          description_es: string
+          description_fr: string
           display_order?: number
           id?: string
           is_available?: boolean
           name: string
+          name_en: string
+          name_es: string
+          name_fr: string
           price: number
           updated_at?: string
         }
@@ -71,10 +83,16 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string
+          description_en?: string
+          description_es?: string
+          description_fr?: string
           display_order?: number
           id?: string
           is_available?: boolean
           name?: string
+          name_en?: string
+          name_es?: string
+          name_fr?: string
           price?: number
           updated_at?: string
         }

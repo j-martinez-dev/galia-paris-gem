@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
   SelectContent,
@@ -34,6 +35,12 @@ interface MenuItem {
   id: string;
   name: string;
   description: string;
+  name_es: string;
+  name_en: string;
+  name_fr: string;
+  description_es: string;
+  description_en: string;
+  description_fr: string;
   price: number;
   category: string;
   is_available: boolean;
@@ -47,8 +54,12 @@ const AdminMenu = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
   const [formData, setFormData] = useState({
-    name: "",
-    description: "",
+    name_es: "",
+    name_en: "",
+    name_fr: "",
+    description_es: "",
+    description_en: "",
+    description_fr: "",
     price: "",
     category: "starter",
     is_available: true,
@@ -102,14 +113,21 @@ const AdminMenu = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     try {
       const itemData = {
-        name: formData.name,
-        description: formData.description,
+        name: formData.name_es,
+        description: formData.description_es,
+        name_es: formData.name_es,
+        name_en: formData.name_en,
+        name_fr: formData.name_fr,
+        description_es: formData.description_es,
+        description_en: formData.description_en,
+        description_fr: formData.description_fr,
         price: parseFloat(formData.price),
         category: formData.category,
         is_available: formData.is_available,
-        display_order: menuItems.length,
+        display_order: menuItems.filter(item => item.category === formData.category).length,
       };
 
       if (editingItem) {
@@ -122,24 +140,30 @@ const AdminMenu = () => {
 
         toast({
           title: "Plato actualizado",
-          description: "El plato ha sido actualizado exitosamente.",
+          description: "El plato ha sido actualizado correctamente.",
         });
       } else {
-        const { error } = await supabase.from("menu_items").insert(itemData);
+        const { error } = await supabase
+          .from("menu_items")
+          .insert(itemData);
 
         if (error) throw error;
 
         toast({
-          title: "Plato creado",
-          description: "El plato ha sido añadido al menú.",
+          title: "Plato agregado",
+          description: "El plato ha sido agregado al menú.",
         });
       }
 
       setIsDialogOpen(false);
       setEditingItem(null);
       setFormData({
-        name: "",
-        description: "",
+        name_es: "",
+        name_en: "",
+        name_fr: "",
+        description_es: "",
+        description_en: "",
+        description_fr: "",
         price: "",
         category: "starter",
         is_available: true,
@@ -158,8 +182,12 @@ const AdminMenu = () => {
   const handleEdit = (item: MenuItem) => {
     setEditingItem(item);
     setFormData({
-      name: item.name,
-      description: item.description,
+      name_es: item.name_es,
+      name_en: item.name_en,
+      name_fr: item.name_fr,
+      description_es: item.description_es,
+      description_en: item.description_en,
+      description_fr: item.description_fr,
       price: item.price.toString(),
       category: item.category,
       is_available: item.is_available,
@@ -171,7 +199,10 @@ const AdminMenu = () => {
     if (!confirm("¿Está seguro de eliminar este plato?")) return;
 
     try {
-      const { error } = await supabase.from("menu_items").delete().eq("id", id);
+      const { error } = await supabase
+        .from("menu_items")
+        .delete()
+        .eq("id", id);
 
       if (error) throw error;
 
@@ -191,6 +222,31 @@ const AdminMenu = () => {
     }
   };
 
+  const toggleAvailability = async (item: MenuItem) => {
+    try {
+      const { error } = await supabase
+        .from("menu_items")
+        .update({ is_available: !item.is_available })
+        .eq("id", item.id);
+
+      if (error) throw error;
+
+      toast({
+        title: item.is_available ? "Plato desactivado" : "Plato activado",
+        description: `El plato ${item.is_available ? "no se mostrará" : "se mostrará"} en el menú público.`,
+      });
+
+      fetchMenuItems();
+    } catch (error) {
+      console.error("Error al cambiar disponibilidad:", error);
+      toast({
+        title: "Error",
+        description: "No se pudo cambiar la disponibilidad.",
+        variant: "destructive",
+      });
+    }
+  };
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate("/admin");
@@ -198,10 +254,10 @@ const AdminMenu = () => {
 
   const getCategoryLabel = (category: string) => {
     const labels: Record<string, string> = {
-      starter: "Entrada",
-      main: "Plato Principal",
-      dessert: "Postre",
-      drink: "Bebida",
+      starter: "Entrées",
+      main: "Plats",
+      dessert: "Desserts",
+      drink: "Boissons"
     };
     return labels[category] || category;
   };
@@ -245,41 +301,92 @@ const AdminMenu = () => {
               <Button onClick={() => {
                 setEditingItem(null);
                 setFormData({
-                  name: "",
-                  description: "",
+                  name_es: "",
+                  name_en: "",
+                  name_fr: "",
+                  description_es: "",
+                  description_en: "",
+                  description_fr: "",
                   price: "",
                   category: "starter",
                   is_available: true,
                 });
               }}>
                 <Plus className="w-4 h-4 mr-2" />
-                Añadir Plato
+                Agregar Plato
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-2xl">
+            <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle>
-                  {editingItem ? "Editar Plato" : "Nuevo Plato"}
-                </DialogTitle>
+                <DialogTitle>{editingItem ? "Editar Plato" : "Nuevo Plato"}</DialogTitle>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2">Nombre</label>
-                  <Input
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Descripción</label>
-                  <Textarea
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    required
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
+                <Tabs defaultValue="es" className="w-full">
+                  <TabsList className="grid w-full grid-cols-3">
+                    <TabsTrigger value="es">Español</TabsTrigger>
+                    <TabsTrigger value="en">English</TabsTrigger>
+                    <TabsTrigger value="fr">Français</TabsTrigger>
+                  </TabsList>
+                  
+                  <TabsContent value="es" className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Nombre (Español)</label>
+                      <Input
+                        value={formData.name_es}
+                        onChange={(e) => setFormData({ ...formData, name_es: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Descripción (Español)</label>
+                      <Textarea
+                        value={formData.description_es}
+                        onChange={(e) => setFormData({ ...formData, description_es: e.target.value })}
+                        required
+                      />
+                    </div>
+                  </TabsContent>
+
+                  <TabsContent value="en" className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Name (English)</label>
+                      <Input
+                        value={formData.name_en}
+                        onChange={(e) => setFormData({ ...formData, name_en: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Description (English)</label>
+                      <Textarea
+                        value={formData.description_en}
+                        onChange={(e) => setFormData({ ...formData, description_en: e.target.value })}
+                        required
+                      />
+                    </div>
+                  </TabsContent>
+
+                  <TabsContent value="fr" className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Nom (Français)</label>
+                      <Input
+                        value={formData.name_fr}
+                        onChange={(e) => setFormData({ ...formData, name_fr: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Description (Français)</label>
+                      <Textarea
+                        value={formData.description_fr}
+                        onChange={(e) => setFormData({ ...formData, description_fr: e.target.value })}
+                        required
+                      />
+                    </div>
+                  </TabsContent>
+                </Tabs>
+
+                <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-2">Precio (€)</label>
                     <Input
@@ -297,30 +404,34 @@ const AdminMenu = () => {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="starter">Entrada</SelectItem>
-                        <SelectItem value="main">Plato Principal</SelectItem>
-                        <SelectItem value="dessert">Postre</SelectItem>
-                        <SelectItem value="drink">Bebida</SelectItem>
+                        <SelectItem value="starter">Entrées</SelectItem>
+                        <SelectItem value="main">Plats</SelectItem>
+                        <SelectItem value="dessert">Desserts</SelectItem>
+                        <SelectItem value="drink">Boissons</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
+
                 <div className="flex items-center gap-2">
                   <input
                     type="checkbox"
-                    id="available"
+                    id="is_available"
                     checked={formData.is_available}
                     onChange={(e) => setFormData({ ...formData, is_available: e.target.checked })}
                     className="rounded"
                   />
-                  <label htmlFor="available" className="text-sm">Disponible</label>
+                  <label htmlFor="is_available" className="text-sm">
+                    Disponible en el menú público
+                  </label>
                 </div>
+
                 <div className="flex justify-end gap-2">
                   <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
                     Cancelar
                   </Button>
                   <Button type="submit">
-                    {editingItem ? "Actualizar" : "Crear"}
+                    {editingItem ? "Actualizar" : "Agregar"}
                   </Button>
                 </div>
               </form>
@@ -328,58 +439,65 @@ const AdminMenu = () => {
           </Dialog>
         </div>
 
-        {menuItems.length === 0 ? (
-          <div className="text-center py-12 bg-card rounded-lg border border-border">
-            <p className="text-muted-foreground text-lg">No hay platos en el menú.</p>
-          </div>
-        ) : (
-          <div className="bg-card rounded-lg border border-border overflow-hidden">
-            <Table>
-              <TableHeader>
+        <div className="bg-card rounded-lg border border-border overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Nombre</TableHead>
+                <TableHead>Descripción</TableHead>
+                <TableHead>Precio</TableHead>
+                <TableHead>Categoría</TableHead>
+                <TableHead>Estado</TableHead>
+                <TableHead className="text-right">Acciones</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {menuItems.length === 0 ? (
                 <TableRow>
-                  <TableHead>Nombre</TableHead>
-                  <TableHead>Descripción</TableHead>
-                  <TableHead>Precio</TableHead>
-                  <TableHead>Categoría</TableHead>
-                  <TableHead>Estado</TableHead>
-                  <TableHead className="text-right">Acciones</TableHead>
+                  <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
+                    No hay platos en el menú.
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {menuItems.map((item) => (
+              ) : (
+                menuItems.map((item) => (
                   <TableRow key={item.id}>
-                    <TableCell className="font-medium">{item.name}</TableCell>
-                    <TableCell className="max-w-xs truncate">{item.description}</TableCell>
-                    <TableCell>{item.price}€</TableCell>
+                    <TableCell className="font-medium">{item.name_es}</TableCell>
+                    <TableCell className="max-w-xs truncate">{item.description_es}</TableCell>
+                    <TableCell>{item.price.toFixed(2)}€</TableCell>
                     <TableCell>{getCategoryLabel(item.category)}</TableCell>
                     <TableCell>
-                      <span className={`px-2 py-1 rounded text-xs ${item.is_available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
-                        {item.is_available ? 'Disponible' : 'No disponible'}
-                      </span>
+                      <Button
+                        variant={item.is_available ? "default" : "secondary"}
+                        size="sm"
+                        onClick={() => toggleAvailability(item)}
+                      >
+                        {item.is_available ? "Disponible" : "No disponible"}
+                      </Button>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleEdit(item)}
-                        className="mr-2"
-                      >
-                        <Pencil className="w-4 h-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleDelete(item.id)}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleEdit(item)}
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => handleDelete(item.id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
                     </TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        )}
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </div>
       </main>
     </div>
   );
