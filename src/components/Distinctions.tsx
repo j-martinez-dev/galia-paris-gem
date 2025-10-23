@@ -1,7 +1,8 @@
-import { Users } from "lucide-react";
 import award1 from "@/assets/award1.png";
 import award2 from "@/assets/award2.png";
 import award3 from "@/assets/award3.png";
+import award4 from "@/assets/award4.jpg";
+import award5 from "@/assets/award5.jpg";
 
 const Distinctions = () => {
   const awards = [
@@ -21,9 +22,14 @@ const Distinctions = () => {
       description: "Título otorgado por el Estado francés que garantiza la excelencia culinaria",
     },
     {
-      icon: Users,
+      image: award4,
       title: "Miembro Euro-Toques",
       description: "Parte de la asociación europea de chefs comprometidos con la calidad",
+    },
+    {
+      image: award5,
+      title: "Reconocimiento Gastronómico",
+      description: "Distinción por la excelencia en alta cocina francesa",
     },
   ];
 
@@ -37,21 +43,17 @@ const Distinctions = () => {
           Reconocimientos que avalan nuestra excelencia gastronómica
         </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10 max-w-7xl mx-auto">
           {awards.map((award, index) => (
             <div
               key={index}
               className="text-center p-10 rounded-lg bg-card border border-border hover:border-accent transition-all hover-scale"
             >
-              {award.icon ? (
-                <award.icon className="w-16 h-16 mx-auto mb-6 text-accent" />
-              ) : award.image ? (
-                <img 
-                  src={award.image} 
-                  alt={award.title}
-                  className="w-16 h-16 mx-auto mb-6 object-contain"
-                />
-              ) : null}
+              <img 
+                src={award.image} 
+                alt={award.title}
+                className="w-16 h-16 mx-auto mb-6 object-contain"
+              />
               <h3 className="text-xl font-semibold mb-4 text-foreground">
                 {award.title}
               </h3>
