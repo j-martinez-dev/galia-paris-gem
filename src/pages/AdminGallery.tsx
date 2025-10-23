@@ -28,6 +28,7 @@ const AdminGallery = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
     file: null as File | null,
@@ -159,6 +160,75 @@ const AdminGallery = () => {
     }
   };
 
+  const handleImportGallery = async () => {
+    if (!confirm("¿Desea importar las imágenes de la galería predeterminada? Esto agregará 10 nuevas imágenes.")) return;
+
+    setIsImporting(true);
+    try {
+      const imageNames = [
+        "image1.jpeg", "image2.jpeg", "image3.jpeg", "image4.jpeg", "image5.jpeg",
+        "image6.jpeg", "image7.jpeg", "image8.jpeg", "image9.jpeg", "image10.jpeg"
+      ];
+
+      let importedCount = 0;
+
+      for (const imageName of imageNames) {
+        try {
+          const response = await fetch(`/gallery/${imageName}`);
+          if (!response.ok) continue;
+
+          const blob = await response.blob();
+          const fileName = `${Math.random()}-${imageName}`;
+
+          const { error: uploadError } = await supabase.storage
+            .from("gallery")
+            .upload(fileName, blob);
+
+          if (uploadError) {
+            console.error(`Error subiendo ${imageName}:`, uploadError);
+            continue;
+          }
+
+          const { data: { publicUrl } } = supabase.storage
+            .from("gallery")
+            .getPublicUrl(fileName);
+
+          const { error: dbError } = await supabase.from("gallery_images").insert({
+            title: `Plato Restaurant Galia ${importedCount + 1}`,
+            image_url: publicUrl,
+            display_order: images.length + importedCount,
+            is_visible: true,
+          });
+
+          if (dbError) {
+            console.error(`Error guardando ${imageName}:`, dbError);
+            continue;
+          }
+
+          importedCount++;
+        } catch (error) {
+          console.error(`Error procesando ${imageName}:`, error);
+        }
+      }
+
+      toast({
+        title: "Importación completada",
+        description: `Se importaron ${importedCount} imágenes a la galería.`,
+      });
+
+      fetchImages();
+    } catch (error) {
+      console.error("Error al importar imágenes:", error);
+      toast({
+        title: "Error",
+        description: "No se pudo completar la importación.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsImporting(false);
+    }
+  };
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate("/admin");
@@ -198,13 +268,31 @@ const AdminGallery = () => {
       <main className="container mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-semibold text-foreground">Imágenes de la Galería</h2>
-          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogTrigger asChild>
-              <Button onClick={() => setFormData({ title: "", file: null })}>
-                <Plus className="w-4 h-4 mr-2" />
-                Subir Imagen
-              </Button>
-            </DialogTrigger>
+          <div className="flex gap-2">
+            <Button 
+              variant="outline" 
+              onClick={handleImportGallery}
+              disabled={isImporting}
+            >
+              {isImporting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Importando...
+                </>
+              ) : (
+                <>
+                  <Upload className="w-4 h-4 mr-2" />
+                  Importar Galería
+                </>
+              )}
+            </Button>
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogTrigger asChild>
+                <Button onClick={() => setFormData({ title: "", file: null })}>
+                  <Plus className="w-4 h-4 mr-2" />
+                  Subir Imagen
+                </Button>
+              </DialogTrigger>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Nueva Imagen</DialogTitle>
@@ -248,6 +336,7 @@ const AdminGallery = () => {
               </form>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
 
         {images.length === 0 ? (
