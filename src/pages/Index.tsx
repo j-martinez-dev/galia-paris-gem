@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import ChefSection from "@/components/ChefSection";
 import MenuSection from "@/components/MenuSection";
 import Distinctions from "@/components/Distinctions";
-import Gallery from "@/components/Gallery";
+import GalleryWithFallback from "@/components/GalleryWithFallback";
 import ReservationForm from "@/components/ReservationForm";
 import Footer from "@/components/Footer";
 
@@ -15,7 +15,7 @@ const Index = () => {
       <ChefSection />
       <MenuSection />
       <Distinctions />
-      <Gallery />
+      <GalleryWithFallback />
       <ReservationForm />
       <Footer />
     </div>
