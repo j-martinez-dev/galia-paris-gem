@@ -1,4 +1,5 @@
 import { Award, Star, Users, Trophy } from "lucide-react";
+import award1 from "@/assets/award1.png";
 
 const Distinctions = () => {
   const awards = [
@@ -13,7 +14,7 @@ const Distinctions = () => {
       description: "Reconocido por la prestigiosa guía gastronómica francesa",
     },
     {
-      icon: Award,
+      image: award1,
       title: "Maître Restaurateur",
       description: "Título otorgado por el Estado francés que garantiza la excelencia culinaria",
     },
@@ -40,7 +41,15 @@ const Distinctions = () => {
               key={index}
               className="text-center p-10 rounded-lg bg-card border border-border hover:border-accent transition-all hover-scale"
             >
-              <award.icon className="w-16 h-16 mx-auto mb-6 text-accent" />
+              {award.icon ? (
+                <award.icon className="w-16 h-16 mx-auto mb-6 text-accent" />
+              ) : award.image ? (
+                <img 
+                  src={award.image} 
+                  alt={award.title}
+                  className="w-16 h-16 mx-auto mb-6 object-contain"
+                />
+              ) : null}
               <h3 className="text-xl font-semibold mb-4 text-foreground">
                 {award.title}
               </h3>
