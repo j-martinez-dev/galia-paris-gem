@@ -63,4 +63,9 @@ All colors MUST be HSL.
   .hover-scale {
     @apply transition-transform duration-300 hover:scale-105;
   }
+  
+  /* Hide Lovable badge */
+  #lovable-badge {
+    display: none !important;
+  }
 }
