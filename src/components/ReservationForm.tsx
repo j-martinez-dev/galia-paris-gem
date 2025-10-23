@@ -92,19 +92,19 @@ const ReservationForm = () => {
   ];
 
   return (
-    <section id="reservations" className="py-24 bg-card">
+    <section id="reservations" className="py-32 bg-background">
       <div className="container mx-auto px-4">
-        <h2 className="text-5xl font-serif font-bold text-center mb-4 text-foreground">
+        <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-6 text-primary">
           Réservation
         </h2>
-        <p className="text-center text-muted-foreground mb-16 max-w-2xl mx-auto">
+        <p className="text-center text-muted-foreground mb-20 max-w-2xl mx-auto text-lg">
           Réservez votre table pour une expérience gastronomique inoubliable
         </p>
 
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
-            className="max-w-2xl mx-auto space-y-6 bg-background p-8 rounded-lg border border-border"
+            className="max-w-2xl mx-auto space-y-6 bg-card p-10 rounded-lg border border-border shadow-lg"
           >
             <div className="grid md:grid-cols-2 gap-6">
               <FormField

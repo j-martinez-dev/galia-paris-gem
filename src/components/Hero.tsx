@@ -15,25 +15,25 @@ const Hero = () => {
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background/80" />
+        <div className="absolute inset-0 bg-background/70" />
       </div>
 
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6 text-foreground">
-          Restaurant <span className="text-accent">Galia</span>
+      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in">
+        <h1 className="text-6xl md:text-8xl font-serif font-bold mb-6 text-primary">
+          Galia
         </h1>
-        <p className="text-xl md:text-2xl text-muted-foreground mb-4">
+        <p className="text-2xl md:text-3xl text-foreground font-light mb-3">
           Par Maxim Godigna
         </p>
-        <p className="text-lg md:text-xl text-foreground/80 mb-8 max-w-2xl mx-auto">
-          Une fusion franco-sud-américaine où tradition et exotisme se rencontrent
+        <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
+          Cuisine franco-sudaméricaine • 14ᵉ arrondissement, Paris
         </p>
         <Button
           onClick={scrollToReservations}
           size="lg"
-          className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg px-8 py-6"
+          className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg px-10 py-7 shadow-lg hover-scale"
         >
-          Réserver une table
+          Réserver
         </Button>
       </div>
     </section>

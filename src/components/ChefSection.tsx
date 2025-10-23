@@ -2,14 +2,14 @@ import chefImage from "@/assets/chef-maxim.jpg";
 
 const ChefSection = () => {
   return (
-    <section id="chef" className="py-24 bg-card">
+    <section id="chef" className="py-32 bg-background">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1">
-            <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-accent">
+        <div className="grid md:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+          <div className="order-2 md:order-1 space-y-6">
+            <h2 className="text-5xl md:text-6xl font-serif font-bold text-primary">
               Maxim Godigna
             </h2>
-            <div className="space-y-4 text-foreground/90 leading-relaxed">
+            <div className="space-y-5 text-foreground/80 leading-relaxed text-lg">
               <p>
                 Diplômé de la haute École de cuisine Grégoire Ferrandi et issu d'établissements 
                 étoilés de renommée mondiale comme le Park Hyatt Place Vendôme et le restaurant 
@@ -17,14 +17,12 @@ const ChefSection = () => {
               </p>
               <p>
                 Avec un père Italo-Vénézuélien et une mère française, Maxim Godigna s'imprègne 
-                de ces différentes cultures depuis son très jeune âge. Il découvre la cuisine 
-                vénézuélienne aux côtés de sa grand-mère et développe une passion pour la 
-                gastronomie.
+                de ces différentes cultures depuis son très jeune âge.
               </p>
               <p>
                 La cuisine du chef est une fusion franco-sud-américaine avec une carte qui 
-                change toutes les semaines en fonction de son inspiration. Tous les plats sont 
-                élaborés sur place à base de produits frais et raffinés.
+                change chaque semaine selon son inspiration. Tous les plats sont élaborés sur 
+                place à base de produits frais et raffinés.
               </p>
             </div>
           </div>
@@ -32,7 +30,7 @@ const ChefSection = () => {
             <img
               src={chefImage}
               alt="Chef Maxim Godigna"
-              className="w-full h-auto rounded-lg shadow-2xl"
+              className="w-full h-auto rounded-lg shadow-2xl hover-scale"
             />
           </div>
         </div>

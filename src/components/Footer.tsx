@@ -6,9 +6,9 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="text-2xl font-serif font-bold text-accent mb-4">GALIA</h3>
-            <p className="text-muted-foreground">
-              Restaurant gastronomique proposant une fusion franco-sud-américaine unique à Paris.
+            <h3 className="text-2xl font-serif font-bold text-primary mb-4">Galia</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Restaurant gastronomique franco-sudaméricain au cœur du 14ᵉ arrondissement de Paris.
             </p>
           </div>
 
@@ -17,7 +17,7 @@ const Footer = () => {
             <div className="space-y-3 text-muted-foreground">
               <div className="flex items-start">
                 <MapPin className="w-5 h-5 mr-2 mt-1 flex-shrink-0" />
-                <span>Paris, France</span>
+                <span>14ᵉ arrondissement, Paris, France</span>
               </div>
               <div className="flex items-center">
                 <Phone className="w-5 h-5 mr-2 flex-shrink-0" />

@@ -25,14 +25,14 @@ const MenuSection = () => {
 
   const MenuCategory = ({ title, items }: { title: string; items: typeof starters }) => (
     <div className="mb-12">
-      <h3 className="text-3xl font-serif font-bold text-accent mb-8 text-center">
+      <h3 className="text-3xl font-serif font-bold text-primary mb-10 text-center">
         {title}
       </h3>
-      <div className="space-y-6">
+      <div className="space-y-8">
         {items.map((item, index) => (
           <div key={index} className="border-b border-border pb-6 last:border-0">
             <h4 className="text-xl font-semibold text-foreground mb-2">{item.name}</h4>
-            <p className="text-muted-foreground">{item.description}</p>
+            <p className="text-muted-foreground text-base">{item.description}</p>
           </div>
         ))}
       </div>
@@ -40,13 +40,13 @@ const MenuSection = () => {
   );
 
   return (
-    <section id="menu" className="py-24 bg-background">
+    <section id="menu" className="py-32 bg-card">
       <div className="container mx-auto px-4">
-        <h2 className="text-5xl font-serif font-bold text-center mb-4 text-foreground">
+        <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-6 text-primary">
           Notre Menu
         </h2>
-        <p className="text-center text-muted-foreground mb-16 max-w-2xl mx-auto">
-          Une carte qui évolue chaque semaine selon l'inspiration du chef
+        <p className="text-center text-muted-foreground mb-20 max-w-2xl mx-auto text-lg">
+          Une carte hebdomadaire inspirée par les saisons et la créativité du chef
         </p>
 
         <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
