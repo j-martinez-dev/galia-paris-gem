@@ -169,6 +169,9 @@ const AdminDashboard = () => {
             <Button variant="outline" onClick={() => navigate("/admin/gallery")}>
               Galería
             </Button>
+            <Button variant="outline" onClick={() => navigate("/admin/opening-hours")}>
+              Horarios
+            </Button>
             <Button variant="outline" onClick={() => navigate("/")}>
               Retour au site
             </Button>

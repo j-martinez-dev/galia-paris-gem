@@ -11,6 +11,7 @@ const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const AdminMenu = lazy(() => import("./pages/AdminMenu"));
 const AdminGallery = lazy(() => import("./pages/AdminGallery"));
+const AdminOpeningHours = lazy(() => import("./pages/AdminOpeningHours"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/menu" element={<AdminMenu />} />
             <Route path="/admin/gallery" element={<AdminGallery />} />
+            <Route path="/admin/opening-hours" element={<AdminOpeningHours />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
