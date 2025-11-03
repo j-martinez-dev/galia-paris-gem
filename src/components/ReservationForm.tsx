@@ -149,7 +149,23 @@ const ReservationForm = () => {
         slots.push(...generateTimeSlots(openingHours.dinner_open_time, openingHours.dinner_close_time, "20:30"));
       }
       
-      setAvailableTimeSlots(slots);
+      // Filter out past time slots if the selected date is today
+      const now = new Date();
+      const isToday = format(date, "yyyy-MM-dd") === format(now, "yyyy-MM-dd");
+      
+      if (isToday) {
+        const currentHour = now.getHours();
+        const currentMinute = now.getMinutes();
+        
+        const filteredSlots = slots.filter((slot) => {
+          const [slotHour, slotMinute] = slot.split(':').map(Number);
+          return slotHour > currentHour || (slotHour === currentHour && slotMinute > currentMinute);
+        });
+        
+        setAvailableTimeSlots(filteredSlots);
+      } else {
+        setAvailableTimeSlots(slots);
+      }
     }
   };
 
