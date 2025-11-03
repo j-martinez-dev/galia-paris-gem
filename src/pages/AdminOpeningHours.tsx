@@ -16,16 +16,24 @@ interface OpeningHour {
   id: string;
   day_of_week: number;
   is_closed: boolean;
-  open_time: string | null;
-  close_time: string | null;
+  is_lunch_closed: boolean;
+  is_dinner_closed: boolean;
+  lunch_open_time: string | null;
+  lunch_close_time: string | null;
+  dinner_open_time: string | null;
+  dinner_close_time: string | null;
 }
 
 interface Exception {
   id: string;
   date: string;
   is_closed: boolean;
-  open_time: string | null;
-  close_time: string | null;
+  is_lunch_closed: boolean;
+  is_dinner_closed: boolean;
+  lunch_open_time: string | null;
+  lunch_close_time: string | null;
+  dinner_open_time: string | null;
+  dinner_close_time: string | null;
   reason: string | null;
 }
 
@@ -47,8 +55,12 @@ export default function AdminOpeningHours() {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [newException, setNewException] = useState({
     is_closed: false,
-    open_time: "",
-    close_time: "",
+    is_lunch_closed: false,
+    is_dinner_closed: false,
+    lunch_open_time: "",
+    lunch_close_time: "",
+    dinner_open_time: "",
+    dinner_close_time: "",
     reason: "",
   });
 
@@ -120,9 +132,15 @@ export default function AdminOpeningHours() {
       return;
     }
 
-    if (!newException.is_closed && (!newException.open_time || !newException.close_time)) {
-      toast.error("Ingresa los horarios de apertura y cierre");
-      return;
+    if (!newException.is_closed) {
+      if (!newException.is_lunch_closed && (!newException.lunch_open_time || !newException.lunch_close_time)) {
+        toast.error("Ingresa los horarios de almuerzo");
+        return;
+      }
+      if (!newException.is_dinner_closed && (!newException.dinner_open_time || !newException.dinner_close_time)) {
+        toast.error("Ingresa los horarios de cena");
+        return;
+      }
     }
 
     const { error } = await supabase
@@ -130,8 +148,12 @@ export default function AdminOpeningHours() {
       .insert({
         date: format(selectedDate, "yyyy-MM-dd"),
         is_closed: newException.is_closed,
-        open_time: newException.is_closed ? null : newException.open_time,
-        close_time: newException.is_closed ? null : newException.close_time,
+        is_lunch_closed: newException.is_lunch_closed,
+        is_dinner_closed: newException.is_dinner_closed,
+        lunch_open_time: newException.is_closed || newException.is_lunch_closed ? null : newException.lunch_open_time,
+        lunch_close_time: newException.is_closed || newException.is_lunch_closed ? null : newException.lunch_close_time,
+        dinner_open_time: newException.is_closed || newException.is_dinner_closed ? null : newException.dinner_open_time,
+        dinner_close_time: newException.is_closed || newException.is_dinner_closed ? null : newException.dinner_close_time,
         reason: newException.reason || null,
       });
 
@@ -143,8 +165,12 @@ export default function AdminOpeningHours() {
       setSelectedDate(undefined);
       setNewException({
         is_closed: false,
-        open_time: "",
-        close_time: "",
+        is_lunch_closed: false,
+        is_dinner_closed: false,
+        lunch_open_time: "",
+        lunch_close_time: "",
+        dinner_open_time: "",
+        dinner_close_time: "",
         reason: "",
       });
       fetchExceptions();
@@ -202,55 +228,122 @@ export default function AdminOpeningHours() {
             <CardHeader>
               <CardTitle>Horarios Semanales</CardTitle>
               <CardDescription>
-                Configura los horarios de apertura para cada día de la semana
+                Configura los horarios de almuerzo y cena para cada día de la semana
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
+              <div className="space-y-6">
                 {openingHours.map((hour) => (
                   <div
                     key={hour.id}
-                    className="flex items-center gap-4 p-4 border rounded-lg"
+                    className="p-4 border rounded-lg space-y-4"
                   >
-                    <div className="w-32 font-medium">{DAYS[hour.day_of_week]}</div>
-                    
-                    <div className="flex items-center gap-2">
-                      <Switch
-                        checked={!hour.is_closed}
-                        onCheckedChange={(checked) =>
-                          updateOpeningHour(hour.id, { is_closed: !checked })
-                        }
-                      />
-                      <span className="text-sm">
-                        {hour.is_closed ? "Cerrado" : "Abierto"}
-                      </span>
+                    <div className="flex items-center gap-4">
+                      <div className="w-32 font-medium">{DAYS[hour.day_of_week]}</div>
+                      
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={!hour.is_closed}
+                          onCheckedChange={(checked) =>
+                            updateOpeningHour(hour.id, { is_closed: !checked })
+                          }
+                        />
+                        <span className="text-sm font-medium">
+                          {hour.is_closed ? "Cerrado todo el día" : "Abierto"}
+                        </span>
+                      </div>
                     </div>
 
                     {!hour.is_closed && (
-                      <>
-                        <div className="flex items-center gap-2">
-                          <Label className="text-sm">Apertura:</Label>
-                          <Input
-                            type="time"
-                            value={hour.open_time || ""}
-                            onChange={(e) =>
-                              updateOpeningHour(hour.id, { open_time: e.target.value })
-                            }
-                            className="w-32"
-                          />
+                      <div className="grid md:grid-cols-2 gap-6 pl-36">
+                        {/* Almuerzo */}
+                        <div className="space-y-3 p-3 border rounded-lg bg-muted/30">
+                          <div className="flex items-center justify-between">
+                            <h4 className="font-medium text-sm">Almuerzo</h4>
+                            <div className="flex items-center gap-2">
+                              <Switch
+                                checked={!hour.is_lunch_closed}
+                                onCheckedChange={(checked) =>
+                                  updateOpeningHour(hour.id, { is_lunch_closed: !checked })
+                                }
+                              />
+                              <span className="text-xs">
+                                {hour.is_lunch_closed ? "Cerrado" : "Abierto"}
+                              </span>
+                            </div>
+                          </div>
+                          {!hour.is_lunch_closed && (
+                            <div className="grid grid-cols-2 gap-2">
+                              <div>
+                                <Label className="text-xs">Apertura</Label>
+                                <Input
+                                  type="time"
+                                  value={hour.lunch_open_time || ""}
+                                  onChange={(e) =>
+                                    updateOpeningHour(hour.id, { lunch_open_time: e.target.value })
+                                  }
+                                  className="h-9"
+                                />
+                              </div>
+                              <div>
+                                <Label className="text-xs">Cierre</Label>
+                                <Input
+                                  type="time"
+                                  value={hour.lunch_close_time || ""}
+                                  onChange={(e) =>
+                                    updateOpeningHour(hour.id, { lunch_close_time: e.target.value })
+                                  }
+                                  className="h-9"
+                                />
+                              </div>
+                            </div>
+                          )}
                         </div>
-                        <div className="flex items-center gap-2">
-                          <Label className="text-sm">Cierre:</Label>
-                          <Input
-                            type="time"
-                            value={hour.close_time || ""}
-                            onChange={(e) =>
-                              updateOpeningHour(hour.id, { close_time: e.target.value })
-                            }
-                            className="w-32"
-                          />
+
+                        {/* Cena */}
+                        <div className="space-y-3 p-3 border rounded-lg bg-muted/30">
+                          <div className="flex items-center justify-between">
+                            <h4 className="font-medium text-sm">Cena</h4>
+                            <div className="flex items-center gap-2">
+                              <Switch
+                                checked={!hour.is_dinner_closed}
+                                onCheckedChange={(checked) =>
+                                  updateOpeningHour(hour.id, { is_dinner_closed: !checked })
+                                }
+                              />
+                              <span className="text-xs">
+                                {hour.is_dinner_closed ? "Cerrado" : "Abierto"}
+                              </span>
+                            </div>
+                          </div>
+                          {!hour.is_dinner_closed && (
+                            <div className="grid grid-cols-2 gap-2">
+                              <div>
+                                <Label className="text-xs">Apertura</Label>
+                                <Input
+                                  type="time"
+                                  value={hour.dinner_open_time || ""}
+                                  onChange={(e) =>
+                                    updateOpeningHour(hour.id, { dinner_open_time: e.target.value })
+                                  }
+                                  className="h-9"
+                                />
+                              </div>
+                              <div>
+                                <Label className="text-xs">Cierre</Label>
+                                <Input
+                                  type="time"
+                                  value={hour.dinner_close_time || ""}
+                                  onChange={(e) =>
+                                    updateOpeningHour(hour.id, { dinner_close_time: e.target.value })
+                                  }
+                                  className="h-9"
+                                />
+                              </div>
+                            </div>
+                          )}
                         </div>
-                      </>
+                      </div>
                     )}
                   </div>
                 ))}
@@ -288,32 +381,95 @@ export default function AdminOpeningHours() {
                           setNewException({ ...newException, is_closed: checked })
                         }
                       />
-                      <span className="text-sm">Día cerrado</span>
+                      <span className="text-sm font-medium">Día cerrado todo el día</span>
                     </div>
 
                     {!newException.is_closed && (
-                      <>
-                        <div>
-                          <Label>Hora de apertura</Label>
-                          <Input
-                            type="time"
-                            value={newException.open_time}
-                            onChange={(e) =>
-                              setNewException({ ...newException, open_time: e.target.value })
-                            }
-                          />
+                      <div className="space-y-4">
+                        {/* Almuerzo */}
+                        <div className="p-3 border rounded-lg space-y-2">
+                          <div className="flex items-center justify-between">
+                            <Label className="font-medium">Almuerzo</Label>
+                            <div className="flex items-center gap-2">
+                              <Switch
+                                checked={!newException.is_lunch_closed}
+                                onCheckedChange={(checked) =>
+                                  setNewException({ ...newException, is_lunch_closed: !checked })
+                                }
+                              />
+                              <span className="text-xs">
+                                {newException.is_lunch_closed ? "Cerrado" : "Abierto"}
+                              </span>
+                            </div>
+                          </div>
+                          {!newException.is_lunch_closed && (
+                            <div className="grid grid-cols-2 gap-2">
+                              <div>
+                                <Label className="text-xs">Apertura</Label>
+                                <Input
+                                  type="time"
+                                  value={newException.lunch_open_time}
+                                  onChange={(e) =>
+                                    setNewException({ ...newException, lunch_open_time: e.target.value })
+                                  }
+                                />
+                              </div>
+                              <div>
+                                <Label className="text-xs">Cierre</Label>
+                                <Input
+                                  type="time"
+                                  value={newException.lunch_close_time}
+                                  onChange={(e) =>
+                                    setNewException({ ...newException, lunch_close_time: e.target.value })
+                                  }
+                                />
+                              </div>
+                            </div>
+                          )}
                         </div>
-                        <div>
-                          <Label>Hora de cierre</Label>
-                          <Input
-                            type="time"
-                            value={newException.close_time}
-                            onChange={(e) =>
-                              setNewException({ ...newException, close_time: e.target.value })
-                            }
-                          />
+
+                        {/* Cena */}
+                        <div className="p-3 border rounded-lg space-y-2">
+                          <div className="flex items-center justify-between">
+                            <Label className="font-medium">Cena</Label>
+                            <div className="flex items-center gap-2">
+                              <Switch
+                                checked={!newException.is_dinner_closed}
+                                onCheckedChange={(checked) =>
+                                  setNewException({ ...newException, is_dinner_closed: !checked })
+                                }
+                              />
+                              <span className="text-xs">
+                                {newException.is_dinner_closed ? "Cerrado" : "Abierto"}
+                              </span>
+                            </div>
+                          </div>
+                          {!newException.is_dinner_closed && (
+                            <div className="grid grid-cols-2 gap-2">
+                              <div>
+                                <Label className="text-xs">Apertura</Label>
+                                <Input
+                                  type="time"
+                                  value={newException.dinner_open_time}
+                                  onChange={(e) =>
+                                    setNewException({ ...newException, dinner_open_time: e.target.value })
+                                  }
+                                />
+                              </div>
+                              <div>
+                                <Label className="text-xs">Cierre</Label>
+                                <Input
+                                  type="time"
+                                  value={newException.dinner_close_time}
+                                  onChange={(e) =>
+                                    setNewException({ ...newException, dinner_close_time: e.target.value })
+                                  }
+                                />
+                              </div>
+                            </div>
+                          )}
                         </div>
-                      </>
+                      </div>
                     )}
 
                     <div>
@@ -336,7 +492,7 @@ export default function AdminOpeningHours() {
                 {/* Lista de excepciones */}
                 <div className="space-y-4">
                   <h3 className="font-medium">Excepciones Programadas</h3>
-                  <div className="space-y-2 max-h-[600px] overflow-y-auto">
+                  <div className="space-y-2 max-h-[700px] overflow-y-auto">
                     {exceptions.length === 0 ? (
                       <p className="text-sm text-muted-foreground">
                         No hay excepciones programadas
@@ -345,7 +501,7 @@ export default function AdminOpeningHours() {
                       exceptions.map((exception) => (
                         <div
                           key={exception.id}
-                          className="p-3 border rounded-lg space-y-1"
+                          className="p-3 border rounded-lg space-y-2"
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-medium">
@@ -359,13 +515,34 @@ export default function AdminOpeningHours() {
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           </div>
-                          <div className="text-sm">
+                          <div className="text-sm space-y-1">
                             {exception.is_closed ? (
-                              <span className="text-muted-foreground">Cerrado</span>
+                              <span className="text-muted-foreground">Cerrado todo el día</span>
                             ) : (
-                              <span>
-                                {exception.open_time} - {exception.close_time}
-                              </span>
+                              <div className="space-y-1">
+                                {!exception.is_lunch_closed && (
+                                  <div>
+                                    <span className="font-medium">Almuerzo: </span>
+                                    {exception.lunch_open_time} - {exception.lunch_close_time}
+                                  </div>
+                                )}
+                                {exception.is_lunch_closed && (
+                                  <div className="text-muted-foreground">
+                                    <span className="font-medium">Almuerzo: </span>Cerrado
+                                  </div>
+                                )}
+                                {!exception.is_dinner_closed && (
+                                  <div>
+                                    <span className="font-medium">Cena: </span>
+                                    {exception.dinner_open_time} - {exception.dinner_close_time}
+                                  </div>
+                                )}
+                                {exception.is_dinner_closed && (
+                                  <div className="text-muted-foreground">
+                                    <span className="font-medium">Cena: </span>Cerrado
+                                  </div>
+                                )}
+                              </div>
                             )}
                           </div>
                           {exception.reason && (

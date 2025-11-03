@@ -100,62 +100,86 @@ export type Database = {
       }
       opening_hours: {
         Row: {
-          close_time: string | null
           created_at: string
           day_of_week: number
+          dinner_close_time: string | null
+          dinner_open_time: string | null
           id: string
           is_closed: boolean
-          open_time: string | null
+          is_dinner_closed: boolean
+          is_lunch_closed: boolean
+          lunch_close_time: string | null
+          lunch_open_time: string | null
           updated_at: string
         }
         Insert: {
-          close_time?: string | null
           created_at?: string
           day_of_week: number
+          dinner_close_time?: string | null
+          dinner_open_time?: string | null
           id?: string
           is_closed?: boolean
-          open_time?: string | null
+          is_dinner_closed?: boolean
+          is_lunch_closed?: boolean
+          lunch_close_time?: string | null
+          lunch_open_time?: string | null
           updated_at?: string
         }
         Update: {
-          close_time?: string | null
           created_at?: string
           day_of_week?: number
+          dinner_close_time?: string | null
+          dinner_open_time?: string | null
           id?: string
           is_closed?: boolean
-          open_time?: string | null
+          is_dinner_closed?: boolean
+          is_lunch_closed?: boolean
+          lunch_close_time?: string | null
+          lunch_open_time?: string | null
           updated_at?: string
         }
         Relationships: []
       }
       opening_hours_exceptions: {
         Row: {
-          close_time: string | null
           created_at: string
           date: string
+          dinner_close_time: string | null
+          dinner_open_time: string | null
           id: string
           is_closed: boolean
-          open_time: string | null
+          is_dinner_closed: boolean
+          is_lunch_closed: boolean
+          lunch_close_time: string | null
+          lunch_open_time: string | null
           reason: string | null
           updated_at: string
         }
         Insert: {
-          close_time?: string | null
           created_at?: string
           date: string
+          dinner_close_time?: string | null
+          dinner_open_time?: string | null
           id?: string
           is_closed?: boolean
-          open_time?: string | null
+          is_dinner_closed?: boolean
+          is_lunch_closed?: boolean
+          lunch_close_time?: string | null
+          lunch_open_time?: string | null
           reason?: string | null
           updated_at?: string
         }
         Update: {
-          close_time?: string | null
           created_at?: string
           date?: string
+          dinner_close_time?: string | null
+          dinner_open_time?: string | null
           id?: string
           is_closed?: boolean
-          open_time?: string | null
+          is_dinner_closed?: boolean
+          is_lunch_closed?: boolean
+          lunch_close_time?: string | null
+          lunch_open_time?: string | null
           reason?: string | null
           updated_at?: string
         }
