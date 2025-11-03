@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Instagram } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -68,6 +68,17 @@ const Footer = () => {
                 <Mail className="w-5 h-5 mr-2 flex-shrink-0" />
                 <a href={`mailto:${t("footer.email")}`} className="hover:text-primary transition-colors">
                   {t("footer.email")}
+                </a>
+              </div>
+              <div className="flex items-center">
+                <Instagram className="w-5 h-5 mr-2 flex-shrink-0" />
+                <a 
+                  href="https://www.instagram.com/godigna_chef/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
+                  @godigna_chef
                 </a>
               </div>
             </div>
