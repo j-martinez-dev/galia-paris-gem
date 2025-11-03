@@ -25,7 +25,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CalendarIcon } from "lucide-react";
 import { format, addDays } from "date-fns";
-import { es } from "date-fns/locale";
+import { es, fr, enUS } from "date-fns/locale";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -49,7 +49,20 @@ const ReservationForm = () => {
   const [availableTimeSlots, setAvailableTimeSlots] = useState<string[]>([]);
   const [selectedTime, setSelectedTime] = useState<string>("");
   const { toast } = useToast();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const getDateLocale = () => {
+    switch (i18n.language) {
+      case 'es':
+        return es;
+      case 'fr':
+        return fr;
+      case 'en':
+        return enUS;
+      default:
+        return fr;
+    }
+  };
 
   const form = useForm<ReservationFormData>({
     resolver: zodResolver(reservationSchema),
@@ -312,10 +325,10 @@ const ReservationForm = () => {
                           >
                             <div className="text-center">
                               <div className="font-semibold">
-                                {format(date, "EEE", { locale: es })}
+                                {format(date, "EEE", { locale: getDateLocale() })}
                               </div>
                               <div className="text-sm">
-                                {format(date, "dd MMM", { locale: es })}
+                                {format(date, "dd MMM", { locale: getDateLocale() })}
                               </div>
                             </div>
                           </Button>

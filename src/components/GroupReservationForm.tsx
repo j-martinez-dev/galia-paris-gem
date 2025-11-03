@@ -25,7 +25,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CalendarIcon } from "lucide-react";
 import { format, addDays } from "date-fns";
-import { es } from "date-fns/locale";
+import { es, fr, enUS } from "date-fns/locale";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -52,7 +52,20 @@ const GroupReservationForm = () => {
   const [availableDates, setAvailableDates] = useState<Date[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>("");
   const { toast } = useToast();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const getDateLocale = () => {
+    switch (i18n.language) {
+      case 'es':
+        return es;
+      case 'fr':
+        return fr;
+      case 'en':
+        return enUS;
+      default:
+        return fr;
+    }
+  };
 
   const form = useForm<GroupReservationFormData>({
     resolver: zodResolver(groupReservationSchema),
@@ -238,7 +251,7 @@ const GroupReservationForm = () => {
                         >
                           <CalendarIcon className="mr-2 h-4 w-4" />
                           {selectedDate
-                            ? format(new Date(selectedDate), "PPP", { locale: es })
+                            ? format(new Date(selectedDate), "PPP", { locale: getDateLocale() })
                             : t("reservation.selectDate")}
                         </Button>
                       </PopoverTrigger>

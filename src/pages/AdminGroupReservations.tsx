@@ -24,7 +24,8 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { es } from "date-fns/locale";
+import { es, fr, enUS } from "date-fns/locale";
+import { useTranslation } from "react-i18next";
 
 interface GroupReservation {
   id: string;
@@ -51,6 +52,20 @@ const AdminGroupReservations = () => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { i18n } = useTranslation();
+
+  const getDateLocale = () => {
+    switch (i18n.language) {
+      case 'es':
+        return es;
+      case 'fr':
+        return fr;
+      case 'en':
+        return enUS;
+      default:
+        return fr;
+    }
+  };
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -151,7 +166,7 @@ const AdminGroupReservations = () => {
       r.name,
       r.email,
       r.phone,
-      new Date(r.date).toLocaleDateString("es-ES"),
+      format(new Date(r.date), "P", { locale: getDateLocale() }),
       r.meal_type === "lunch" ? "Almuerzo" : "Cena",
       r.time_slot,
       r.guests.toString(),
@@ -257,7 +272,7 @@ const AdminGroupReservations = () => {
             <p className="text-muted-foreground">
               {filteredReservations.length} réservation
               {filteredReservations.length !== 1 ? "s" : ""} le{" "}
-              {format(selectedDate, "d 'de' MMMM yyyy", { locale: es })}
+              {format(selectedDate, "d 'de' MMMM yyyy", { locale: getDateLocale() })}
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -268,7 +283,7 @@ const AdminGroupReservations = () => {
                   className="w-[280px] justify-start text-left font-normal"
                 >
                   <CalendarIcon className="mr-2 h-4 w-4" />
-                  {format(selectedDate, "PPP", { locale: es })}
+                  {format(selectedDate, "PPP", { locale: getDateLocale() })}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="start">
@@ -313,7 +328,7 @@ const AdminGroupReservations = () => {
                 {filteredReservations.map((reservation) => (
                   <TableRow key={reservation.id}>
                     <TableCell>
-                      {new Date(reservation.date).toLocaleDateString("es-ES")}
+                      {format(new Date(reservation.date), "P", { locale: getDateLocale() })}
                     </TableCell>
                     <TableCell className="font-medium">{reservation.name}</TableCell>
                     <TableCell>
