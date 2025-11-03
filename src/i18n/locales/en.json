@@ -93,9 +93,10 @@
     "backToChoice": "← Back to choice"
   },
   "footer": {
-    "address": "123 Rue de la Gastronomie, 75001 Paris, France",
-    "phone": "Phone",
-    "email": "Email",
+    "description": "Franco-South American gastronomic restaurant in the heart of Paris's 14th arrondissement.",
+    "address": "123 Rue Didot, 75014 Paris, France",
+    "phone": "+33 9 83 38 08 18",
+    "email": "restaurantgalia@hotmail.com",
     "hours": "Opening Hours",
     "lunch": "Lunch: 12:00 PM - 2:30 PM",
     "dinner": "Dinner: 7:00 PM - 10:30 PM",

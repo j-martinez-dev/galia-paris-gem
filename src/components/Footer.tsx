@@ -47,7 +47,7 @@ const Footer = () => {
           <div>
             <h3 className="text-2xl font-serif font-bold text-primary mb-4">Galia</h3>
             <p className="text-muted-foreground leading-relaxed">
-              Restaurant gastronomique franco-sudaméricain au cœur du 14ᵉ arrondissement de Paris.
+              {t("footer.description")}
             </p>
           </div>
 
@@ -60,11 +60,15 @@ const Footer = () => {
               </div>
               <div className="flex items-center">
                 <Phone className="w-5 h-5 mr-2 flex-shrink-0" />
-                <span>{t("footer.phone")}: +33 1 XX XX XX XX</span>
+                <a href={`tel:${t("footer.phone").replace(/\s/g, '')}`} className="hover:text-primary transition-colors">
+                  {t("footer.phone")}
+                </a>
               </div>
               <div className="flex items-center">
                 <Mail className="w-5 h-5 mr-2 flex-shrink-0" />
-                <span>{t("footer.email")}: contact@restaurantgalia.com</span>
+                <a href={`mailto:${t("footer.email")}`} className="hover:text-primary transition-colors">
+                  {t("footer.email")}
+                </a>
               </div>
             </div>
           </div>
