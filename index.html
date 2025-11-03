@@ -3,22 +3,106 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Restaurant Galia - Cuisine Franco-Sud-Américaine par Maxim Godigna | Paris</title>
-    <meta name="description" content="Restaurant Galia à Paris propose une fusion gastronomique franco-sud-américaine unique par le Chef Maxim Godigna. Réservez votre table pour une expérience culinaire exceptionnelle." />
+    
+    <!-- Primary Meta Tags -->
+    <title>Restaurant Galia - Cuisine Franco-Sudaméricaine Gastronomique à Paris 14ème</title>
+    <meta name="title" content="Restaurant Galia - Cuisine Franco-Sudaméricaine Gastronomique à Paris 14ème" />
+    <meta name="description" content="Restaurant Galia, cuisine gastronomique franco-sudaméricaine par le Chef Maxim Godigna. Fusion innovante de saveurs françaises et sud-américaines au cœur du 14ème arrondissement de Paris. Réservation en ligne." />
+    <meta name="keywords" content="restaurant paris, gastronomie française, cuisine sud-américaine, chef maxim godigna, restaurant 14ème, restaurant didot, fusion gastronomique, réservation restaurant paris" />
     <meta name="author" content="Restaurant Galia" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://restaurantgalia.lovable.app/" />
     
     <!-- Preconnect to Supabase API for faster data loading -->
     <link rel="preconnect" href="https://oreqnxqwyfkzvbfqxpcj.supabase.co" crossorigin />
     <link rel="dns-prefetch" href="https://oreqnxqwyfkzvbfqxpcj.supabase.co" />
 
-    <meta property="og:title" content="Restaurant Galia - Gastronomie Franco-Sud-Américaine | Paris" />
-    <meta property="og:description" content="Découvrez la cuisine bistronomique du Chef Maxim Godigna au Restaurant Galia Paris. Une fusion unique entre tradition française et saveurs sud-américaines." />
-    <meta property="og:type" content="website" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:url" content="https://restaurantgalia.lovable.app/" />
+    <meta property="og:title" content="Restaurant Galia - Cuisine Franco-Sudaméricaine Gastronomique" />
+    <meta property="og:description" content="Découvrez la cuisine fusion franco-sudaméricaine du Chef Maxim Godigna au Restaurant Galia, 123 Rue Didot, Paris 14ème. Réservation en ligne disponible." />
     <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:site" content="@lovable_dev" />
+    <meta property="twitter:url" content="https://restaurantgalia.lovable.app/" />
+    <meta property="twitter:title" content="Restaurant Galia - Cuisine Franco-Sudaméricaine Gastronomique" />
+    <meta property="twitter:description" content="Découvrez la cuisine fusion franco-sudaméricaine du Chef Maxim Godigna au Restaurant Galia, 123 Rue Didot, Paris 14ème." />
+    <meta property="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    
+    <!-- Additional SEO Tags -->
+    <meta name="geo.region" content="FR-75" />
+    <meta name="geo.placename" content="Paris" />
+    <meta name="geo.position" content="48.8323;2.3215" />
+    <meta name="ICBM" content="48.8323, 2.3215" />
+    
+    <!-- Language Alternates -->
+    <link rel="alternate" hreflang="fr" href="https://restaurantgalia.lovable.app/" />
+    <link rel="alternate" hreflang="es" href="https://restaurantgalia.lovable.app/" />
+    <link rel="alternate" hreflang="en" href="https://restaurantgalia.lovable.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://restaurantgalia.lovable.app/" />
+    
+    <!-- Structured Data - Restaurant -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Restaurant Galia",
+      "image": "https://lovable.dev/opengraph-image-p98pqg.png",
+      "url": "https://restaurantgalia.lovable.app",
+      "telephone": "+33983380818",
+      "email": "restaurantgalia@hotmail.com",
+      "priceRange": "€€€",
+      "servesCuisine": ["French", "South American", "Fusion"],
+      "acceptsReservations": "True",
+      "menu": "https://restaurantgalia.lovable.app/#menu",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Rue Didot",
+        "addressLocality": "Paris",
+        "postalCode": "75014",
+        "addressCountry": "FR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 48.8323,
+        "longitude": 2.3215
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "12:00",
+          "closes": "14:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "19:00",
+          "closes": "22:30"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/godigna_chef/"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "150"
+      },
+      "chef": {
+        "@type": "Person",
+        "name": "Maxim Godigna",
+        "jobTitle": "Chef Exécutif",
+        "description": "Chef diplômé de Grégoire Ferrandi, spécialiste de la fusion franco-sudaméricaine"
+      }
+    }
+    </script>
   </head>
 
   <body>
