@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -24,6 +24,8 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
+import { format, addDays } from "date-fns";
+import { es } from "date-fns/locale";
 
 const reservationSchema = z.object({
   name: z.string().min(2).max(100),
@@ -39,6 +41,8 @@ type ReservationFormData = z.infer<typeof reservationSchema>;
 
 const ReservationForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [availableDates, setAvailableDates] = useState<Date[]>([]);
+  const [selectedDate, setSelectedDate] = useState<string>("");
   const { toast } = useToast();
   const { t } = useTranslation();
 
@@ -54,6 +58,40 @@ const ReservationForm = () => {
       message: "",
     },
   });
+
+  useEffect(() => {
+    fetchAvailableDates();
+  }, []);
+
+  const fetchAvailableDates = async () => {
+    const { data: openingHours } = await supabase
+      .from("opening_hours")
+      .select("*");
+
+    const dates: Date[] = [];
+    let currentDate = new Date();
+    let daysChecked = 0;
+
+    while (dates.length < 3 && daysChecked < 14) {
+      const dayOfWeek = currentDate.getDay();
+      const hour = openingHours?.find((h) => h.day_of_week === dayOfWeek);
+
+      if (hour && !hour.is_closed) {
+        dates.push(new Date(currentDate));
+      }
+
+      currentDate = addDays(currentDate, 1);
+      daysChecked++;
+    }
+
+    setAvailableDates(dates);
+  };
+
+  const handleDateSelect = (date: Date) => {
+    const formattedDate = format(date, "yyyy-MM-dd");
+    setSelectedDate(formattedDate);
+    form.setValue("date", formattedDate);
+  };
 
   const onSubmit = async (data: ReservationFormData) => {
     setIsSubmitting(true);
@@ -176,19 +214,38 @@ const ReservationForm = () => {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="date"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("reservation.date")}</FormLabel>
-                    <FormControl>
-                      <Input type="date" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="md:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="date"
+                  render={() => (
+                    <FormItem>
+                      <FormLabel>{t("reservation.date")}</FormLabel>
+                      <div className="flex gap-2">
+                        {availableDates.map((date, index) => (
+                          <Button
+                            key={index}
+                            type="button"
+                            variant={selectedDate === format(date, "yyyy-MM-dd") ? "default" : "outline"}
+                            onClick={() => handleDateSelect(date)}
+                            className="flex-1"
+                          >
+                            <div className="text-center">
+                              <div className="font-semibold">
+                                {format(date, "EEE", { locale: es })}
+                              </div>
+                              <div className="text-sm">
+                                {format(date, "dd MMM", { locale: es })}
+                              </div>
+                            </div>
+                          </Button>
+                        ))}
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
 
               <FormField
                 control={form.control}
