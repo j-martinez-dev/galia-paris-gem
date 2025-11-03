@@ -3,9 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Users, UsersRound } from "lucide-react";
 import ReservationForm from "./ReservationForm";
 import GroupReservationForm from "./GroupReservationForm";
+import { useTranslation } from "react-i18next";
 
 const ReservationTypeSelector = () => {
   const [reservationType, setReservationType] = useState<"normal" | "group" | null>(null);
+  const { t } = useTranslation();
 
   if (reservationType === "normal") {
     return (
@@ -16,7 +18,7 @@ const ReservationTypeSelector = () => {
             onClick={() => setReservationType(null)}
             className="mb-4"
           >
-            ← Retour au choix
+            {t("reservation.backToChoice")}
           </Button>
         </div>
         <ReservationForm />
@@ -33,7 +35,7 @@ const ReservationTypeSelector = () => {
             onClick={() => setReservationType(null)}
             className="mb-4"
           >
-            ← Retour au choix
+            {t("reservation.backToChoice")}
           </Button>
         </div>
         <GroupReservationForm />
@@ -45,10 +47,10 @@ const ReservationTypeSelector = () => {
     <section id="reservations" className="py-32 bg-background">
       <div className="container mx-auto px-4">
         <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-6 text-primary">
-          Réservations
+          {t("reservation.title")}
         </h2>
         <p className="text-center text-muted-foreground mb-20 max-w-2xl mx-auto text-lg">
-          Choisissez le type de réservation qui vous convient
+          {t("reservation.subtitle")}
         </p>
 
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
@@ -59,12 +61,12 @@ const ReservationTypeSelector = () => {
                 <Users className="w-10 h-10 text-primary" />
               </div>
               <div>
-                <h3 className="text-2xl font-serif font-bold mb-2">Réservation Normale</h3>
+                <h3 className="text-2xl font-serif font-bold mb-2">{t("reservation.normal.title")}</h3>
                 <p className="text-muted-foreground mb-4">
-                  Pour 1 à 8 personnes
+                  {t("reservation.normal.subtitle")}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Réservation rapide et confirmation immédiate pour votre table
+                  {t("reservation.normal.description")}
                 </p>
               </div>
               <Button
@@ -72,7 +74,7 @@ const ReservationTypeSelector = () => {
                 className="w-full"
                 size="lg"
               >
-                Réserver maintenant
+                {t("reservation.normal.cta")}
               </Button>
             </div>
           </div>
@@ -84,12 +86,12 @@ const ReservationTypeSelector = () => {
                 <UsersRound className="w-10 h-10 text-accent" />
               </div>
               <div>
-                <h3 className="text-2xl font-serif font-bold mb-2">Réservation de Groupe</h3>
+                <h3 className="text-2xl font-serif font-bold mb-2">{t("reservation.group.title")}</h3>
                 <p className="text-muted-foreground mb-4">
-                  Pour 8 personnes ou plus
+                  {t("reservation.group.subtitle")}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Idéal pour événements, anniversaires et réunions d'entreprise
+                  {t("reservation.group.description")}
                 </p>
               </div>
               <Button
@@ -98,7 +100,7 @@ const ReservationTypeSelector = () => {
                 className="w-full"
                 size="lg"
               >
-                Demander un devis
+                {t("reservation.group.cta")}
               </Button>
             </div>
           </div>

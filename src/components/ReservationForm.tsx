@@ -287,7 +287,7 @@ const ReservationForm = () => {
                       </SelectContent>
                     </Select>
                     <p className="text-xs text-muted-foreground mt-1">
-                      Pour plus de 8 personnes, utilisez la réservation de groupe
+                      {t("reservation.guestsNote")}
                     </p>
                     <FormMessage />
                   </FormItem>
@@ -371,7 +371,7 @@ const ReservationForm = () => {
                         </div>
                       ) : (
                         <p className="text-sm text-muted-foreground">
-                          Selecciona primero una fecha
+                          {t("reservation.selectDate")}
                         </p>
                       )}
                       <FormMessage />

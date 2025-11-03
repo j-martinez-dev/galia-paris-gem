@@ -5,6 +5,7 @@ import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useTranslation } from "react-i18next";
 import {
   Form,
   FormControl,
@@ -51,6 +52,7 @@ const GroupReservationForm = () => {
   const [availableDates, setAvailableDates] = useState<Date[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>("");
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const form = useForm<GroupReservationFormData>({
     resolver: zodResolver(groupReservationSchema),
@@ -125,8 +127,8 @@ const GroupReservationForm = () => {
       if (error) throw error;
 
       toast({
-        title: "Demande de réservation de groupe envoyée !",
-        description: "Nous vous contacterons prochainement pour confirmer votre réservation.",
+        title: t("reservation.group.successTitle"),
+        description: t("reservation.group.successDescription"),
       });
 
       form.reset();
@@ -147,7 +149,7 @@ const GroupReservationForm = () => {
     <div className="max-w-3xl mx-auto">
       <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8">
         <p className="text-sm text-yellow-800">
-          ⚠️ Nous recevons de nombreuses demandes et souvent notre réponse peut arriver dans vos spams, pensez à vérifier 😊
+          {t("reservation.group.warning")}
         </p>
       </div>
 
@@ -162,9 +164,9 @@ const GroupReservationForm = () => {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nom *</FormLabel>
+                  <FormLabel>{t("reservation.name")} *</FormLabel>
                   <FormControl>
-                    <Input placeholder="Votre nom" {...field} />
+                    <Input placeholder={t("reservation.name")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -176,9 +178,9 @@ const GroupReservationForm = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email *</FormLabel>
+                  <FormLabel>{t("reservation.email")} *</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="votre@email.com" {...field} />
+                    <Input type="email" placeholder={t("reservation.email")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -190,9 +192,9 @@ const GroupReservationForm = () => {
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Téléphone *</FormLabel>
+                  <FormLabel>{t("reservation.phone")} *</FormLabel>
                   <FormControl>
-                    <Input type="tel" placeholder="Votre téléphone" {...field} />
+                    <Input type="tel" placeholder={t("reservation.phone")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -204,12 +206,12 @@ const GroupReservationForm = () => {
               name="guests"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nombre de personnes (min 8) *</FormLabel>
+                  <FormLabel>{t("reservation.guests")} (min 8) *</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
                       min="8"
-                      placeholder="Nombre de personnes"
+                      placeholder={t("reservation.guests")}
                       {...field}
                     />
                   </FormControl>
@@ -224,7 +226,7 @@ const GroupReservationForm = () => {
                 name="date"
                 render={() => (
                   <FormItem>
-                    <FormLabel>Date *</FormLabel>
+                    <FormLabel>{t("reservation.date")} *</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button
@@ -237,7 +239,7 @@ const GroupReservationForm = () => {
                           <CalendarIcon className="mr-2 h-4 w-4" />
                           {selectedDate
                             ? format(new Date(selectedDate), "PPP", { locale: es })
-                            : "Sélectionnez une date"}
+                            : t("reservation.selectDate")}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0" align="start">
@@ -264,16 +266,16 @@ const GroupReservationForm = () => {
               name="meal_type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Sélectionnez *</FormLabel>
+                  <FormLabel>{t("reservation.group.mealType")} *</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Demande pour un midi ou un soir" />
+                        <SelectValue placeholder={t("reservation.group.mealTypePlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="lunch">Midi</SelectItem>
-                      <SelectItem value="dinner">Soir</SelectItem>
+                      <SelectItem value="lunch">{t("reservation.group.lunch")}</SelectItem>
+                      <SelectItem value="dinner">{t("reservation.group.dinner")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -286,11 +288,11 @@ const GroupReservationForm = () => {
               name="time_slot"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Choix du créneau *</FormLabel>
+                  <FormLabel>{t("reservation.group.timeSlot")} *</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Sélectionnez un créneau" />
+                        <SelectValue placeholder={t("reservation.group.timeSlotPlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -315,9 +317,9 @@ const GroupReservationForm = () => {
                 name="occasion"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Occasion</FormLabel>
+                    <FormLabel>{t("reservation.group.occasion")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex: Anniversaire, réunion d'entreprise..." {...field} />
+                      <Input placeholder={t("reservation.group.occasionPlaceholder")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -331,10 +333,10 @@ const GroupReservationForm = () => {
                 name="arrival_departure_time"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>À quelles heures pensez-vous arriver et partir ?</FormLabel>
+                    <FormLabel>{t("reservation.group.arrivalTime")}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Ex: Arrivée vers 19h, départ vers 23h"
+                        placeholder={t("reservation.group.arrivalTimePlaceholder")}
                         className="resize-none"
                         {...field}
                       />
@@ -351,10 +353,10 @@ const GroupReservationForm = () => {
                 name="allergies"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Aurez-vous des allergies ou régimes spécifiques ?</FormLabel>
+                    <FormLabel>{t("reservation.group.allergies")}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Détaillez les allergies ou régimes alimentaires..."
+                        placeholder={t("reservation.group.allergiesPlaceholder")}
                         className="resize-none"
                         {...field}
                       />
@@ -371,10 +373,10 @@ const GroupReservationForm = () => {
                 name="flexibility"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>En cas d'indisponibilité, êtes-vous flexible ?</FormLabel>
+                    <FormLabel>{t("reservation.group.flexibility")}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Ex: Oui, nous pouvons changer de date"
+                        placeholder={t("reservation.group.flexibilityPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -390,10 +392,10 @@ const GroupReservationForm = () => {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Commentaires</FormLabel>
+                    <FormLabel>{t("reservation.group.comments")}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Informations supplémentaires..."
+                        placeholder={t("reservation.group.commentsPlaceholder")}
                         className="resize-none"
                         {...field}
                       />
@@ -414,10 +416,10 @@ const GroupReservationForm = () => {
             {isSubmitting ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Envoi en cours...
+                {t("reservation.submitting")}
               </>
             ) : (
-              "Envoyer la demande"
+              t("reservation.group.submitGroup")
             )}
           </Button>
         </form>
