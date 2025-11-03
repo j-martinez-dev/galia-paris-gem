@@ -43,6 +43,8 @@ const ReservationForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [availableDates, setAvailableDates] = useState<Date[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>("");
+  const [availableTimeSlots, setAvailableTimeSlots] = useState<string[]>([]);
+  const [selectedTime, setSelectedTime] = useState<string>("");
   const { toast } = useToast();
   const { t } = useTranslation();
 
@@ -87,10 +89,65 @@ const ReservationForm = () => {
     setAvailableDates(dates);
   };
 
-  const handleDateSelect = (date: Date) => {
+  const generateTimeSlots = (startTime: string, endTime: string): string[] => {
+    const slots: string[] = [];
+    const [startHour, startMinute] = startTime.split(':').map(Number);
+    const [endHour, endMinute] = endTime.split(':').map(Number);
+    
+    let currentHour = startHour;
+    let currentMinute = startMinute;
+    
+    while (
+      currentHour < endHour || 
+      (currentHour === endHour && currentMinute < endMinute)
+    ) {
+      slots.push(`${String(currentHour).padStart(2, '0')}:${String(currentMinute).padStart(2, '0')}`);
+      
+      currentMinute += 30;
+      if (currentMinute >= 60) {
+        currentMinute = 0;
+        currentHour++;
+      }
+    }
+    
+    return slots;
+  };
+
+  const handleDateSelect = async (date: Date) => {
     const formattedDate = format(date, "yyyy-MM-dd");
     setSelectedDate(formattedDate);
+    setSelectedTime("");
     form.setValue("date", formattedDate);
+    form.setValue("time", "");
+    
+    // Get opening hours for this day of week
+    const dayOfWeek = date.getDay();
+    const { data: openingHours } = await supabase
+      .from("opening_hours")
+      .select("*")
+      .eq("day_of_week", dayOfWeek)
+      .single();
+    
+    if (openingHours && !openingHours.is_closed) {
+      const slots: string[] = [];
+      
+      // Add lunch slots
+      if (!openingHours.is_lunch_closed && openingHours.lunch_open_time && openingHours.lunch_close_time) {
+        slots.push(...generateTimeSlots(openingHours.lunch_open_time, openingHours.lunch_close_time));
+      }
+      
+      // Add dinner slots
+      if (!openingHours.is_dinner_closed && openingHours.dinner_open_time && openingHours.dinner_close_time) {
+        slots.push(...generateTimeSlots(openingHours.dinner_open_time, openingHours.dinner_close_time));
+      }
+      
+      setAvailableTimeSlots(slots);
+    }
+  };
+
+  const handleTimeSelect = (time: string) => {
+    setSelectedTime(time);
+    form.setValue("time", time);
   };
 
   const onSubmit = async (data: ReservationFormData) => {
@@ -126,10 +183,6 @@ const ReservationForm = () => {
     }
   };
 
-  const timeSlots = [
-    "12:00", "12:30", "13:00", "13:30", "14:00",
-    "19:00", "19:30", "20:00", "20:30", "21:00", "21:30"
-  ];
 
   return (
     <section id="reservations" className="py-32 bg-background">
@@ -247,30 +300,37 @@ const ReservationForm = () => {
                 />
               </div>
 
-              <FormField
-                control={form.control}
-                name="time"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("reservation.time")}</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t("reservation.time")} />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {timeSlots.map((time) => (
-                          <SelectItem key={time} value={time}>
-                            {time}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="md:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="time"
+                  render={() => (
+                    <FormItem>
+                      <FormLabel>{t("reservation.time")}</FormLabel>
+                      {selectedDate ? (
+                        <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
+                          {availableTimeSlots.map((time) => (
+                            <Button
+                              key={time}
+                              type="button"
+                              variant={selectedTime === time ? "default" : "outline"}
+                              onClick={() => handleTimeSelect(time)}
+                              className="h-auto py-2"
+                            >
+                              {time}
+                            </Button>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">
+                          Selecciona primero una fecha
+                        </p>
+                      )}
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
             </div>
 
             <FormField
