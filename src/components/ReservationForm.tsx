@@ -92,21 +92,26 @@ const ReservationForm = () => {
     setAvailableDates(dates);
   };
 
-  const generateTimeSlots = (startTime: string, endTime: string): string[] => {
+  const generateTimeSlots = (startTime: string, endTime: string, maxTime: string): string[] => {
     const slots: string[] = [];
     const [startHour, startMinute] = startTime.split(':').map(Number);
     const [endHour, endMinute] = endTime.split(':').map(Number);
+    const [maxHour, maxMinute] = maxTime.split(':').map(Number);
     
     let currentHour = startHour;
     let currentMinute = startMinute;
     
+    // Use the earliest end time between endTime and maxTime
+    const effectiveEndHour = Math.min(endHour, maxHour);
+    const effectiveEndMinute = endHour === maxHour ? Math.min(endMinute, maxMinute) : (endHour < maxHour ? endMinute : maxMinute);
+    
     while (
-      currentHour < endHour || 
-      (currentHour === endHour && currentMinute < endMinute)
+      currentHour < effectiveEndHour || 
+      (currentHour === effectiveEndHour && currentMinute <= effectiveEndMinute)
     ) {
       slots.push(`${String(currentHour).padStart(2, '0')}:${String(currentMinute).padStart(2, '0')}`);
       
-      currentMinute += 30;
+      currentMinute += 15;
       if (currentMinute >= 60) {
         currentMinute = 0;
         currentHour++;
@@ -134,14 +139,14 @@ const ReservationForm = () => {
     if (openingHours && !openingHours.is_closed) {
       const slots: string[] = [];
       
-      // Add lunch slots
+      // Add lunch slots (max 13:30)
       if (!openingHours.is_lunch_closed && openingHours.lunch_open_time && openingHours.lunch_close_time) {
-        slots.push(...generateTimeSlots(openingHours.lunch_open_time, openingHours.lunch_close_time));
+        slots.push(...generateTimeSlots(openingHours.lunch_open_time, openingHours.lunch_close_time, "13:30"));
       }
       
-      // Add dinner slots
+      // Add dinner slots (max 20:30)
       if (!openingHours.is_dinner_closed && openingHours.dinner_open_time && openingHours.dinner_close_time) {
-        slots.push(...generateTimeSlots(openingHours.dinner_open_time, openingHours.dinner_close_time));
+        slots.push(...generateTimeSlots(openingHours.dinner_open_time, openingHours.dinner_close_time, "20:30"));
       }
       
       setAvailableTimeSlots(slots);
