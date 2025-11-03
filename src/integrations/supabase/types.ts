@@ -44,6 +44,63 @@ export type Database = {
         }
         Relationships: []
       }
+      group_reservations: {
+        Row: {
+          allergies: string | null
+          arrival_departure_time: string | null
+          created_at: string
+          date: string
+          email: string
+          flexibility: string | null
+          guests: number
+          id: string
+          meal_type: string
+          message: string | null
+          name: string
+          occasion: string | null
+          phone: string
+          status: string
+          time_slot: string
+          updated_at: string
+        }
+        Insert: {
+          allergies?: string | null
+          arrival_departure_time?: string | null
+          created_at?: string
+          date: string
+          email: string
+          flexibility?: string | null
+          guests: number
+          id?: string
+          meal_type: string
+          message?: string | null
+          name: string
+          occasion?: string | null
+          phone: string
+          status?: string
+          time_slot: string
+          updated_at?: string
+        }
+        Update: {
+          allergies?: string | null
+          arrival_departure_time?: string | null
+          created_at?: string
+          date?: string
+          email?: string
+          flexibility?: string | null
+          guests?: number
+          id?: string
+          meal_type?: string
+          message?: string | null
+          name?: string
+          occasion?: string | null
+          phone?: string
+          status?: string
+          time_slot?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       menu_items: {
         Row: {
           category: string

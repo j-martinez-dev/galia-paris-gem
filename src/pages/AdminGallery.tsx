@@ -251,6 +251,9 @@ const AdminGallery = () => {
             <Button variant="outline" onClick={() => navigate("/admin/dashboard")}>
               Reservas
             </Button>
+            <Button variant="outline" onClick={() => navigate("/admin/group-reservations")}>
+              Grupos
+            </Button>
             <Button variant="outline" onClick={() => navigate("/admin/menu")}>
               Menú
             </Button>

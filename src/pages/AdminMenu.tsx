@@ -279,6 +279,9 @@ const AdminMenu = () => {
             <Button variant="outline" onClick={() => navigate("/admin/dashboard")}>
               Reservas
             </Button>
+            <Button variant="outline" onClick={() => navigate("/admin/group-reservations")}>
+              Grupos
+            </Button>
             <Button variant="outline" onClick={() => navigate("/admin/gallery")}>
               Galería
             </Button>

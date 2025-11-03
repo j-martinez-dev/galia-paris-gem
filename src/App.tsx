@@ -12,6 +12,7 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const AdminMenu = lazy(() => import("./pages/AdminMenu"));
 const AdminGallery = lazy(() => import("./pages/AdminGallery"));
 const AdminOpeningHours = lazy(() => import("./pages/AdminOpeningHours"));
+const AdminGroupReservations = lazy(() => import("./pages/AdminGroupReservations"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/admin" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/group-reservations" element={<AdminGroupReservations />} />
             <Route path="/admin/menu" element={<AdminMenu />} />
             <Route path="/admin/gallery" element={<AdminGallery />} />
             <Route path="/admin/opening-hours" element={<AdminOpeningHours />} />

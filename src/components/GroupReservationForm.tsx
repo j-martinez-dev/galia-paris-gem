@@ -1,0 +1,429 @@
+import { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { Loader2, CalendarIcon } from "lucide-react";
+import { format, addDays } from "date-fns";
+import { es } from "date-fns/locale";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+
+const groupReservationSchema = z.object({
+  name: z.string().min(2).max(100),
+  email: z.string().email().max(255),
+  phone: z.string().min(10).max(20),
+  date: z.string().min(1),
+  meal_type: z.string().min(1),
+  time_slot: z.string().min(1),
+  guests: z.string().min(1),
+  occasion: z.string().max(500).optional(),
+  arrival_departure_time: z.string().max(500).optional(),
+  allergies: z.string().max(1000).optional(),
+  flexibility: z.string().max(500).optional(),
+  message: z.string().max(1000).optional(),
+});
+
+type GroupReservationFormData = z.infer<typeof groupReservationSchema>;
+
+const GroupReservationForm = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [availableDates, setAvailableDates] = useState<Date[]>([]);
+  const [selectedDate, setSelectedDate] = useState<string>("");
+  const { toast } = useToast();
+
+  const form = useForm<GroupReservationFormData>({
+    resolver: zodResolver(groupReservationSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      date: "",
+      meal_type: "",
+      time_slot: "",
+      guests: "",
+      occasion: "",
+      arrival_departure_time: "",
+      allergies: "",
+      flexibility: "",
+      message: "",
+    },
+  });
+
+  useEffect(() => {
+    fetchAvailableDates();
+  }, []);
+
+  const fetchAvailableDates = async () => {
+    const { data: openingHours } = await supabase
+      .from("opening_hours")
+      .select("*");
+
+    const dates: Date[] = [];
+    let currentDate = new Date();
+    let daysChecked = 0;
+
+    while (dates.length < 7 && daysChecked < 30) {
+      const dayOfWeek = currentDate.getDay();
+      const hour = openingHours?.find((h) => h.day_of_week === dayOfWeek);
+
+      if (hour && !hour.is_closed) {
+        dates.push(new Date(currentDate));
+      }
+
+      currentDate = addDays(currentDate, 1);
+      daysChecked++;
+    }
+
+    setAvailableDates(dates);
+  };
+
+  const handleDateSelect = (date: Date) => {
+    const formattedDate = format(date, "yyyy-MM-dd");
+    setSelectedDate(formattedDate);
+    form.setValue("date", formattedDate);
+  };
+
+  const onSubmit = async (data: GroupReservationFormData) => {
+    setIsSubmitting(true);
+    try {
+      const { error } = await supabase.from("group_reservations").insert({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        date: data.date,
+        meal_type: data.meal_type,
+        time_slot: data.time_slot,
+        guests: parseInt(data.guests),
+        occasion: data.occasion,
+        arrival_departure_time: data.arrival_departure_time,
+        allergies: data.allergies,
+        flexibility: data.flexibility,
+        message: data.message,
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: "Demande de réservation de groupe envoyée !",
+        description: "Nous vous contacterons prochainement pour confirmer votre réservation.",
+      });
+
+      form.reset();
+      setSelectedDate("");
+    } catch (error) {
+      console.error("Erreur lors de la réservation de groupe:", error);
+      toast({
+        title: "Erreur",
+        description: "Une erreur est survenue. Veuillez réessayer.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="max-w-3xl mx-auto">
+      <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8">
+        <p className="text-sm text-yellow-800">
+          ⚠️ Nous recevons de nombreuses demandes et souvent notre réponse peut arriver dans vos spams, pensez à vérifier 😊
+        </p>
+      </div>
+
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="space-y-6 bg-card p-10 rounded-lg border border-border shadow-lg"
+        >
+          <div className="grid md:grid-cols-2 gap-6">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nom *</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Votre nom" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email *</FormLabel>
+                  <FormControl>
+                    <Input type="email" placeholder="votre@email.com" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Téléphone *</FormLabel>
+                  <FormControl>
+                    <Input type="tel" placeholder="Votre téléphone" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="guests"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nombre de personnes (min 8) *</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      min="8"
+                      placeholder="Nombre de personnes"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="md:col-span-2">
+              <FormField
+                control={form.control}
+                name="date"
+                render={() => (
+                  <FormItem>
+                    <FormLabel>Date *</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "w-full justify-start text-left font-normal",
+                            !selectedDate && "text-muted-foreground"
+                          )}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {selectedDate
+                            ? format(new Date(selectedDate), "PPP", { locale: es })
+                            : "Sélectionnez une date"}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={selectedDate ? new Date(selectedDate) : undefined}
+                          onSelect={(date) => date && handleDateSelect(date)}
+                          disabled={(date) =>
+                            date < new Date(new Date().setHours(0, 0, 0, 0))
+                          }
+                          initialFocus
+                          className={cn("p-3 pointer-events-auto")}
+                        />
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="meal_type"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Sélectionnez *</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Demande pour un midi ou un soir" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="lunch">Midi</SelectItem>
+                      <SelectItem value="dinner">Soir</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="time_slot"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Choix du créneau *</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Sélectionnez un créneau" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="12:00 - Déjeuner">12:00 - Déjeuner</SelectItem>
+                      <SelectItem value="12:30 - Déjeuner">12:30 - Déjeuner</SelectItem>
+                      <SelectItem value="19:00 - Dîner ou cocktail, à partir de 19h">
+                        19:00 - Dîner ou cocktail, à partir de 19h
+                      </SelectItem>
+                      <SelectItem value="19:30 - Dîner ou cocktail, à partir de 19h30">
+                        19:30 - Dîner ou cocktail, à partir de 19h30
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="md:col-span-2">
+              <FormField
+                control={form.control}
+                name="occasion"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Occasion</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Ex: Anniversaire, réunion d'entreprise..." {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <FormField
+                control={form.control}
+                name="arrival_departure_time"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>À quelles heures pensez-vous arriver et partir ?</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Ex: Arrivée vers 19h, départ vers 23h"
+                        className="resize-none"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <FormField
+                control={form.control}
+                name="allergies"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Aurez-vous des allergies ou régimes spécifiques ?</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Détaillez les allergies ou régimes alimentaires..."
+                        className="resize-none"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <FormField
+                control={form.control}
+                name="flexibility"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>En cas d'indisponibilité, êtes-vous flexible ?</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="Ex: Oui, nous pouvons changer de date"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <FormField
+                control={form.control}
+                name="message"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Commentaires</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Informations supplémentaires..."
+                        className="resize-none"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          </div>
+
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+            size="lg"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Envoi en cours...
+              </>
+            ) : (
+              "Envoyer la demande"
+            )}
+          </Button>
+        </form>
+      </Form>
+    </div>
+  );
+};
+
+export default GroupReservationForm;

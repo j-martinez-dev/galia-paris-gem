@@ -281,11 +281,14 @@ const ReservationForm = () => {
                       <SelectContent>
                         {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
                           <SelectItem key={num} value={num.toString()}>
-                            {num}
+                            {num} {num === 1 ? "persona" : "personas"}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Pour plus de 8 personnes, utilisez la réservation de groupe
+                    </p>
                     <FormMessage />
                   </FormItem>
                 )}
