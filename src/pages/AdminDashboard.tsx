@@ -18,8 +18,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, LogOut, Download } from "lucide-react";
+import { Loader2, LogOut, Download, CalendarIcon } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { es } from "date-fns/locale";
 
 interface Reservation {
   id: string;
@@ -38,6 +43,7 @@ const AdminDashboard = () => {
   const [session, setSession] = useState<Session | null>(null);
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -115,9 +121,14 @@ const AdminDashboard = () => {
     navigate("/admin");
   };
 
+  const filteredReservations = reservations.filter(reservation => {
+    const reservationDate = new Date(reservation.date);
+    return reservationDate.toDateString() === selectedDate.toDateString();
+  });
+
   const exportToCSV = () => {
     const headers = ["Nombre", "Email", "Teléfono", "Fecha", "Hora", "Personas", "Mensaje", "Estado"];
-    const rows = reservations.map(r => [
+    const rows = filteredReservations.map(r => [
       r.name,
       r.email,
       r.phone,
@@ -188,18 +199,37 @@ const AdminDashboard = () => {
           <div>
             <h2 className="text-3xl font-semibold text-foreground mb-2">Réservations</h2>
             <p className="text-muted-foreground">
-              {reservations.length} réservation{reservations.length !== 1 ? "s" : ""} au total
+              {filteredReservations.length} réservation{filteredReservations.length !== 1 ? "s" : ""} le {format(selectedDate, "d 'de' MMMM yyyy", { locale: es })}
             </p>
           </div>
-          <Button onClick={exportToCSV} variant="outline">
-            <Download className="w-4 h-4 mr-2" />
-            Exportar CSV
-          </Button>
+          <div className="flex items-center gap-4">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline" className="w-[280px] justify-start text-left font-normal">
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {format(selectedDate, "PPP", { locale: es })}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={(date) => date && setSelectedDate(date)}
+                  initialFocus
+                  className={cn("p-3 pointer-events-auto")}
+                />
+              </PopoverContent>
+            </Popover>
+            <Button onClick={exportToCSV} variant="outline">
+              <Download className="w-4 h-4 mr-2" />
+              Exportar CSV
+            </Button>
+          </div>
         </div>
 
-        {reservations.length === 0 ? (
+        {filteredReservations.length === 0 ? (
           <div className="text-center py-12 bg-card rounded-lg border border-border">
-            <p className="text-muted-foreground text-lg">Aucune réservation pour le moment.</p>
+            <p className="text-muted-foreground text-lg">No hay reservaciones para este día.</p>
           </div>
         ) : (
           <div className="bg-card rounded-lg border border-border overflow-hidden">
@@ -217,7 +247,7 @@ const AdminDashboard = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {reservations.map((reservation) => (
+                {filteredReservations.map((reservation) => (
                   <TableRow key={reservation.id}>
                     <TableCell>
                       {new Date(reservation.date).toLocaleDateString("fr-FR")}
