@@ -14,7 +14,10 @@
   "chef": {
     "title": "The Chef",
     "subtitle": "Maxim Godigna",
-    "description": "Executive chef and owner of Restaurant Galia, Maxim Godigna blends French culinary tradition with the vibrant flavors of South America. With over 20 years of experience in prestigious restaurants, his cuisine reflects a passion for fresh ingredients and refined techniques."
+    "description": "Executive chef and owner of Restaurant Galia, Maxim Godigna blends French culinary tradition with the vibrant flavors of South America. With over 20 years of experience in prestigious restaurants, his cuisine reflects a passion for fresh ingredients and refined techniques.",
+    "paragraph1": "A graduate of the prestigious Grégoire Ferrandi culinary school and coming from world-renowned Michelin-starred establishments such as the Park Hyatt Place Vendôme and Le Paris restaurant at the Le Lutetia hotel, Maxim Godigna created his restaurant Galia in 2015.",
+    "paragraph2": "With an Italian-Venezuelan father and a French mother, Maxim Godigna has been immersed in these different cultures from a very young age.",
+    "paragraph3": "The chef's cuisine is a Franco-South American fusion with a menu that changes weekly according to his inspiration. All dishes are prepared on-site using fresh and refined products."
   },
   "menu": {
     "title": "Our Menu",
