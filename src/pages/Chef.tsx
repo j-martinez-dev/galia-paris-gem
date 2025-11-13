@@ -50,7 +50,11 @@ const Chef = () => {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl md:order-first order-last">
-              <img src={chefMaxim2} alt="Chef Maxim Godigna preparing salmon" className="w-full h-full object-cover" />
+              <img
+                src={chefMaxim2}
+                alt="Chef Maxim Godigna preparing salmon"
+                className="w-full h-full object-cover object-[25%_0%]"
+              />
             </div>
             <div className="space-y-6">
               <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">{t("chefPage.passion.title")}</h2>
