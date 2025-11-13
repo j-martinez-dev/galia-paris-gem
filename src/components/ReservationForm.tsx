@@ -37,7 +37,7 @@ const ReservationForm = () => {
   const [selectedDate, setSelectedDate] = useState<string>("");
   const [availableTimeSlots, setAvailableTimeSlots] = useState<string[]>([]);
   const [selectedTime, setSelectedTime] = useState<string>("");
-  const [hasGiftVoucher, setHasGiftVoucher] = useState<string>("");
+  const [hasGiftVoucher, setHasGiftVoucher] = useState<string>("no");
   const { toast } = useToast();
   const { t, i18n } = useTranslation();
 
@@ -64,7 +64,7 @@ const ReservationForm = () => {
       time: "",
       guests: "",
       message: "",
-      hasGiftVoucher: "",
+      hasGiftVoucher: "no",
       giftVoucherNumber: "",
     },
   });
@@ -201,7 +201,7 @@ const ReservationForm = () => {
       });
 
       form.reset();
-      setHasGiftVoucher("");
+      setHasGiftVoucher("no");
     } catch (error) {
       console.error("Erreur lors de la réservation:", error);
       toast({
