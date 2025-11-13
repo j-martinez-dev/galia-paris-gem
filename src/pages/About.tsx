@@ -1,8 +1,8 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useTranslation } from "react-i18next";
-import galiaCooking from "@/assets/galia-cooking.jpg";
-import galiaDishes from "@/assets/galia-dishes.jpg";
+import chefMaximReal from "@/assets/chef-maxim-real.jpg";
+import chefMaximSeated from "@/assets/chef-maxim-seated.jpg";
 
 const About = () => {
   const { t } = useTranslation();
@@ -31,9 +31,10 @@ const About = () => {
             </div>
             <div className="relative h-[400px] rounded-lg overflow-hidden shadow-xl">
               <img 
-                src={galiaCooking} 
-                alt="Chef Maxim Godigna cooking with flames"
-                className="w-full h-full object-cover"
+                src={chefMaximReal} 
+                alt="Chef Maxim Godigna"
+                className="w-full h-full object-cover object-center"
+                loading="lazy"
               />
             </div>
           </div>
@@ -46,9 +47,10 @@ const About = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative h-[400px] rounded-lg overflow-hidden shadow-xl md:order-first order-last">
               <img 
-                src={galiaDishes} 
-                alt="Chef presenting signature dishes"
-                className="w-full h-full object-cover"
+                src={chefMaximSeated} 
+                alt="Chef Maxim Godigna"
+                className="w-full h-full object-cover object-center"
+                loading="lazy"
               />
             </div>
             <div className="space-y-6">
