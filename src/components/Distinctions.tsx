@@ -37,7 +37,7 @@ const Distinctions = () => {
   ];
 
   return (
-    <section id="distinctions" className="py-32 bg-background">
+    <section id="distinctions" className="py-32 bg-card">
       <div className="container mx-auto px-4">
         <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-8 text-primary">
           {t("distinctions.title")}
@@ -50,7 +50,7 @@ const Distinctions = () => {
           {awards.map((award, index) => (
             <div
               key={index}
-              className="text-center p-10 rounded-lg bg-card border border-border hover:border-accent transition-all hover-scale"
+              className="text-center p-10 rounded-lg bg-background border border-border hover:border-accent transition-all hover-scale"
             >
               <img 
                 src={award.image} 
