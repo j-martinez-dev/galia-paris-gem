@@ -160,18 +160,12 @@ const GroupReservationForm = () => {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8">
-        <p className="text-sm text-yellow-800">
-          {t("reservation.group.warning")}
-        </p>
-      </div>
-
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="space-y-6 bg-card p-10 rounded-lg border border-border shadow-lg"
+          className="space-y-4 md:space-y-6 bg-card p-4 md:p-10 rounded-lg border border-border shadow-lg"
         >
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
             <FormField
               control={form.control}
               name="name"

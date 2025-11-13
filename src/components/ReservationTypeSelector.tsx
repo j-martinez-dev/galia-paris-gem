@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Users, UsersRound } from "lucide-react";
 import ReservationForm from "./ReservationForm";
@@ -8,6 +8,12 @@ import { useTranslation } from "react-i18next";
 const ReservationTypeSelector = () => {
   const [reservationType, setReservationType] = useState<"normal" | "group" | null>(null);
   const { t } = useTranslation();
+
+  useEffect(() => {
+    if (reservationType !== null) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [reservationType]);
 
   if (reservationType === "normal") {
     return (
