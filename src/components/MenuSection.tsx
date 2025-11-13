@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "react-i18next";
+import menuDishImage from "@/assets/menu-dish.jpg";
 
 interface MenuItem {
   id: string;
@@ -58,22 +59,32 @@ const MenuSection = () => {
           {t("menu.title")}
         </h2>
 
-        <div className="max-w-4xl mx-auto space-y-8">
-          {menuItems.map((item) => (
-            <div key={item.id} className="flex justify-between items-start gap-8">
-              <div className="flex-1">
-                <h3 className="text-lg md:text-xl font-bold text-foreground uppercase mb-2 tracking-wide">
-                  {getLocalizedName(item)}
-                </h3>
-                <p className="text-muted-foreground text-sm md:text-base">
-                  {getLocalizedDescription(item)}
-                </p>
+        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto items-center">
+          <div className="space-y-8">
+            {menuItems.map((item) => (
+              <div key={item.id} className="flex justify-between items-start gap-8">
+                <div className="flex-1">
+                  <h3 className="text-lg md:text-xl font-bold text-foreground uppercase mb-2 tracking-wide">
+                    {getLocalizedName(item)}
+                  </h3>
+                  <p className="text-muted-foreground text-sm md:text-base">
+                    {getLocalizedDescription(item)}
+                  </p>
+                </div>
+                <span className="text-xl md:text-2xl font-semibold text-foreground whitespace-nowrap">
+                  {item.price.toFixed(0)}€
+                </span>
               </div>
-              <span className="text-xl md:text-2xl font-semibold text-foreground whitespace-nowrap">
-                {item.price.toFixed(0)}€
-              </span>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <div className="relative hidden md:block">
+            <img 
+              src={menuDishImage} 
+              alt="Plato de menú" 
+              className="w-full h-auto object-contain"
+            />
+          </div>
         </div>
       </div>
     </section>
