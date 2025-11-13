@@ -5,7 +5,7 @@ const ChefSection = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="chef" className="py-32 bg-background">
+    <section id="chef" className="py-32 bg-card">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
           <div className="order-2 md:order-1 space-y-6">
