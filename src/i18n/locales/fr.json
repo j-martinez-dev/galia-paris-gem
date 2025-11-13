@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Accueil",
+    "chef": "Le Chef",
     "gallery": "Galerie",
     "reserve": "Réserver"
   },
@@ -46,6 +47,33 @@
     "title": "Galia c'est la rencontre de deux cultures...",
     "block1": "Aux fourneaux de son restaurant depuis septembre 2015, le chef Godigna propose une carte bistronomique qui change toutes les semaines en fonction de son inspiration. Les assiettes de ce jeune et talentueux cuisinier vous invitent à une découverte culinaire caractérisée par une fusion mêlant tradition et exotisme, le tout préparé à base de produits frais et raffinés. Galia c'est la Gaule en Espagnol, les racines de la France et le prénom de sa fille.\n\nPour démarrer votre séjour, une carte remplie d'apéritifs faits maison: le rhum arrangé vénézuélien du chef, son ponche crema, la Galia Colada ou le cocktail canne.",
     "block2": "Au programme d'un voyage gustatif exceptionnel, vous pourrez déguster les incontournables de cette carte changeante dans laquelle les fruits et les légumes d'Amérique du sud sont à l'honneur. Avec un peu de chance, vous pourrez déguster ses plats signature: le foie gras avec anguille fumée et tamarin, les calamars laqués aux fruits de la passion et son incontournable ceviche à la goyave.\n\nPuis, pour commencer la descente avec douceur, laissez vous surprendre par le \"caraquart\", sa création inspirée d'un dessert typique du Venezuela."
+  },
+  "chefPage": {
+    "mainTitle": "Le Chef",
+    "origines": {
+      "title": "Origines",
+      "paragraph1": "Le chef Maxim Godigna a grandit au Venezuela dans les années 80 au sein d'une famille de médecins mais il n'a jamais souhaité suivre cette longue tradition familiale. Il est aussi le petit fils de Vittorio Godigna, footballeur Italien et premier sélectionneur du Venezuela.",
+      "paragraph2": "Avec un père Italo-Vénézuélien et une mère française, Maxim Godigna s'imprègne de ces différentes cultures depuis son très jeune âge. Il découvre la cuisine vénézuélienne aux côtés de sa grand-mère paternelle \"Maruja\" et profite de ses vacances en France pour se forger le palais avec les recettes de cuisine française de sa \"mémé\". Cependant, le jeune Maxim suit une scolarité internationale très exigeante au Lycée Français de Caracas, ce qui l'éloigne de son intérêt pour la gastronomie et le plonge dans un univers plus didactique.",
+      "paragraph3": "Maxim obtient son Bac ES puis intègre une école d'ingénieurs au Venezuela. Il décide ensuite de quitter son pays natal pour rejoindre sa compagne et poursuivre ses études à Paris, mais il y découvre une nouvelle carrière. Il poursuit d'abord ses études d'ingénieur à l'Université de Versailles puis décide de se tourner vers la cuisine."
+    },
+    "passion": {
+      "title": "Une nouvelle passion, une nouvelle vie",
+      "paragraph1": "Il est admis à l'école Grégoire Ferrandi et profite de chaque instant au sein de cet établissement prestigieux. Il y suit la formation de \"Bachelor de cuisine\" et passe les diplômes de cuisinier, pâtissier et boulanger. Il obtient également un Master en Gestion gastronomique à l'Université Simon Bolivar de Caracas, ce qui lui permet de se former au management d'un restaurant.",
+      "paragraph2": "Sa carrière professionnelle débute au restaurant gastronomique \"Au Gourmand\" dans le quartier de l'Opéra, mais son talent lui permet de gravir les échelons rapidement pour intégrer les équipes des plus grandes tables et Palaces de Paris.",
+      "paragraph3": "Le jeune cuisinier travaille aux côtés du chef étoilé Jean François Rouquette au Park Hyatt Paris-Vendôme où il y découvre l'exigence des grands restaurants étoilés avec des plats transformés en véritables oeuvres d'art."
+    },
+    "culinaryLife": {
+      "title": "Une vie culinaire",
+      "paragraph1": "Quelques années plus tard, il décide d'entamer une nouvelle aventure dans les cuisines du restaurant étoilé \"Paris\", l'incontournable symbole gastronomique du Lutetia, le plus ancien hôtel de la capitale française. Le chef Philippe Renard est à la tête de cette maison et c'est grâce aux années passées à ses côtés que notre chef va développer une cuisine française traditionnelle de haut niveau.",
+      "paragraph2": "Le chef Godigna accepte par la suite de nouvelles propositions et s'occupe des fusions orientales au Buddha Bar Hôtel de Paris, il cuisine lors de nombreux événements pour les ambassades et devient professeur de cuisine pour préparer les élèves au CAP cuisine. Le chef est également jury pour les diplômes de cuisine dans les grandes écoles Parisiennes.",
+      "paragraph3": "Puis, attiré par le succès de l'émission Top chef, le chef Maxim Godigna revient dans les cuisines françaises et devient le second du finaliste Saada. Au cours de ces années, il y découvre le monde des petites brigades et développe sa créativité.\n\nFin 2015, il décide d'ouvrir son premier restaurant dans la Capitale Française."
+    },
+    "roots": {
+      "title": "Le retour à ses racines",
+      "paragraph1": "En 2020, le chef et son épouse décident de se lancer dans un nouveau projet. Il s'agit cette fois-ci de MIKOPÜY, un restaurant décontracté de cuisine vénézuélienne.",
+      "paragraph2": "Le chef Maxim avoue qu'il n'était pas forcément très enthousiaste au début car il avait toujours cuisiné dans des restaurants étoilés et gastronomiques. Cependant, il a réussi à trouver un équilibre avec deux clientèles complètement différentes.",
+      "paragraph3": "Il décide donc de continuer avec cette cuisine bistronomique au restaurant Galia et vous fait découvrir à Mikopüy la cuisine de rue et la culture vénézuélienne."
+    }
   },
   "reservation": {
     "title": "Réservations",

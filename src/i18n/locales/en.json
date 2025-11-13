@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Home",
+    "chef": "The Chef",
     "gallery": "Gallery",
     "reserve": "Reserve"
   },
@@ -46,6 +47,33 @@
     "title": "Galia is where two cultures meet...",
     "block1": "At the helm of his restaurant since September 2015, Chef Godigna offers a bistronomic menu that changes every week according to his inspiration. The dishes of this young and talented chef invite you to a culinary discovery characterized by a fusion blending tradition and exoticism, all prepared with fresh and refined products. Galia is Gaul in Spanish, the roots of France and his daughter's name.\n\nTo start your journey, a menu filled with homemade aperitifs: the chef's Venezuelan arranged rum, his ponche crema, the Galia Colada or the cane cocktail.",
     "block2": "On the program of an exceptional taste journey, you can taste the must-haves of this changing menu where South American fruits and vegetables are honored. With a bit of luck, you can taste his signature dishes: foie gras with smoked eel and tamarind, passion fruit lacquered squid and his unmissable guava ceviche.\n\nThen, to begin the descent with sweetness, let yourself be surprised by the \"caraquart\", his creation inspired by a typical Venezuelan dessert."
+  },
+  "chefPage": {
+    "mainTitle": "The Chef",
+    "origines": {
+      "title": "Origins",
+      "paragraph1": "Chef Maxim Godigna grew up in Venezuela in the 80s in a family of doctors, but he never wanted to follow this long family tradition. He is also the grandson of Vittorio Godigna, Italian footballer and first coach of Venezuela.",
+      "paragraph2": "With an Italian-Venezuelan father and a French mother, Maxim Godigna has been immersed in these different cultures from a very young age. He discovers Venezuelan cuisine alongside his paternal grandmother \"Maruja\" and takes advantage of his vacations in France to develop his palate with French cooking recipes from his \"mémé\". However, young Maxim follows a very demanding international education at the French Lycée in Caracas, which distances him from his interest in gastronomy and immerses him in a more didactic universe.",
+      "paragraph3": "Maxim obtains his ES Baccalaureate then joins an engineering school in Venezuela. He then decides to leave his native country to join his partner and continue his studies in Paris, but there he discovers a new career. He first continues his engineering studies at the University of Versailles then decides to turn to cooking."
+    },
+    "passion": {
+      "title": "A new passion, a new life",
+      "paragraph1": "He is admitted to the Grégoire Ferrandi school and enjoys every moment in this prestigious establishment. He follows the \"Bachelor of Cuisine\" training and passes the diplomas of cook, pastry chef and baker. He also obtains a Master's degree in Gastronomic Management at the Simón Bolívar University in Caracas, which allows him to train in restaurant management.",
+      "paragraph2": "His professional career begins at the gastronomic restaurant \"Au Gourmand\" in the Opera district, but his talent allows him to climb the ranks quickly to join the teams of the greatest tables and Palaces in Paris.",
+      "paragraph3": "The young cook works alongside the starred chef Jean François Rouquette at the Park Hyatt Paris-Vendôme where he discovers the demands of great starred restaurants with dishes transformed into true works of art."
+    },
+    "culinaryLife": {
+      "title": "A culinary life",
+      "paragraph1": "A few years later, he decides to embark on a new adventure in the kitchens of the starred restaurant \"Paris\", the unmissable gastronomic symbol of the Lutetia, the oldest hotel in the French capital. Chef Philippe Renard is at the head of this house and it is thanks to the years spent at his side that our chef will develop high-level traditional French cuisine.",
+      "paragraph2": "Chef Godigna subsequently accepts new proposals and takes care of oriental fusions at the Buddha Bar Hotel in Paris, he cooks at many events for embassies and becomes a cooking teacher to prepare students for the CAP cooking diploma. The chef is also a jury member for cooking diplomas in major Parisian schools.",
+      "paragraph3": "Then, attracted by the success of the Top Chef show, chef Maxim Godigna returns to French kitchens and becomes the second of finalist Saada. During these years, he discovers the world of small brigades and develops his creativity.\n\nAt the end of 2015, he decided to open his first restaurant in the French Capital."
+    },
+    "roots": {
+      "title": "The return to his roots",
+      "paragraph1": "In 2020, the chef and his wife decided to embark on a new project. This time it is MIKOPÜY, a relaxed Venezuelan cuisine restaurant.",
+      "paragraph2": "Chef Maxim admits that he was not necessarily very enthusiastic at first because he had always cooked in starred and gastronomic restaurants. However, he managed to find a balance with two completely different clienteles.",
+      "paragraph3": "He therefore decides to continue with this bistronomic cuisine at the Galia restaurant and introduces you to street food and Venezuelan culture at Mikopüy."
+    }
   },
   "reservation": {
     "title": "Reservations",
