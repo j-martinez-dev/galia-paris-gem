@@ -222,21 +222,21 @@ const ReservationForm = () => {
 
 
   return (
-    <section id="reservations" className="py-32 bg-background">
+    <section id="reservations" className="py-8 md:py-32 bg-background">
       <div className="container mx-auto px-4">
-        <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-6 text-primary">
+        <h2 className="text-4xl md:text-6xl font-serif font-bold text-center mb-4 md:mb-6 text-primary">
           {t("reservation.title")}
         </h2>
-        <p className="text-center text-muted-foreground mb-20 max-w-2xl mx-auto text-lg">
+        <p className="text-center text-muted-foreground mb-8 md:mb-20 max-w-2xl mx-auto text-base md:text-lg">
           Réservez votre table pour une expérience gastronomique inoubliable
         </p>
 
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
-            className="max-w-2xl mx-auto space-y-6 bg-card p-10 rounded-lg border border-border shadow-lg"
+            className="max-w-2xl mx-auto space-y-4 md:space-y-6 bg-card p-4 md:p-10 rounded-lg border border-border shadow-lg"
           >
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-4 md:gap-6">
               <FormField
                 control={form.control}
                 name="name"
@@ -314,20 +314,20 @@ const ReservationForm = () => {
                   render={() => (
                     <FormItem>
                       <FormLabel>{t("reservation.date")}</FormLabel>
-                      <div className="flex gap-2">
+                      <div className="flex gap-1 md:gap-2 flex-wrap">
                         {availableDates.map((date, index) => (
                           <Button
                             key={index}
                             type="button"
                             variant={selectedDate === format(date, "yyyy-MM-dd") ? "default" : "outline"}
                             onClick={() => handleDateSelect(date)}
-                            className="flex-1"
+                            className="flex-1 min-w-[70px]"
                           >
                             <div className="text-center">
-                              <div className="font-semibold">
+                              <div className="font-semibold text-xs md:text-sm">
                                 {format(date, "EEE", { locale: getDateLocale() })}
                               </div>
-                              <div className="text-sm">
+                              <div className="text-xs">
                                 {format(date, "dd MMM", { locale: getDateLocale() })}
                               </div>
                             </div>
@@ -369,14 +369,14 @@ const ReservationForm = () => {
                     <FormItem>
                       <FormLabel>{t("reservation.time")}</FormLabel>
                       {selectedDate ? (
-                        <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
+                        <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
                           {availableTimeSlots.map((time) => (
                             <Button
                               key={time}
                               type="button"
                               variant={selectedTime === time ? "default" : "outline"}
                               onClick={() => handleTimeSelect(time)}
-                              className="h-auto py-2"
+                              className="h-auto py-2 text-xs md:text-sm"
                             >
                               {time}
                             </Button>

@@ -12,11 +12,11 @@ const ReservationTypeSelector = () => {
   if (reservationType === "normal") {
     return (
       <div>
-        <div className="text-center mb-8">
+        <div className="text-center mb-2">
           <Button
             variant="ghost"
             onClick={() => setReservationType(null)}
-            className="mb-4"
+            className="mb-2"
           >
             {t("reservation.backToChoice")}
           </Button>
@@ -29,11 +29,11 @@ const ReservationTypeSelector = () => {
   if (reservationType === "group") {
     return (
       <div>
-        <div className="text-center mb-8">
+        <div className="text-center mb-2">
           <Button
             variant="ghost"
             onClick={() => setReservationType(null)}
-            className="mb-4"
+            className="mb-2"
           >
             {t("reservation.backToChoice")}
           </Button>
