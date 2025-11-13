@@ -20,6 +20,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+interface GiftVoucherOption {
+  name: string;
+  price: number;
+}
+
 interface GiftVoucherRequest {
   id: string;
   gift_voucher_id: string;
