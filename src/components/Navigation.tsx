@@ -41,6 +41,12 @@ const Navigation = () => {
               Galia
             </Link>
             <Link
+              to="/chef"
+              className="text-foreground hover:text-accent transition-colors"
+            >
+              {t("nav.chef")}
+            </Link>
+            <Link
               to="/gallery"
               className="text-foreground hover:text-accent transition-colors"
             >
@@ -98,6 +104,13 @@ const Navigation = () => {
               onClick={() => setIsOpen(false)}
             >
               Galia
+            </Link>
+            <Link
+              to="/chef"
+              className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
+              onClick={() => setIsOpen(false)}
+            >
+              {t("nav.chef")}
             </Link>
             <Link
               to="/gallery"

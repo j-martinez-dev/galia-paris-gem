@@ -29,6 +29,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://restaurantgalia.lovable.app/gallery" />
   </url>
   <url>
+    <loc>https://restaurantgalia.lovable.app/chef</loc>
+    <lastmod>2025-01-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://restaurantgalia.lovable.app/chef" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://restaurantgalia.lovable.app/chef" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://restaurantgalia.lovable.app/chef" />
+  </url>
+  <url>
     <loc>https://restaurantgalia.lovable.app/reservations</loc>
     <lastmod>2025-01-13</lastmod>
     <changefreq>weekly</changefreq>
