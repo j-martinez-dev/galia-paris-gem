@@ -50,12 +50,8 @@ const ReservationTypeSelector = () => {
   }
 
   return (
-    <section id="reservations" className="bg-background">
+    <section id="reservations" className="bg-background pb-16">
       <div className="container mx-auto px-4">
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto text-lg">
-          {t("reservation.subtitle")}
-        </p>
-
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
           {/* Normal Reservation Card */}
           <div className="bg-card p-8 rounded-lg border border-border shadow-lg hover:shadow-xl transition-shadow">
