@@ -40,7 +40,12 @@
     "footer": "Desde 2015, el Restaurant Galia se ha consolidado como referencia de la gastronomía parisina, destacando por su cocina innovadora que fusiona la tradición francesa con las raíces sudamericanas del Chef Maxim Godigna."
   },
   "gallery": {
-    "title": "Galerie"
+    "title": "Galería"
+  },
+  "about": {
+    "title": "Galia es el encuentro de dos culturas...",
+    "block1": "Al frente de su restaurante desde septiembre de 2015, el chef Godigna propone una carta bistronómica que cambia cada semana según su inspiración. Los platos de este joven y talentoso cocinero le invitan a un descubrimiento culinario caracterizado por una fusión que mezcla tradición y exotismo, todo preparado con productos frescos y refinados. Galia es la Galia en español, las raíces de Francia y el nombre de su hija.\n\nPara comenzar su experiencia, una carta llena de aperitivos caseros: el ron venezolano del chef, su ponche crema, la Galia Colada o el cóctel de caña.",
+    "block2": "En el programa de un viaje gustativo excepcional, podrá degustar los imprescindibles de esta carta cambiante en la que las frutas y verduras de Sudamérica son las protagonistas. Con un poco de suerte, podrá degustar sus platos insignia: el foie gras con anguila ahumada y tamarindo, los calamares laqueados con maracuyá y su infaltable ceviche de guayaba.\n\nLuego, para comenzar el descenso con dulzura, déjese sorprender por el \"caraquart\", su creación inspirada en un postre típico de Venezuela."
   },
   "reservation": {
     "title": "Reservaciones",
