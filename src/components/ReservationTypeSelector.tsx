@@ -9,6 +9,40 @@ const ReservationTypeSelector = () => {
   const [reservationType, setReservationType] = useState<"normal" | "group" | null>(null);
   const { t } = useTranslation();
 
+  if (reservationType === "normal") {
+    return (
+      <div>
+        <div className="text-center mb-8">
+          <Button
+            variant="ghost"
+            onClick={() => setReservationType(null)}
+            className="mb-4"
+          >
+            {t("reservation.backToChoice")}
+          </Button>
+        </div>
+        <ReservationForm />
+      </div>
+    );
+  }
+
+  if (reservationType === "group") {
+    return (
+      <div>
+        <div className="text-center mb-8">
+          <Button
+            variant="ghost"
+            onClick={() => setReservationType(null)}
+            className="mb-4"
+          >
+            {t("reservation.backToChoice")}
+          </Button>
+        </div>
+        <GroupReservationForm />
+      </div>
+    );
+  }
+
   return (
     <section id="reservations" className="py-32 bg-background">
       <div className="container mx-auto px-4">
@@ -19,13 +53,9 @@ const ReservationTypeSelector = () => {
           {t("reservation.subtitle")}
         </p>
 
-        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 mb-16">
+        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
           {/* Normal Reservation Card */}
-          <div className={`bg-card p-8 rounded-lg border-2 transition-all ${
-            reservationType === "normal" 
-              ? "border-primary shadow-xl ring-2 ring-primary/20" 
-              : "border-border shadow-lg hover:shadow-xl"
-          }`}>
+          <div className="bg-card p-8 rounded-lg border border-border shadow-lg hover:shadow-xl transition-shadow">
             <div className="flex flex-col items-center text-center space-y-6">
               <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center">
                 <Users className="w-10 h-10 text-primary" />
@@ -43,7 +73,6 @@ const ReservationTypeSelector = () => {
                 onClick={() => setReservationType("normal")}
                 className="w-full"
                 size="lg"
-                variant={reservationType === "normal" ? "default" : "outline"}
               >
                 {t("reservation.normal.cta")}
               </Button>
@@ -51,11 +80,7 @@ const ReservationTypeSelector = () => {
           </div>
 
           {/* Group Reservation Card */}
-          <div className={`bg-card p-8 rounded-lg border-2 transition-all ${
-            reservationType === "group" 
-              ? "border-accent shadow-xl ring-2 ring-accent/20" 
-              : "border-border shadow-lg hover:shadow-xl"
-          }`}>
+          <div className="bg-card p-8 rounded-lg border border-border shadow-lg hover:shadow-xl transition-shadow">
             <div className="flex flex-col items-center text-center space-y-6">
               <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center">
                 <UsersRound className="w-10 h-10 text-accent" />
@@ -71,7 +96,7 @@ const ReservationTypeSelector = () => {
               </div>
               <Button
                 onClick={() => setReservationType("group")}
-                variant={reservationType === "group" ? "secondary" : "outline"}
+                variant="secondary"
                 className="w-full"
                 size="lg"
               >
@@ -80,19 +105,6 @@ const ReservationTypeSelector = () => {
             </div>
           </div>
         </div>
-
-        {/* Form Section - Appears below selection */}
-        {reservationType === "normal" && (
-          <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-top-4 duration-500">
-            <ReservationForm />
-          </div>
-        )}
-
-        {reservationType === "group" && (
-          <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-top-4 duration-500">
-            <GroupReservationForm />
-          </div>
-        )}
       </div>
     </section>
   );
