@@ -42,6 +42,11 @@
   "gallery": {
     "title": "Gallery"
   },
+  "about": {
+    "title": "Galia is where two cultures meet...",
+    "block1": "At the helm of his restaurant since September 2015, Chef Godigna offers a bistronomic menu that changes every week according to his inspiration. The dishes of this young and talented chef invite you to a culinary discovery characterized by a fusion blending tradition and exoticism, all prepared with fresh and refined products. Galia is Gaul in Spanish, the roots of France and his daughter's name.\n\nTo start your journey, a menu filled with homemade aperitifs: the chef's Venezuelan arranged rum, his ponche crema, the Galia Colada or the cane cocktail.",
+    "block2": "On the program of an exceptional taste journey, you can taste the must-haves of this changing menu where South American fruits and vegetables are honored. With a bit of luck, you can taste his signature dishes: foie gras with smoked eel and tamarind, passion fruit lacquered squid and his unmissable guava ceviche.\n\nThen, to begin the descent with sweetness, let yourself be surprised by the \"caraquart\", his creation inspired by a typical Venezuelan dessert."
+  },
   "reservation": {
     "title": "Reservations",
     "subtitle": "Choose the type of reservation that suits you",

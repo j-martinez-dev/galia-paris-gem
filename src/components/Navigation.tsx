@@ -35,6 +35,12 @@ const Navigation = () => {
               {t("nav.home")}
             </Link>
             <Link
+              to="/about"
+              className="text-foreground hover:text-accent transition-colors"
+            >
+              Galia
+            </Link>
+            <Link
               to="/gallery"
               className="text-foreground hover:text-accent transition-colors"
             >
@@ -85,6 +91,13 @@ const Navigation = () => {
               onClick={() => setIsOpen(false)}
             >
               {t("nav.home")}
+            </Link>
+            <Link
+              to="/about"
+              className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
+              onClick={() => setIsOpen(false)}
+            >
+              Galia
             </Link>
             <Link
               to="/gallery"

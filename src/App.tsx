@@ -7,6 +7,7 @@ import { lazy, Suspense } from "react";
 
 // Lazy load routes for code splitting
 const Index = lazy(() => import("./pages/Index"));
+const About = lazy(() => import("./pages/About"));
 const Reservations = lazy(() => import("./pages/Reservations"));
 const Gallery = lazy(() => import("./pages/Gallery"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
@@ -30,6 +31,7 @@ const App = () => (
         </div>}>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/about" element={<About />} />
             <Route path="/reservations" element={<Reservations />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/admin" element={<AdminLogin />} />
