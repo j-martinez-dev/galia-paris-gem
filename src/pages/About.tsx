@@ -24,12 +24,12 @@ const About = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
+            <div className="space-y-6 order-2 md:order-1">
               <p className="text-lg text-foreground/80 leading-relaxed">
                 {t("about.block1")}
               </p>
             </div>
-            <div className="relative h-[400px] rounded-lg overflow-hidden shadow-xl">
+            <div className="relative h-[400px] rounded-lg overflow-hidden shadow-xl order-1 md:order-2">
               <img 
                 src={chefMaximReal} 
                 alt="Chef Maxim Godigna"
