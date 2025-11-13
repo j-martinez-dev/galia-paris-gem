@@ -38,8 +38,8 @@ interface Reservation {
   message: string | null;
   status: string;
   created_at: string;
-  has_gift_voucher: boolean;
-  gift_voucher_number: string | null;
+  has_gift_voucher?: boolean;
+  gift_voucher_number?: string | null;
 }
 
 const AdminDashboard = () => {

@@ -53,7 +53,7 @@ const GroupReservationForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [availableDates, setAvailableDates] = useState<Date[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>("");
-  const [hasGiftVoucher, setHasGiftVoucher] = useState<string>("");
+  const [hasGiftVoucher, setHasGiftVoucher] = useState<string>("no");
   const { toast } = useToast();
   const { t, i18n } = useTranslation();
 
@@ -85,7 +85,7 @@ const GroupReservationForm = () => {
       allergies: "",
       flexibility: "",
       message: "",
-      hasGiftVoucher: "",
+      hasGiftVoucher: "no",
       giftVoucherNumber: "",
     },
   });
@@ -153,7 +153,7 @@ const GroupReservationForm = () => {
 
       form.reset();
       setSelectedDate("");
-      setHasGiftVoucher("");
+      setHasGiftVoucher("no");
     } catch (error) {
       console.error("Erreur lors de la réservation de groupe:", error);
       toast({
