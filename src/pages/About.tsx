@@ -45,7 +45,7 @@ const About = () => {
       <section className="py-16 bg-accent/5">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="relative h-[400px] rounded-lg overflow-hidden shadow-xl md:order-first order-last">
+            <div className="relative h-[400px] rounded-lg overflow-hidden shadow-xl order-1">
               <img 
                 src={chefMaximSeated} 
                 alt="Chef Maxim Godigna"
@@ -53,7 +53,7 @@ const About = () => {
                 loading="lazy"
               />
             </div>
-            <div className="space-y-6">
+            <div className="space-y-6 order-2">
               <p className="text-lg text-foreground/80 leading-relaxed">
                 {t("about.block2")}
               </p>
