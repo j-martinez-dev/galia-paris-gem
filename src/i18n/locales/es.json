@@ -1,10 +1,8 @@
 {
   "nav": {
-    "chef": "Le Chef",
-    "menu": "Menu",
-    "distinctions": "Distinctions",
-    "gallery": "Galerie",
-    "reserve": "Réserver"
+    "home": "Inicio",
+    "gallery": "Galería",
+    "reserve": "Reservar"
   },
   "hero": {
     "title": "Galia",

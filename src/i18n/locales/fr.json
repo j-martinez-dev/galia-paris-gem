@@ -1,8 +1,6 @@
 {
   "nav": {
-    "chef": "Le Chef",
-    "menu": "Menu",
-    "distinctions": "Distinctions",
+    "home": "Accueil",
     "gallery": "Galerie",
     "reserve": "Réserver"
   },

@@ -18,14 +18,6 @@ const Navigation = () => {
     i18n.changeLanguage(lng);
   };
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsOpen(false);
-    }
-  };
-
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border shadow-sm">
       <div className="container mx-auto px-4">
@@ -36,24 +28,12 @@ const Navigation = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection("chef")}
+            <Link
+              to="/"
               className="text-foreground hover:text-accent transition-colors"
             >
-              {t("nav.chef")}
-            </button>
-            <button
-              onClick={() => scrollToSection("menu")}
-              className="text-foreground hover:text-accent transition-colors"
-            >
-              {t("nav.menu")}
-            </button>
-            <button
-              onClick={() => scrollToSection("distinctions")}
-              className="text-foreground hover:text-accent transition-colors"
-            >
-              {t("nav.distinctions")}
-            </button>
+              {t("nav.home")}
+            </Link>
             <Link
               to="/gallery"
               className="text-foreground hover:text-accent transition-colors"
@@ -99,24 +79,13 @@ const Navigation = () => {
         {/* Mobile Navigation */}
         {isOpen && (
           <div className="md:hidden py-4 space-y-4 border-t border-border">
-            <button
-              onClick={() => scrollToSection("chef")}
+            <Link
+              to="/"
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
+              onClick={() => setIsOpen(false)}
             >
-              {t("nav.chef")}
-            </button>
-            <button
-              onClick={() => scrollToSection("menu")}
-              className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
-            >
-              {t("nav.menu")}
-            </button>
-            <button
-              onClick={() => scrollToSection("distinctions")}
-              className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
-            >
-              {t("nav.distinctions")}
-            </button>
+              {t("nav.home")}
+            </Link>
             <Link
               to="/gallery"
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
