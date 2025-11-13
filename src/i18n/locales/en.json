@@ -89,6 +89,10 @@
     "submit": "Confirm Reservation",
     "submitting": "Sending...",
     "selectDate": "Please select a date first",
+    "hasGiftVoucher": "Do you have a gift voucher or gift box?",
+    "yes": "Yes",
+    "no": "No",
+    "giftVoucherNumber": "Gift voucher/box number",
     "normal": {
       "title": "Normal Reservation",
       "subtitle": "For 1 to 8 people",

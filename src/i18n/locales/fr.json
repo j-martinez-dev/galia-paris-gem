@@ -89,6 +89,10 @@
     "submit": "Confirmer la Réservation",
     "submitting": "Envoi en cours...",
     "selectDate": "Sélectionnez d'abord une date",
+    "hasGiftVoucher": "Vous avez un bon ou un coffret cadeau?",
+    "yes": "Oui",
+    "no": "Non",
+    "giftVoucherNumber": "Numéro du bon/coffret cadeau",
     "normal": {
       "title": "Réservation Normale",
       "subtitle": "Pour 1 à 8 personnes",

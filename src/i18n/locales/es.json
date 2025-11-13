@@ -89,6 +89,10 @@
     "submit": "Confirmar Reserva",
     "submitting": "Enviando...",
     "selectDate": "Seleccione primero una fecha",
+    "hasGiftVoucher": "¿Tiene un bono o un cofre regalo?",
+    "yes": "Sí",
+    "no": "No",
+    "giftVoucherNumber": "Número del bono/cofre regalo",
     "normal": {
       "title": "Reservación Normal",
       "subtitle": "Para 1 a 8 personas",
