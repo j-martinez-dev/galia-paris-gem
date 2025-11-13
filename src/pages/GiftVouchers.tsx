@@ -104,7 +104,7 @@ const GiftVouchers = () => {
     <div className="min-h-screen">
       <Navigation />
       
-      <main className="pt-20 pb-16">
+      <main className="pt-20 pb-16 bg-background">
         <div className="container mx-auto px-4 max-w-6xl">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-8 text-center">
             {t("giftVouchers.title")}
@@ -126,7 +126,7 @@ const GiftVouchers = () => {
           </div>
 
           {/* Terms and Conditions */}
-          <div className="mb-12 p-6 bg-accent/5 rounded-lg">
+          <div className="mb-12 p-6 bg-card rounded-lg">
             <h2 className="text-2xl font-serif font-bold text-primary mb-4">
               {t("giftVouchers.terms.title")}
             </h2>
