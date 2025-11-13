@@ -26,7 +26,6 @@ const MenuSection = () => {
         .from("menu_items")
         .select("*")
         .eq("is_available", true)
-        .order("category")
         .order("display_order");
 
       if (data) {
@@ -37,63 +36,45 @@ const MenuSection = () => {
     fetchMenuItems();
   }, []);
 
-  const starters = menuItems.filter(item => item.category === 'starter');
-  const mains = menuItems.filter(item => item.category === 'main');
-  const desserts = menuItems.filter(item => item.category === 'dessert');
-  const drinks = menuItems.filter(item => item.category === 'drink');
+  const getLocalizedName = (item: MenuItem) => {
+    const lang = i18n.language;
+    if (lang === 'es') return item.name_es;
+    if (lang === 'en') return item.name_en;
+    if (lang === 'fr') return item.name_fr;
+    return item.name_es;
+  };
 
-  const MenuCategory = ({ title, items }: { title: string; items: MenuItem[] }) => {
-    const getLocalizedName = (item: MenuItem) => {
-      const lang = i18n.language;
-      if (lang === 'es') return item.name_es;
-      if (lang === 'en') return item.name_en;
-      if (lang === 'fr') return item.name_fr;
-      return item.name_es;
-    };
-
-    const getLocalizedDescription = (item: MenuItem) => {
-      const lang = i18n.language;
-      if (lang === 'es') return item.description_es;
-      if (lang === 'en') return item.description_en;
-      if (lang === 'fr') return item.description_fr;
-      return item.description_es;
-    };
-
-    return (
-      <div className="mb-12">
-        <h3 className="text-3xl font-serif font-bold text-primary mb-10 text-center">
-          {title}
-        </h3>
-        <div className="space-y-8">
-          {items.map((item, index) => (
-            <div key={index} className="border-b border-border pb-6 last:border-0">
-              <div className="flex justify-between items-start mb-2">
-                <h4 className="text-xl font-semibold text-foreground">{getLocalizedName(item)}</h4>
-                <span className="text-xl font-semibold text-accent ml-4">{item.price.toFixed(2)}€</span>
-              </div>
-              <p className="text-muted-foreground text-base">{getLocalizedDescription(item)}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+  const getLocalizedDescription = (item: MenuItem) => {
+    const lang = i18n.language;
+    if (lang === 'es') return item.description_es;
+    if (lang === 'en') return item.description_en;
+    if (lang === 'fr') return item.description_fr;
+    return item.description_es;
   };
 
   return (
-    <section id="menu" className="py-32 bg-card">
+    <section id="menu" className="py-32 bg-background">
       <div className="container mx-auto px-4">
-        <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-6 text-primary">
+        <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-20 text-primary">
           {t("menu.title")}
         </h2>
-        <p className="text-center text-muted-foreground mb-20 max-w-2xl mx-auto text-lg">
-          Une carte hebdomadaire inspirée par les saisons et la créativité du chef
-        </p>
 
-        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          <MenuCategory title={t("menu.starter")} items={starters} />
-          <MenuCategory title={t("menu.main")} items={mains} />
-          <MenuCategory title={t("menu.dessert")} items={desserts} />
-          <MenuCategory title={t("menu.drink")} items={drinks} />
+        <div className="max-w-4xl mx-auto space-y-8">
+          {menuItems.map((item) => (
+            <div key={item.id} className="flex justify-between items-start gap-8">
+              <div className="flex-1">
+                <h3 className="text-lg md:text-xl font-bold text-foreground uppercase mb-2 tracking-wide">
+                  {getLocalizedName(item)}
+                </h3>
+                <p className="text-muted-foreground text-sm md:text-base">
+                  {getLocalizedDescription(item)}
+                </p>
+              </div>
+              <span className="text-xl md:text-2xl font-semibold text-foreground whitespace-nowrap">
+                {item.price.toFixed(0)}€
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
