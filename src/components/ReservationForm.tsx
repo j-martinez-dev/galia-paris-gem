@@ -6,21 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useTranslation } from "react-i18next";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CalendarIcon } from "lucide-react";
@@ -53,11 +40,11 @@ const ReservationForm = () => {
 
   const getDateLocale = () => {
     switch (i18n.language) {
-      case 'es':
+      case "es":
         return es;
-      case 'fr':
+      case "fr":
         return fr;
-      case 'en':
+      case "en":
         return enUS;
       default:
         return fr;
@@ -82,9 +69,7 @@ const ReservationForm = () => {
   }, []);
 
   const fetchAvailableDates = async () => {
-    const { data: openingHours } = await supabase
-      .from("opening_hours")
-      .select("*");
+    const { data: openingHours } = await supabase.from("opening_hours").select("*");
 
     const dates: Date[] = [];
     let currentDate = new Date();
@@ -107,30 +92,31 @@ const ReservationForm = () => {
 
   const generateTimeSlots = (startTime: string, endTime: string, maxTime: string): string[] => {
     const slots: string[] = [];
-    const [startHour, startMinute] = startTime.split(':').map(Number);
-    const [endHour, endMinute] = endTime.split(':').map(Number);
-    const [maxHour, maxMinute] = maxTime.split(':').map(Number);
-    
+    const [startHour, startMinute] = startTime.split(":").map(Number);
+    const [endHour, endMinute] = endTime.split(":").map(Number);
+    const [maxHour, maxMinute] = maxTime.split(":").map(Number);
+
     let currentHour = startHour;
     let currentMinute = startMinute;
-    
+
     // Use the earliest end time between endTime and maxTime
     const effectiveEndHour = Math.min(endHour, maxHour);
-    const effectiveEndMinute = endHour === maxHour ? Math.min(endMinute, maxMinute) : (endHour < maxHour ? endMinute : maxMinute);
-    
+    const effectiveEndMinute =
+      endHour === maxHour ? Math.min(endMinute, maxMinute) : endHour < maxHour ? endMinute : maxMinute;
+
     while (
-      currentHour < effectiveEndHour || 
+      currentHour < effectiveEndHour ||
       (currentHour === effectiveEndHour && currentMinute <= effectiveEndMinute)
     ) {
-      slots.push(`${String(currentHour).padStart(2, '0')}:${String(currentMinute).padStart(2, '0')}`);
-      
+      slots.push(`${String(currentHour).padStart(2, "0")}:${String(currentMinute).padStart(2, "0")}`);
+
       currentMinute += 15;
       if (currentMinute >= 60) {
         currentMinute = 0;
         currentHour++;
       }
     }
-    
+
     return slots;
   };
 
@@ -140,7 +126,7 @@ const ReservationForm = () => {
     setSelectedTime("");
     form.setValue("date", formattedDate);
     form.setValue("time", "");
-    
+
     // Get opening hours for this day of week
     const dayOfWeek = date.getDay();
     const { data: openingHours } = await supabase
@@ -148,33 +134,33 @@ const ReservationForm = () => {
       .select("*")
       .eq("day_of_week", dayOfWeek)
       .single();
-    
+
     if (openingHours && !openingHours.is_closed) {
       const slots: string[] = [];
-      
+
       // Add lunch slots (max 13:30)
       if (!openingHours.is_lunch_closed && openingHours.lunch_open_time && openingHours.lunch_close_time) {
         slots.push(...generateTimeSlots(openingHours.lunch_open_time, openingHours.lunch_close_time, "13:30"));
       }
-      
+
       // Add dinner slots (max 20:30)
       if (!openingHours.is_dinner_closed && openingHours.dinner_open_time && openingHours.dinner_close_time) {
         slots.push(...generateTimeSlots(openingHours.dinner_open_time, openingHours.dinner_close_time, "20:30"));
       }
-      
+
       // Filter out past time slots if the selected date is today
       const now = new Date();
       const isToday = format(date, "yyyy-MM-dd") === format(now, "yyyy-MM-dd");
-      
+
       if (isToday) {
         const currentHour = now.getHours();
         const currentMinute = now.getMinutes();
-        
+
         const filteredSlots = slots.filter((slot) => {
-          const [slotHour, slotMinute] = slot.split(':').map(Number);
+          const [slotHour, slotMinute] = slot.split(":").map(Number);
           return slotHour > currentHour || (slotHour === currentHour && slotMinute > currentMinute);
         });
-        
+
         setAvailableTimeSlots(filteredSlots);
       } else {
         setAvailableTimeSlots(slots);
@@ -220,210 +206,193 @@ const ReservationForm = () => {
     }
   };
 
-
   return (
-    <section id="reservations" className="py-8 md:py-16 bg-background">
-      <div className="container mx-auto px-4">
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="max-w-2xl mx-auto space-y-4 md:space-y-6 bg-card p-4 md:p-10 rounded-lg border border-border shadow-lg"
-          >
-            <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("reservation.name")}</FormLabel>
-                    <FormControl>
-                      <Input placeholder={t("reservation.name")} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("reservation.email")}</FormLabel>
-                    <FormControl>
-                      <Input type="email" placeholder={t("reservation.email")} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="phone"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("reservation.phone")}</FormLabel>
-                    <FormControl>
-                      <Input type="tel" placeholder={t("reservation.phone")} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="guests"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("reservation.guests")}</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t("reservation.guests")} />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
-                          <SelectItem key={num} value={num.toString()}>
-                            {num} {num === 1 ? "persona" : "personas"}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {t("reservation.guestsNote")}
-                    </p>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <div className="md:col-span-2">
-                <FormField
-                  control={form.control}
-                  name="date"
-                  render={() => (
-                    <FormItem>
-                      <FormLabel>{t("reservation.date")}</FormLabel>
-                      <div className="flex gap-1 md:gap-2 flex-wrap">
-                        {availableDates.map((date, index) => (
-                          <Button
-                            key={index}
-                            type="button"
-                            variant={selectedDate === format(date, "yyyy-MM-dd") ? "default" : "outline"}
-                            onClick={() => handleDateSelect(date)}
-                            className="flex-1 min-w-[70px]"
-                          >
-                            <div className="text-center">
-                              <div className="font-semibold text-xs md:text-sm">
-                                {format(date, "EEE", { locale: getDateLocale() })}
-                              </div>
-                              <div className="text-xs">
-                                {format(date, "dd MMM", { locale: getDateLocale() })}
-                              </div>
-                            </div>
-                          </Button>
-                        ))}
-                        <Popover>
-                          <PopoverTrigger asChild>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              className="flex-1"
-                            >
-                              <CalendarIcon className="h-4 w-4" />
-                            </Button>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar
-                              mode="single"
-                              selected={selectedDate ? new Date(selectedDate) : undefined}
-                              onSelect={(date) => date && handleDateSelect(date)}
-                              disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-                              initialFocus
-                              className={cn("p-3 pointer-events-auto")}
-                            />
-                          </PopoverContent>
-                        </Popover>
-                      </div>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              <div className="md:col-span-2">
-                <FormField
-                  control={form.control}
-                  name="time"
-                  render={() => (
-                    <FormItem>
-                      <FormLabel>{t("reservation.time")}</FormLabel>
-                      {selectedDate ? (
-                        <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
-                          {availableTimeSlots.map((time) => (
-                            <Button
-                              key={time}
-                              type="button"
-                              variant={selectedTime === time ? "default" : "outline"}
-                              onClick={() => handleTimeSelect(time)}
-                              className="h-auto py-2 text-xs md:text-sm"
-                            >
-                              {time}
-                            </Button>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-sm text-muted-foreground">
-                          {t("reservation.selectDate")}
-                        </p>
-                      )}
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-            </div>
-
+    <div className="container mx-auto px-4">
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="max-w-2xl mx-auto space-y-4 md:space-y-6 bg-card p-4 md:p-10 rounded-lg border border-border shadow-lg"
+        >
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
             <FormField
               control={form.control}
-              name="message"
+              name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("reservation.message")}</FormLabel>
+                  <FormLabel>{t("reservation.name")}</FormLabel>
                   <FormControl>
-                    <Textarea
-                      placeholder={t("reservation.message")}
-                      className="resize-none"
-                      {...field}
-                    />
+                    <Input placeholder={t("reservation.name")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
 
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-              size="lg"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  {t("reservation.submitting")}
-                </>
-              ) : (
-                t("reservation.submit")
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t("reservation.email")}</FormLabel>
+                  <FormControl>
+                    <Input type="email" placeholder={t("reservation.email")} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
               )}
-            </Button>
-          </form>
-        </Form>
-      </div>
-    </section>
+            />
+
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t("reservation.phone")}</FormLabel>
+                  <FormControl>
+                    <Input type="tel" placeholder={t("reservation.phone")} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="guests"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t("reservation.guests")}</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder={t("reservation.guests")} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+                        <SelectItem key={num} value={num.toString()}>
+                          {num} {num === 1 ? "persona" : "personas"}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-muted-foreground mt-1">{t("reservation.guestsNote")}</p>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="md:col-span-2">
+              <FormField
+                control={form.control}
+                name="date"
+                render={() => (
+                  <FormItem>
+                    <FormLabel>{t("reservation.date")}</FormLabel>
+                    <div className="flex gap-1 md:gap-2 flex-wrap">
+                      {availableDates.map((date, index) => (
+                        <Button
+                          key={index}
+                          type="button"
+                          variant={selectedDate === format(date, "yyyy-MM-dd") ? "default" : "outline"}
+                          onClick={() => handleDateSelect(date)}
+                          className="flex-1 min-w-[70px]"
+                        >
+                          <div className="text-center">
+                            <div className="font-semibold text-xs md:text-sm">
+                              {format(date, "EEE", { locale: getDateLocale() })}
+                            </div>
+                            <div className="text-xs">{format(date, "dd MMM", { locale: getDateLocale() })}</div>
+                          </div>
+                        </Button>
+                      ))}
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button type="button" variant="outline" className="flex-1">
+                            <CalendarIcon className="h-4 w-4" />
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={selectedDate ? new Date(selectedDate) : undefined}
+                            onSelect={(date) => date && handleDateSelect(date)}
+                            disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                            initialFocus
+                            className={cn("p-3 pointer-events-auto")}
+                          />
+                        </PopoverContent>
+                      </Popover>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <FormField
+                control={form.control}
+                name="time"
+                render={() => (
+                  <FormItem>
+                    <FormLabel>{t("reservation.time")}</FormLabel>
+                    {selectedDate ? (
+                      <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
+                        {availableTimeSlots.map((time) => (
+                          <Button
+                            key={time}
+                            type="button"
+                            variant={selectedTime === time ? "default" : "outline"}
+                            onClick={() => handleTimeSelect(time)}
+                            className="h-auto py-2 text-xs md:text-sm"
+                          >
+                            {time}
+                          </Button>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-muted-foreground">{t("reservation.selectDate")}</p>
+                    )}
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          </div>
+
+          <FormField
+            control={form.control}
+            name="message"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("reservation.message")}</FormLabel>
+                <FormControl>
+                  <Textarea placeholder={t("reservation.message")} className="resize-none" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+            size="lg"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                {t("reservation.submitting")}
+              </>
+            ) : (
+              t("reservation.submit")
+            )}
+          </Button>
+        </form>
+      </Form>
+    </div>
   );
 };
 
