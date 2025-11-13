@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Plus, Pencil, Trash2, Upload } from "lucide-react";
+import { ArrowLeft, Plus, Pencil, Trash2, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
   Dialog,
@@ -23,6 +23,18 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+interface GiftVoucherOption {
+  name: string;
+  price: number;
+}
 
 interface GiftVoucher {
   id: string;
@@ -33,9 +45,9 @@ interface GiftVoucher {
   inclusions_es: string[];
   inclusions_en: string[];
   inclusions_fr: string[];
-  options_es: string[];
-  options_en: string[];
-  options_fr: string[];
+  options_es: GiftVoucherOption[];
+  options_en: GiftVoucherOption[];
+  options_fr: GiftVoucherOption[];
   price: number;
   is_active: boolean;
   display_order: number;
@@ -47,20 +59,31 @@ const AdminGiftVouchers = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingVoucher, setEditingVoucher] = useState<GiftVoucher | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [selectedLanguage, setSelectedLanguage] = useState<"es" | "en" | "fr">("es");
+  
   const [formData, setFormData] = useState({
     title_es: "",
     title_en: "",
     title_fr: "",
-    inclusions_es: "",
-    inclusions_en: "",
-    inclusions_fr: "",
-    options_es: "",
-    options_en: "",
-    options_fr: "",
     price: "",
     is_active: true,
     display_order: "0",
   });
+
+  const [inclusions, setInclusions] = useState({
+    es: [] as string[],
+    en: [] as string[],
+    fr: [] as string[],
+  });
+
+  const [options, setOptions] = useState({
+    es: [] as GiftVoucherOption[],
+    en: [] as GiftVoucherOption[],
+    fr: [] as GiftVoucherOption[],
+  });
+
+  const [newInclusion, setNewInclusion] = useState("");
+  const [newOption, setNewOption] = useState({ name: "", price: "" });
 
   const { data: vouchers, isLoading } = useQuery({
     queryKey: ["admin-gift-vouchers"],
@@ -101,17 +124,21 @@ const AdminGiftVouchers = () => {
         imageUrl = await uploadImage(imageFile);
       }
 
+      if (!imageUrl) {
+        throw new Error("Image is required");
+      }
+
       const voucherData = {
         title_es: formData.title_es,
         title_en: formData.title_en,
         title_fr: formData.title_fr,
         image_url: imageUrl,
-        inclusions_es: formData.inclusions_es.split("\n").filter(Boolean),
-        inclusions_en: formData.inclusions_en.split("\n").filter(Boolean),
-        inclusions_fr: formData.inclusions_fr.split("\n").filter(Boolean),
-        options_es: formData.options_es.split("\n").filter(Boolean),
-        options_en: formData.options_en.split("\n").filter(Boolean),
-        options_fr: formData.options_fr.split("\n").filter(Boolean),
+        inclusions_es: inclusions.es,
+        inclusions_en: inclusions.en,
+        inclusions_fr: inclusions.fr,
+        options_es: options.es,
+        options_en: options.en,
+        options_fr: options.fr,
         price: parseFloat(formData.price),
         is_active: formData.is_active,
         display_order: parseInt(formData.display_order),
@@ -136,9 +163,10 @@ const AdminGiftVouchers = () => {
       resetForm();
       setIsDialogOpen(false);
     },
-    onError: () => {
+    onError: (error: any) => {
       toast({
         title: "Error saving gift voucher",
+        description: error.message,
         variant: "destructive",
       });
     },
@@ -169,18 +197,17 @@ const AdminGiftVouchers = () => {
       title_es: "",
       title_en: "",
       title_fr: "",
-      inclusions_es: "",
-      inclusions_en: "",
-      inclusions_fr: "",
-      options_es: "",
-      options_en: "",
-      options_fr: "",
       price: "",
       is_active: true,
       display_order: "0",
     });
+    setInclusions({ es: [], en: [], fr: [] });
+    setOptions({ es: [], en: [], fr: [] });
     setEditingVoucher(null);
     setImageFile(null);
+    setSelectedLanguage("es");
+    setNewInclusion("");
+    setNewOption({ name: "", price: "" });
   };
 
   const handleEdit = (voucher: GiftVoucher) => {
@@ -189,15 +216,20 @@ const AdminGiftVouchers = () => {
       title_es: voucher.title_es,
       title_en: voucher.title_en,
       title_fr: voucher.title_fr,
-      inclusions_es: voucher.inclusions_es.join("\n"),
-      inclusions_en: voucher.inclusions_en.join("\n"),
-      inclusions_fr: voucher.inclusions_fr.join("\n"),
-      options_es: voucher.options_es.join("\n"),
-      options_en: voucher.options_en.join("\n"),
-      options_fr: voucher.options_fr.join("\n"),
       price: voucher.price.toString(),
       is_active: voucher.is_active,
       display_order: voucher.display_order.toString(),
+    });
+    setInclusions({
+      es: voucher.inclusions_es,
+      en: voucher.inclusions_en,
+      fr: voucher.inclusions_fr,
+    });
+    // Asegurar que options siempre sea un array de objetos
+    setOptions({
+      es: Array.isArray(voucher.options_es) ? voucher.options_es : [],
+      en: Array.isArray(voucher.options_en) ? voucher.options_en : [],
+      fr: Array.isArray(voucher.options_fr) ? voucher.options_fr : [],
     });
     setIsDialogOpen(true);
   };
@@ -205,6 +237,43 @@ const AdminGiftVouchers = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     saveMutation.mutate();
+  };
+
+  const addInclusion = () => {
+    if (newInclusion.trim()) {
+      setInclusions({
+        ...inclusions,
+        [selectedLanguage]: [...inclusions[selectedLanguage], newInclusion.trim()],
+      });
+      setNewInclusion("");
+    }
+  };
+
+  const removeInclusion = (index: number) => {
+    setInclusions({
+      ...inclusions,
+      [selectedLanguage]: inclusions[selectedLanguage].filter((_, i) => i !== index),
+    });
+  };
+
+  const addOption = () => {
+    if (newOption.name.trim() && newOption.price) {
+      setOptions({
+        ...options,
+        [selectedLanguage]: [
+          ...options[selectedLanguage],
+          { name: newOption.name.trim(), price: parseFloat(newOption.price) },
+        ],
+      });
+      setNewOption({ name: "", price: "" });
+    }
+  };
+
+  const removeOption = (index: number) => {
+    setOptions({
+      ...options,
+      [selectedLanguage]: options[selectedLanguage].filter((_, i) => i !== index),
+    });
   };
 
   return (
@@ -235,36 +304,37 @@ const AdminGiftVouchers = () => {
               </DialogHeader>
               
               <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-3 gap-4">
-                  <div>
-                    <Label htmlFor="title_es">Title (ES)</Label>
-                    <Input
-                      id="title_es"
-                      value={formData.title_es}
-                      onChange={(e) => setFormData({ ...formData, title_es: e.target.value })}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="title_en">Title (EN)</Label>
-                    <Input
-                      id="title_en"
-                      value={formData.title_en}
-                      onChange={(e) => setFormData({ ...formData, title_en: e.target.value })}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="title_fr">Title (FR)</Label>
-                    <Input
-                      id="title_fr"
-                      value={formData.title_fr}
-                      onChange={(e) => setFormData({ ...formData, title_fr: e.target.value })}
-                      required
-                    />
-                  </div>
+                {/* Language Selector */}
+                <div>
+                  <Label>Language</Label>
+                  <Select value={selectedLanguage} onValueChange={(value: any) => setSelectedLanguage(value)}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="es">Español (ES)</SelectItem>
+                      <SelectItem value="en">English (EN)</SelectItem>
+                      <SelectItem value="fr">Français (FR)</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
 
+                {/* Title for selected language */}
+                <div>
+                  <Label htmlFor={`title_${selectedLanguage}`}>
+                    Title ({selectedLanguage.toUpperCase()})
+                  </Label>
+                  <Input
+                    id={`title_${selectedLanguage}`}
+                    value={formData[`title_${selectedLanguage}` as keyof typeof formData] as string}
+                    onChange={(e) =>
+                      setFormData({ ...formData, [`title_${selectedLanguage}`]: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+
+                {/* Image Upload */}
                 <div>
                   <Label htmlFor="image">Image</Label>
                   <Input
@@ -281,81 +351,92 @@ const AdminGiftVouchers = () => {
                   )}
                 </div>
 
-                <div className="grid grid-cols-3 gap-4">
-                  <div>
-                    <Label htmlFor="inclusions_es">Inclusions (ES) - one per line</Label>
-                    <textarea
-                      id="inclusions_es"
-                      className="w-full min-h-[100px] rounded-md border border-input bg-background px-3 py-2"
-                      value={formData.inclusions_es}
-                      onChange={(e) => setFormData({ ...formData, inclusions_es: e.target.value })}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="inclusions_en">Inclusions (EN) - one per line</Label>
-                    <textarea
-                      id="inclusions_en"
-                      className="w-full min-h-[100px] rounded-md border border-input bg-background px-3 py-2"
-                      value={formData.inclusions_en}
-                      onChange={(e) => setFormData({ ...formData, inclusions_en: e.target.value })}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="inclusions_fr">Inclusions (FR) - one per line</Label>
-                    <textarea
-                      id="inclusions_fr"
-                      className="w-full min-h-[100px] rounded-md border border-input bg-background px-3 py-2"
-                      value={formData.inclusions_fr}
-                      onChange={(e) => setFormData({ ...formData, inclusions_fr: e.target.value })}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-4">
-                  <div>
-                    <Label htmlFor="options_es">Options (ES) - one per line</Label>
-                    <textarea
-                      id="options_es"
-                      className="w-full min-h-[100px] rounded-md border border-input bg-background px-3 py-2"
-                      value={formData.options_es}
-                      onChange={(e) => setFormData({ ...formData, options_es: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="options_en">Options (EN) - one per line</Label>
-                    <textarea
-                      id="options_en"
-                      className="w-full min-h-[100px] rounded-md border border-input bg-background px-3 py-2"
-                      value={formData.options_en}
-                      onChange={(e) => setFormData({ ...formData, options_en: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="options_fr">Options (FR) - one per line</Label>
-                    <textarea
-                      id="options_fr"
-                      className="w-full min-h-[100px] rounded-md border border-input bg-background px-3 py-2"
-                      value={formData.options_fr}
-                      onChange={(e) => setFormData({ ...formData, options_fr: e.target.value })}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-4">
-                  <div>
-                    <Label htmlFor="price">Price (€)</Label>
+                {/* Inclusions */}
+                <div>
+                  <Label>Inclusions ({selectedLanguage.toUpperCase()})</Label>
+                  <div className="flex gap-2 mb-2">
                     <Input
-                      id="price"
+                      value={newInclusion}
+                      onChange={(e) => setNewInclusion(e.target.value)}
+                      placeholder="Add inclusion..."
+                      onKeyPress={(e) => e.key === "Enter" && (e.preventDefault(), addInclusion())}
+                    />
+                    <Button type="button" onClick={addInclusion}>
+                      <Plus className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  <div className="space-y-2">
+                    {inclusions[selectedLanguage].map((item, index) => (
+                      <div key={index} className="flex items-center gap-2 p-2 bg-accent/10 rounded">
+                        <span className="flex-1">{item}</span>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeInclusion(index)}
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Options with Prices */}
+                <div>
+                  <Label>Options ({selectedLanguage.toUpperCase()})</Label>
+                  <div className="flex gap-2 mb-2">
+                    <Input
+                      value={newOption.name}
+                      onChange={(e) => setNewOption({ ...newOption, name: e.target.value })}
+                      placeholder="Option name..."
+                      className="flex-1"
+                    />
+                    <Input
                       type="number"
                       step="0.01"
-                      value={formData.price}
-                      onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                      required
+                      value={newOption.price}
+                      onChange={(e) => setNewOption({ ...newOption, price: e.target.value })}
+                      placeholder="Price €"
+                      className="w-32"
                     />
+                    <Button type="button" onClick={addOption}>
+                      <Plus className="h-4 w-4" />
+                    </Button>
                   </div>
+                  <div className="space-y-2">
+                    {options[selectedLanguage].map((item, index) => (
+                      <div key={index} className="flex items-center gap-2 p-2 bg-accent/10 rounded">
+                        <span className="flex-1">{item.name}</span>
+                        <span className="text-sm font-medium">€{item.price}</span>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeOption(index)}
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Base Price */}
+                <div>
+                  <Label htmlFor="price">Base Price (€)</Label>
+                  <Input
+                    id="price"
+                    type="number"
+                    step="0.01"
+                    value={formData.price}
+                    onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                    required
+                  />
+                </div>
+
+                {/* Display Order and Active Status */}
+                <div className="grid grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="display_order">Display Order</Label>
                     <Input

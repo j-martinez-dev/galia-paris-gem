@@ -10,6 +10,11 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
+interface GiftVoucherOption {
+  name: string;
+  price: number;
+}
+
 interface GiftVoucher {
   id: string;
   title_es: string;
@@ -19,9 +24,9 @@ interface GiftVoucher {
   inclusions_es: string[];
   inclusions_en: string[];
   inclusions_fr: string[];
-  options_es: string[];
-  options_en: string[];
-  options_fr: string[];
+  options_es: GiftVoucherOption[];
+  options_en: GiftVoucherOption[];
+  options_fr: GiftVoucherOption[];
   price: number;
   display_order: number;
 }
@@ -171,14 +176,17 @@ const GiftVouchers = () => {
                       </ul>
                     </div>
                     
-                    {(getLocalizedField(voucher, 'options') as string[]).length > 0 && (
+                    {Array.isArray(getLocalizedField(voucher, 'options')) && 
+                     (getLocalizedField(voucher, 'options') as any[]).length > 0 && (
                       <div className="mb-4">
                         <h4 className="font-semibold text-foreground mb-2">
                           {t("giftVouchers.options")}:
                         </h4>
                         <ul className="list-disc list-inside space-y-1 text-foreground/80">
-                          {(getLocalizedField(voucher, 'options') as string[]).map((item, idx) => (
-                            <li key={idx}>{item}</li>
+                          {(getLocalizedField(voucher, 'options') as any[]).map((item: any, idx) => (
+                            <li key={idx}>
+                              {typeof item === 'string' ? item : `${item.name} - €${item.price}`}
+                            </li>
                           ))}
                         </ul>
                       </div>
