@@ -29,10 +29,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://restaurantgalia.lovable.app/#gallery</loc>
-    <lastmod>2025-01-03</lastmod>
+    <loc>https://restaurantgalia.lovable.app/gallery</loc>
+    <lastmod>2025-01-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://restaurantgalia.lovable.app/gallery" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://restaurantgalia.lovable.app/gallery" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://restaurantgalia.lovable.app/gallery" />
   </url>
   <url>
     <loc>https://restaurantgalia.lovable.app/reservations</loc>

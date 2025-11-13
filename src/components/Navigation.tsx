@@ -54,12 +54,12 @@ const Navigation = () => {
             >
               {t("nav.distinctions")}
             </button>
-            <button
-              onClick={() => scrollToSection("gallery")}
+            <Link
+              to="/gallery"
               className="text-foreground hover:text-accent transition-colors"
             >
               {t("nav.gallery")}
-            </button>
+            </Link>
             <Link
               to="/reservations"
               className="text-foreground hover:text-accent transition-colors"
@@ -117,12 +117,13 @@ const Navigation = () => {
             >
               {t("nav.distinctions")}
             </button>
-            <button
-              onClick={() => scrollToSection("gallery")}
+            <Link
+              to="/gallery"
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
+              onClick={() => setIsOpen(false)}
             >
               {t("nav.gallery")}
-            </button>
+            </Link>
             <Link
               to="/reservations"
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
