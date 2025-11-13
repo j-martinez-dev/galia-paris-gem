@@ -58,6 +58,12 @@ const Navigation = () => {
               {t("nav.reserve")}
             </Link>
             <Link
+              to="/gift-vouchers"
+              className="text-foreground hover:text-accent transition-colors"
+            >
+              {t("nav.giftVouchers")}
+            </Link>
+            <Link
               to="/gallery"
               className="text-foreground hover:text-accent transition-colors"
             >
@@ -123,6 +129,13 @@ const Navigation = () => {
               onClick={() => setIsOpen(false)}
             >
               {t("nav.reserve")}
+            </Link>
+            <Link
+              to="/gift-vouchers"
+              className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
+              onClick={() => setIsOpen(false)}
+            >
+              {t("nav.giftVouchers")}
             </Link>
             <Link
               to="/gallery"
