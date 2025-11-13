@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Trash2 } from "lucide-react";
+import AdminHeader from "@/components/AdminHeader";
 
 interface OpeningHour {
   id: string;
@@ -202,27 +203,7 @@ export default function AdminOpeningHours() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold">Horarios de Apertura</h1>
-            <div className="space-x-4">
-              <Button variant="outline" onClick={() => navigate("/admin/dashboard")}>
-                Reservas
-              </Button>
-              <Button variant="outline" onClick={() => navigate("/admin/group-reservations")}>
-                Grupos
-              </Button>
-              <Button variant="outline" onClick={() => navigate("/admin/menu")}>
-                Menú
-              </Button>
-              <Button variant="outline" onClick={() => navigate("/admin/gallery")}>
-                Galería
-              </Button>
-            </div>
-          </div>
-        </div>
-      </header>
+      <AdminHeader title="Horarios de Apertura" />
 
       <main className="container mx-auto px-4 py-8">
         <div className="space-y-8">

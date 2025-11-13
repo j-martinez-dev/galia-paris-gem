@@ -28,8 +28,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Loader2, LogOut, Pencil, Trash2, Plus } from "lucide-react";
+import { Loader2, Pencil, Trash2, Plus } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
+import AdminHeader from "@/components/AdminHeader";
 
 interface MenuItem {
   id: string;
@@ -242,11 +243,6 @@ const AdminMenu = () => {
     }
   };
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate("/admin");
-  };
-
   if (!session || isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -257,29 +253,7 @@ const AdminMenu = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-serif font-bold text-primary">Gestión del Menú</h1>
-          <div className="flex items-center gap-4">
-            <Button variant="outline" onClick={() => navigate("/admin/dashboard")}>
-              Reservas
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/admin/group-reservations")}>
-              Grupos
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/admin/gallery")}>
-              Galería
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/")}>
-              Ver sitio
-            </Button>
-            <Button variant="outline" onClick={handleLogout}>
-              <LogOut className="w-4 h-4 mr-2" />
-              Salir
-            </Button>
-          </div>
-        </div>
-      </header>
+      <AdminHeader title="Gestión del Menú" />
 
       <main className="container mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-6">

@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Plus, Pencil, Trash2, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Plus, Pencil, Trash2, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -30,6 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import AdminHeader from "@/components/AdminHeader";
 
 interface GiftVoucherOption {
   name: string;
@@ -277,17 +277,12 @@ const AdminGiftVouchers = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background p-8">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-background">
+      <AdminHeader title="Gestión de Cartas Regalo" />
+      
+      <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
-            <Link to="/admin">
-              <Button variant="ghost" size="icon">
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-            </Link>
-            <h1 className="text-3xl font-bold">Gift Vouchers Management</h1>
-          </div>
+          <h2 className="text-3xl font-bold text-foreground">Cartas de Regalo</h2>
 
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>

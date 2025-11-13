@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, LogOut, Download, CalendarIcon } from "lucide-react";
+import { Loader2, Download, CalendarIcon } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { es, fr, enUS } from "date-fns/locale";
 import { useTranslation } from "react-i18next";
+import AdminHeader from "@/components/AdminHeader";
 
 interface Reservation {
   id: string;
@@ -133,11 +134,6 @@ const AdminDashboard = () => {
     }
   };
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate("/admin");
-  };
-
   const filteredReservations = reservations.filter(reservation => {
     const reservationDate = new Date(reservation.date);
     return reservationDate.toDateString() === selectedDate.toDateString();
@@ -189,38 +185,7 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-serif font-bold text-primary">GALIA - Administration</h1>
-          <div className="flex items-center gap-4">
-            <Button variant="outline" onClick={() => navigate("/admin/group-reservations")}>
-              Grupos
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/admin/menu")}>
-              Menú
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/admin/gallery")}>
-              Galería
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/admin/opening-hours")}>
-              Horarios
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/admin/gift-vouchers")}>
-              Cartas de Regalo
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/admin/gift-voucher-requests")}>
-              Solicitudes Cartas
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/")}>
-              Retour au site
-            </Button>
-            <Button variant="outline" onClick={handleLogout}>
-              <LogOut className="w-4 h-4 mr-2" />
-              Déconnexion
-            </Button>
-          </div>
-        </div>
-      </header>
+      <AdminHeader title="GALIA - Administration" />
 
       <main className="container mx-auto px-4 py-8">
         <div className="mb-6 flex items-center justify-between">
