@@ -2,8 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Download } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Download } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -19,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import AdminHeader from "@/components/AdminHeader";
 
 interface GiftVoucherOption {
   name: string;
@@ -113,17 +113,12 @@ const AdminGiftVoucherRequests = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background p-8">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-background">
+      <AdminHeader title="Solicitudes de Cartas Regalo" />
+      
+      <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
-            <Link to="/admin">
-              <Button variant="ghost" size="icon">
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-            </Link>
-            <h1 className="text-3xl font-bold">Gift Voucher Requests</h1>
-          </div>
+          <h2 className="text-3xl font-bold text-foreground">Solicitudes</h2>
 
           <Button onClick={exportToCSV} disabled={!requests || requests.length === 0}>
             <Download className="mr-2 h-4 w-4" />

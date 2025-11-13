@@ -11,8 +11,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Loader2, LogOut, Trash2, Plus, Upload } from "lucide-react";
+import { Loader2, Trash2, Plus, Upload } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
+import AdminHeader from "@/components/AdminHeader";
 
 interface GalleryImage {
   id: string;
@@ -229,11 +230,6 @@ const AdminGallery = () => {
     }
   };
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate("/admin");
-  };
-
   if (!session || isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -244,29 +240,7 @@ const AdminGallery = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-serif font-bold text-primary">Gestión de Galería</h1>
-          <div className="flex items-center gap-4">
-            <Button variant="outline" onClick={() => navigate("/admin/dashboard")}>
-              Reservas
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/admin/group-reservations")}>
-              Grupos
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/admin/menu")}>
-              Menú
-            </Button>
-            <Button variant="outline" onClick={() => navigate("/")}>
-              Ver sitio
-            </Button>
-            <Button variant="outline" onClick={handleLogout}>
-              <LogOut className="w-4 h-4 mr-2" />
-              Salir
-            </Button>
-          </div>
-        </div>
-      </header>
+      <AdminHeader title="Gestión de Galería" />
 
       <main className="container mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-6">

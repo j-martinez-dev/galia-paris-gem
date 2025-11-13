@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, LogOut, Download, CalendarIcon } from "lucide-react";
+import { Loader2, Download, CalendarIcon } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { es, fr, enUS } from "date-fns/locale";
 import { useTranslation } from "react-i18next";
+import AdminHeader from "@/components/AdminHeader";
 
 interface GroupReservation {
   id: string;
@@ -138,11 +139,6 @@ const AdminGroupReservations = () => {
     }
   };
 
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-    navigate("/admin");
-  };
-
   const filteredReservations = reservations.filter((reservation) => {
     const reservationDate = new Date(reservation.date);
     return reservationDate.toDateString() === selectedDate.toDateString();
@@ -212,64 +208,10 @@ const AdminGroupReservations = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background py-12 px-4">
-      <div className="container mx-auto max-w-7xl">
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-4xl font-serif font-bold text-foreground">
-              Panel de Administración
-            </h1>
-            <p className="text-muted-foreground mt-2">
-              Gestionando como {session?.user?.email}
-            </p>
-          </div>
-          <Button onClick={handleSignOut} variant="outline">
-            <LogOut className="w-4 h-4 mr-2" />
-            Cerrar sesión
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <Button
-            variant="outline"
-            onClick={() => navigate("/admin/dashboard")}
-            className="h-auto py-6"
-          >
-            <div className="text-center">
-              <div className="text-lg font-semibold">Reservaciones</div>
-              <div className="text-sm text-muted-foreground">Normales</div>
-            </div>
-          </Button>
-          <Button
-            variant="default"
-            onClick={() => navigate("/admin/group-reservations")}
-            className="h-auto py-6"
-          >
-            <div className="text-center">
-              <div className="text-lg font-semibold">Reservaciones</div>
-              <div className="text-sm">de Grupo</div>
-            </div>
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => navigate("/admin/menu")}
-            className="h-auto py-6"
-          >
-            <div className="text-center">
-              <div className="text-lg font-semibold">Menú</div>
-            </div>
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => navigate("/admin/gallery")}
-            className="h-auto py-6"
-          >
-            <div className="text-center">
-              <div className="text-lg font-semibold">Galería</div>
-            </div>
-          </Button>
-        </div>
-
+    <div className="min-h-screen bg-background">
+      <AdminHeader title="Reservaciones de Grupo" />
+      
+      <div className="container mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-8">
           <div>
             <h2 className="text-3xl font-semibold text-foreground mb-2">
