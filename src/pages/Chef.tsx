@@ -38,7 +38,7 @@ const Chef = () => {
               <img
                 src={chefMaxim1}
                 alt="Chef Maxim Godigna working in the kitchen"
-                className="w-full h-full object-cover object-[25%_75%]"
+                className="w-full h-full object-cover object-[25%_0%]"
               />
             </div>
           </div>
