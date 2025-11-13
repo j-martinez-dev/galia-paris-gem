@@ -31,7 +31,7 @@ const About = () => {
               <img
                 src={chefMaximSeated}
                 alt="Chef Maxim Godigna"
-                className="w-full h-full object-cover object-[25%_50%]"
+                className="w-full h-full object-cover object-[25%_25%]"
                 loading="lazy"
               />
             </div>
