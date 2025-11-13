@@ -60,12 +60,12 @@ const Navigation = () => {
             >
               {t("nav.gallery")}
             </button>
-            <button
-              onClick={() => scrollToSection("reservations")}
+            <Link
+              to="/reservations"
               className="text-foreground hover:text-accent transition-colors"
             >
               {t("nav.reserve")}
-            </button>
+            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm">
@@ -123,12 +123,13 @@ const Navigation = () => {
             >
               {t("nav.gallery")}
             </button>
-            <button
-              onClick={() => scrollToSection("reservations")}
+            <Link
+              to="/reservations"
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
+              onClick={() => setIsOpen(false)}
             >
               {t("nav.reserve")}
-            </button>
+            </Link>
             <div className="pt-4 border-t border-border">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
