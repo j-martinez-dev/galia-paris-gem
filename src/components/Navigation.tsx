@@ -52,16 +52,16 @@ const Navigation = () => {
               {t("nav.chef")}
             </Link>
             <Link
-              to="/gallery"
-              className="text-foreground hover:text-accent transition-colors"
-            >
-              {t("nav.gallery")}
-            </Link>
-            <Link
               to="/reservations"
               className="text-foreground hover:text-accent transition-colors"
             >
               {t("nav.reserve")}
+            </Link>
+            <Link
+              to="/gallery"
+              className="text-foreground hover:text-accent transition-colors"
+            >
+              {t("nav.gallery")}
             </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -118,18 +118,18 @@ const Navigation = () => {
               {t("nav.chef")}
             </Link>
             <Link
-              to="/gallery"
-              className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
-              onClick={() => setIsOpen(false)}
-            >
-              {t("nav.gallery")}
-            </Link>
-            <Link
               to="/reservations"
               className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
               onClick={() => setIsOpen(false)}
             >
               {t("nav.reserve")}
+            </Link>
+            <Link
+              to="/gallery"
+              className="block w-full text-left text-foreground hover:text-accent transition-colors py-2"
+              onClick={() => setIsOpen(false)}
+            >
+              {t("nav.gallery")}
             </Link>
             <div className="pt-4 border-t border-border">
               <DropdownMenu>
