@@ -13,7 +13,6 @@ interface MenuItem {
   description_en: string;
   description_fr: string;
   price: number;
-  category: string;
 }
 
 const MenuSection = () => {
