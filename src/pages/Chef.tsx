@@ -23,7 +23,7 @@ const Chef = () => {
       </section>
 
       {/* Block 1: Origines */}
-      <section className="py-16">
+      <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 order-last md:order-first">
@@ -46,7 +46,7 @@ const Chef = () => {
       </section>
 
       {/* Block 2: Une nouvelle passion */}
-      <section className="py-16 bg-accent/5">
+      <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl md:order-first">
@@ -69,7 +69,7 @@ const Chef = () => {
       </section>
 
       {/* Block 3: Une vie culinaire */}
-      <section className="py-16">
+      <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 order-last md:order-first">
@@ -94,7 +94,7 @@ const Chef = () => {
       </section>
 
       {/* Block 4: Le retour à ses racines */}
-      <section className="py-16 bg-accent/5">
+      <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl md:order-first">
