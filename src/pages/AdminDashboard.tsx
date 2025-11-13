@@ -205,6 +205,12 @@ const AdminDashboard = () => {
             <Button variant="outline" onClick={() => navigate("/admin/opening-hours")}>
               Horarios
             </Button>
+            <Button variant="outline" onClick={() => navigate("/admin/gift-vouchers")}>
+              Cartas de Regalo
+            </Button>
+            <Button variant="outline" onClick={() => navigate("/admin/gift-voucher-requests")}>
+              Solicitudes Cartas
+            </Button>
             <Button variant="outline" onClick={() => navigate("/")}>
               Retour au site
             </Button>
