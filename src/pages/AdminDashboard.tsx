@@ -38,6 +38,8 @@ interface Reservation {
   message: string | null;
   status: string;
   created_at: string;
+  has_gift_voucher: boolean;
+  gift_voucher_number: string | null;
 }
 
 const AdminDashboard = () => {
@@ -142,7 +144,7 @@ const AdminDashboard = () => {
   });
 
   const exportToCSV = () => {
-    const headers = ["Nombre", "Email", "Teléfono", "Fecha", "Hora", "Personas", "Mensaje", "Estado"];
+    const headers = ["Nombre", "Email", "Teléfono", "Fecha", "Hora", "Personas", "Bon Cadeau", "N° Bon", "Mensaje", "Estado"];
     const rows = filteredReservations.map(r => [
       r.name,
       r.email,
@@ -150,6 +152,8 @@ const AdminDashboard = () => {
       format(new Date(r.date), "P", { locale: getDateLocale() }),
       r.time,
       r.guests.toString(),
+      r.has_gift_voucher ? "Oui" : "Non",
+      r.gift_voucher_number || "",
       r.message || "",
       r.status === "pending" ? "Pendiente" : r.status === "confirmed" ? "Confirmada" : "Cancelada"
     ]);
@@ -260,6 +264,8 @@ const AdminDashboard = () => {
                   <TableHead>Email</TableHead>
                   <TableHead>Téléphone</TableHead>
                   <TableHead>Personnes</TableHead>
+                  <TableHead>Bon Cadeau</TableHead>
+                  <TableHead>N° Bon</TableHead>
                   <TableHead>Message</TableHead>
                   <TableHead>Statut</TableHead>
                 </TableRow>
@@ -275,6 +281,8 @@ const AdminDashboard = () => {
                     <TableCell>{reservation.email}</TableCell>
                     <TableCell>{reservation.phone}</TableCell>
                     <TableCell>{reservation.guests}</TableCell>
+                    <TableCell>{reservation.has_gift_voucher ? "Oui" : "Non"}</TableCell>
+                    <TableCell>{reservation.gift_voucher_number || "-"}</TableCell>
                     <TableCell className="max-w-xs truncate">
                       {reservation.message || "-"}
                     </TableCell>

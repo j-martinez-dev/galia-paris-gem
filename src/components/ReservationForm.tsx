@@ -25,6 +25,8 @@ const reservationSchema = z.object({
   time: z.string().min(1),
   guests: z.string().min(1),
   message: z.string().max(1000).optional(),
+  hasGiftVoucher: z.string().min(1),
+  giftVoucherNumber: z.string().max(100).optional(),
 });
 
 type ReservationFormData = z.infer<typeof reservationSchema>;
@@ -35,6 +37,7 @@ const ReservationForm = () => {
   const [selectedDate, setSelectedDate] = useState<string>("");
   const [availableTimeSlots, setAvailableTimeSlots] = useState<string[]>([]);
   const [selectedTime, setSelectedTime] = useState<string>("");
+  const [hasGiftVoucher, setHasGiftVoucher] = useState<string>("");
   const { toast } = useToast();
   const { t, i18n } = useTranslation();
 
@@ -61,6 +64,8 @@ const ReservationForm = () => {
       time: "",
       guests: "",
       message: "",
+      hasGiftVoucher: "",
+      giftVoucherNumber: "",
     },
   });
 
@@ -184,6 +189,8 @@ const ReservationForm = () => {
         time: data.time,
         guests: parseInt(data.guests),
         message: data.message,
+        has_gift_voucher: data.hasGiftVoucher === "yes",
+        gift_voucher_number: data.hasGiftVoucher === "yes" ? data.giftVoucherNumber : null,
       });
 
       if (error) throw error;
@@ -194,6 +201,7 @@ const ReservationForm = () => {
       });
 
       form.reset();
+      setHasGiftVoucher("");
     } catch (error) {
       console.error("Erreur lors de la réservation:", error);
       toast({
@@ -213,6 +221,55 @@ const ReservationForm = () => {
           onSubmit={form.handleSubmit(onSubmit)}
           className="max-w-2xl mx-auto space-y-4 md:space-y-6 bg-card p-4 md:p-10 rounded-lg border border-border shadow-lg"
         >
+          <div className="space-y-4 md:space-y-6">
+            <FormField
+              control={form.control}
+              name="hasGiftVoucher"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t("reservation.hasGiftVoucher")}</FormLabel>
+                  <Select
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      setHasGiftVoucher(value);
+                      if (value === "no") {
+                        form.setValue("giftVoucherNumber", "");
+                      }
+                    }}
+                    value={field.value}
+                  >
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder={t("reservation.hasGiftVoucher")} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="yes">{t("reservation.yes")}</SelectItem>
+                      <SelectItem value="no">{t("reservation.no")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {hasGiftVoucher === "yes" && (
+              <FormField
+                control={form.control}
+                name="giftVoucherNumber"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("reservation.giftVoucherNumber")}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t("reservation.giftVoucherNumber")} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+          </div>
+
           <div className="grid md:grid-cols-2 gap-4 md:gap-6">
             <FormField
               control={form.control}
