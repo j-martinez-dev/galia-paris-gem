@@ -43,6 +43,8 @@ interface GroupReservation {
   message: string | null;
   status: string;
   created_at: string;
+  has_gift_voucher: boolean;
+  gift_voucher_number: string | null;
 }
 
 const AdminGroupReservations = () => {
@@ -155,6 +157,8 @@ const AdminGroupReservations = () => {
       "Tipo",
       "Horario",
       "Personas",
+      "Bon Cadeau",
+      "N° Bon",
       "Ocasión",
       "Llegada/Salida",
       "Alergias",
@@ -170,6 +174,8 @@ const AdminGroupReservations = () => {
       r.meal_type === "lunch" ? "Almuerzo" : "Cena",
       r.time_slot,
       r.guests.toString(),
+      r.has_gift_voucher ? "Oui" : "Non",
+      r.gift_voucher_number || "",
       r.occasion || "",
       r.arrival_departure_time || "",
       r.allergies || "",
@@ -320,6 +326,8 @@ const AdminGroupReservations = () => {
                   <TableHead>Tipo</TableHead>
                   <TableHead>Horario</TableHead>
                   <TableHead>Personas</TableHead>
+                  <TableHead>Bon Cadeau</TableHead>
+                  <TableHead>N° Bon</TableHead>
                   <TableHead>Detalles</TableHead>
                   <TableHead>Estado</TableHead>
                 </TableRow>
@@ -342,6 +350,8 @@ const AdminGroupReservations = () => {
                     </TableCell>
                     <TableCell className="text-sm">{reservation.time_slot}</TableCell>
                     <TableCell>{reservation.guests}</TableCell>
+                    <TableCell>{reservation.has_gift_voucher ? "Oui" : "Non"}</TableCell>
+                    <TableCell>{reservation.gift_voucher_number || "-"}</TableCell>
                     <TableCell>
                       <div className="text-sm space-y-1 max-w-xs">
                         {reservation.occasion && (

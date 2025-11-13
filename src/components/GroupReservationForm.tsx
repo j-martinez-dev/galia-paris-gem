@@ -43,6 +43,8 @@ const groupReservationSchema = z.object({
   allergies: z.string().max(1000).optional(),
   flexibility: z.string().max(500).optional(),
   message: z.string().max(1000).optional(),
+  hasGiftVoucher: z.string().min(1),
+  giftVoucherNumber: z.string().max(100).optional(),
 });
 
 type GroupReservationFormData = z.infer<typeof groupReservationSchema>;
@@ -51,6 +53,7 @@ const GroupReservationForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [availableDates, setAvailableDates] = useState<Date[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>("");
+  const [hasGiftVoucher, setHasGiftVoucher] = useState<string>("");
   const { toast } = useToast();
   const { t, i18n } = useTranslation();
 
@@ -82,6 +85,8 @@ const GroupReservationForm = () => {
       allergies: "",
       flexibility: "",
       message: "",
+      hasGiftVoucher: "",
+      giftVoucherNumber: "",
     },
   });
 
@@ -135,6 +140,8 @@ const GroupReservationForm = () => {
         allergies: data.allergies,
         flexibility: data.flexibility,
         message: data.message,
+        has_gift_voucher: data.hasGiftVoucher === "yes",
+        gift_voucher_number: data.hasGiftVoucher === "yes" ? data.giftVoucherNumber : null,
       });
 
       if (error) throw error;
@@ -146,6 +153,7 @@ const GroupReservationForm = () => {
 
       form.reset();
       setSelectedDate("");
+      setHasGiftVoucher("");
     } catch (error) {
       console.error("Erreur lors de la réservation de groupe:", error);
       toast({
@@ -165,6 +173,55 @@ const GroupReservationForm = () => {
           onSubmit={form.handleSubmit(onSubmit)}
           className="space-y-4 md:space-y-6 bg-card p-4 md:p-10 rounded-lg border border-border shadow-lg"
         >
+          <div className="space-y-4 md:space-y-6">
+            <FormField
+              control={form.control}
+              name="hasGiftVoucher"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t("reservation.hasGiftVoucher")}</FormLabel>
+                  <Select
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      setHasGiftVoucher(value);
+                      if (value === "no") {
+                        form.setValue("giftVoucherNumber", "");
+                      }
+                    }}
+                    value={field.value}
+                  >
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder={t("reservation.hasGiftVoucher")} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="yes">{t("reservation.yes")}</SelectItem>
+                      <SelectItem value="no">{t("reservation.no")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {hasGiftVoucher === "yes" && (
+              <FormField
+                control={form.control}
+                name="giftVoucherNumber"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("reservation.giftVoucherNumber")}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t("reservation.giftVoucherNumber")} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+          </div>
+
           <div className="grid md:grid-cols-2 gap-4 md:gap-6">
             <FormField
               control={form.control}
