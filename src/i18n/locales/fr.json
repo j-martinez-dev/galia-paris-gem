@@ -1,9 +1,11 @@
 {
   "nav": {
     "home": "Accueil",
+    "about": "Galia",
     "chef": "Le Chef",
-    "gallery": "Galerie",
-    "reserve": "Réserver"
+    "reserve": "Réserver",
+    "giftVouchers": "Chèques Cadeaux",
+    "gallery": "Galerie"
   },
   "hero": {
     "title": "Galia",
@@ -137,5 +139,38 @@
     "dinner": "Dîner : 19h00 - 22h30",
     "closed": "Fermé les dimanches et lundis",
     "rights": "Tous droits réservés."
+  },
+  "giftVouchers": {
+    "title": "Chèques Cadeaux",
+    "intro": "Tu souhaites offrir un repas et faire découvrir à tes proches ou tes amis la cuisine fusion du chef Maxim Godigna ? Notre équipe s'occupe de créer votre chèque.",
+    "occasions": {
+      "anniversary": "Anniversaire",
+      "wedding": "Mariage",
+      "thanks": "Remerciements",
+      "christmas": "Noël",
+      "departure": "Pot de départ"
+    },
+    "terms": {
+      "title": "Conditions de Vente",
+      "payment": "Après validation de votre commande, vous recevrez un email avec les indications pour le paiement de votre commande. Vous recevrez ensuite le bon cadeau par mail.",
+      "validity": "Le délai de validité d'un bon cadeau est de 6 mois à partir de la date d'achat. Lors de la réservation sur notre site ou par téléphone, merci de mentionner le numéro du bon cadeau directement dans l'encadré prévu à cet effet."
+    },
+    "includes": "Inclut",
+    "options": "Options",
+    "select": "Sélectionner",
+    "selected": "Sélectionné",
+    "form": {
+      "title": "Vos Coordonnées",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Email",
+      "phone": "Téléphone",
+      "submit": "Confirmer la Commande",
+      "submitting": "Envoi en cours...",
+      "successTitle": "Commande Reçue !",
+      "successMessage": "Vous recevrez un email avec les instructions de paiement.",
+      "errorTitle": "Erreur",
+      "errorMessage": "Une erreur s'est produite lors du traitement de votre commande. Veuillez réessayer."
+    }
   }
 }

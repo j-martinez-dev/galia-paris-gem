@@ -1,9 +1,11 @@
 {
   "nav": {
     "home": "Inicio",
+    "about": "Galia",
     "chef": "El Chef",
-    "gallery": "Galería",
-    "reserve": "Reservar"
+    "reserve": "Reservar",
+    "giftVouchers": "Cartas de Regalo",
+    "gallery": "Galería"
   },
   "hero": {
     "title": "Galia",
@@ -137,5 +139,38 @@
     "dinner": "Cena: 19:00 - 22:30",
     "closed": "Cerrado los domingos y lunes",
     "rights": "Todos los derechos reservados."
+  },
+  "giftVouchers": {
+    "title": "Cartas de Regalo",
+    "intro": "¿Deseas ofrecer una comida y hacer descubrir a tus seres queridos o amigos la cocina fusión del chef Maxim Godigna? Nuestro equipo se encarga de crear tu bono regalo.",
+    "occasions": {
+      "anniversary": "Cumpleaños",
+      "wedding": "Boda",
+      "thanks": "Agradecimiento",
+      "christmas": "Navidad",
+      "departure": "Despedida"
+    },
+    "terms": {
+      "title": "Condiciones de Venta",
+      "payment": "Después de la validación de tu pedido, recibirás un email con las indicaciones para el pago de tu pedido. Luego recibirás el bono regalo por correo.",
+      "validity": "El plazo de validez de un bono regalo es de 6 meses a partir de la fecha de compra. Al hacer la reservación en nuestro sitio o por teléfono, por favor menciona el número del bono regalo directamente en el espacio previsto para este efecto."
+    },
+    "includes": "Incluye",
+    "options": "Opciones",
+    "select": "Seleccionar",
+    "selected": "Seleccionado",
+    "form": {
+      "title": "Completa tus Datos",
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "email": "Email",
+      "phone": "Teléfono",
+      "submit": "Confirmar Pedido",
+      "submitting": "Enviando...",
+      "successTitle": "¡Pedido Recibido!",
+      "successMessage": "Recibirás un email con las instrucciones de pago.",
+      "errorTitle": "Error",
+      "errorMessage": "Hubo un error al procesar tu pedido. Por favor intenta de nuevo."
+    }
   }
 }

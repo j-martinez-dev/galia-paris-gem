@@ -1,9 +1,11 @@
 {
   "nav": {
     "home": "Home",
+    "about": "Galia",
     "chef": "The Chef",
-    "gallery": "Gallery",
-    "reserve": "Reserve"
+    "reserve": "Reserve",
+    "giftVouchers": "Gift Vouchers",
+    "gallery": "Gallery"
   },
   "hero": {
     "title": "Galia",
@@ -137,5 +139,38 @@
     "dinner": "Dinner: 7:00 PM - 10:30 PM",
     "closed": "Closed on Sundays and Mondays",
     "rights": "All rights reserved."
+  },
+  "giftVouchers": {
+    "title": "Gift Vouchers",
+    "intro": "Would you like to offer a meal and introduce your loved ones or friends to Chef Maxim Godigna's fusion cuisine? Our team will create your gift voucher.",
+    "occasions": {
+      "anniversary": "Birthday",
+      "wedding": "Wedding",
+      "thanks": "Thank You",
+      "christmas": "Christmas",
+      "departure": "Farewell"
+    },
+    "terms": {
+      "title": "Terms of Sale",
+      "payment": "After validating your order, you will receive an email with payment instructions. You will then receive the gift voucher by email.",
+      "validity": "The validity period of a gift voucher is 6 months from the date of purchase. When making a reservation on our website or by phone, please mention the gift voucher number directly in the space provided."
+    },
+    "includes": "Includes",
+    "options": "Options",
+    "select": "Select",
+    "selected": "Selected",
+    "form": {
+      "title": "Enter Your Details",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phone": "Phone",
+      "submit": "Confirm Order",
+      "submitting": "Submitting...",
+      "successTitle": "Order Received!",
+      "successMessage": "You will receive an email with payment instructions.",
+      "errorTitle": "Error",
+      "errorMessage": "There was an error processing your order. Please try again."
+    }
   }
 }
