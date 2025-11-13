@@ -50,12 +50,9 @@ const ReservationTypeSelector = () => {
   }
 
   return (
-    <section id="reservations" className="py-32 bg-background">
+    <section id="reservations" className="bg-background">
       <div className="container mx-auto px-4">
-        <h2 className="text-5xl md:text-6xl font-serif font-bold text-center mb-6 text-primary">
-          {t("reservation.title")}
-        </h2>
-        <p className="text-center text-muted-foreground mb-20 max-w-2xl mx-auto text-lg">
+        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto text-lg">
           {t("reservation.subtitle")}
         </p>
 
