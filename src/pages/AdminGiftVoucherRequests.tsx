@@ -43,7 +43,7 @@ const AdminGiftVoucherRequests = () => {
     queryKey: ["gift-voucher-requests"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("gift_voucher_requests")
+        .from("gift_voucher_requests" as any)
         .select(`
           *,
           gift_vouchers (
@@ -54,15 +54,15 @@ const AdminGiftVoucherRequests = () => {
         .order("created_at", { ascending: false });
       
       if (error) throw error;
-      return data as GiftVoucherRequest[];
+      return data as any as GiftVoucherRequest[];
     },
   });
 
   const updateStatusMutation = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) => {
       const { error } = await supabase
-        .from("gift_voucher_requests")
-        .update({ status })
+        .from("gift_voucher_requests" as any)
+        .update({ status } as any)
         .eq("id", id);
       
       if (error) throw error;

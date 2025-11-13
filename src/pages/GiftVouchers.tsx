@@ -41,25 +41,25 @@ const GiftVouchers = () => {
     queryKey: ["gift-vouchers"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("gift_vouchers")
+        .from("gift_vouchers" as any)
         .select("*")
         .eq("is_active", true)
         .order("display_order");
       
       if (error) throw error;
-      return data as GiftVoucher[];
+      return data as any as GiftVoucher[];
     },
   });
 
   const createRequest = useMutation({
     mutationFn: async (data: typeof formData & { voucherId: string }) => {
-      const { error } = await supabase.from("gift_voucher_requests").insert({
+      const { error } = await supabase.from("gift_voucher_requests" as any).insert({
         gift_voucher_id: data.voucherId,
         first_name: data.firstName,
         last_name: data.lastName,
         email: data.email,
         phone: data.phone,
-      });
+      } as any);
       
       if (error) throw error;
     },

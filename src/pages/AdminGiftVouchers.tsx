@@ -66,12 +66,12 @@ const AdminGiftVouchers = () => {
     queryKey: ["admin-gift-vouchers"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("gift_vouchers")
+        .from("gift_vouchers" as any)
         .select("*")
         .order("display_order");
       
       if (error) throw error;
-      return data as GiftVoucher[];
+      return data as any as GiftVoucher[];
     },
   });
 
@@ -119,14 +119,14 @@ const AdminGiftVouchers = () => {
 
       if (editingVoucher) {
         const { error } = await supabase
-          .from("gift_vouchers")
-          .update(voucherData)
+          .from("gift_vouchers" as any)
+          .update(voucherData as any)
           .eq("id", editingVoucher.id);
         if (error) throw error;
       } else {
         const { error } = await supabase
-          .from("gift_vouchers")
-          .insert(voucherData);
+          .from("gift_vouchers" as any)
+          .insert(voucherData as any);
         if (error) throw error;
       }
     },
@@ -147,7 +147,7 @@ const AdminGiftVouchers = () => {
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase
-        .from("gift_vouchers")
+        .from("gift_vouchers" as any)
         .delete()
         .eq("id", id);
       if (error) throw error;
