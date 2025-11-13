@@ -26,7 +26,7 @@ const Chef = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
+            <div className="space-y-6 order-last md:order-first">
               <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">{t("chefPage.origines.title")}</h2>
               <div className="space-y-4 text-lg text-foreground/80 leading-relaxed">
                 <p>{t("chefPage.origines.paragraph1")}</p>
@@ -49,7 +49,7 @@ const Chef = () => {
       <section className="py-16 bg-accent/5">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl md:order-first order-last">
+            <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl md:order-first">
               <img
                 src={chefMaxim2}
                 alt="Chef Maxim Godigna preparing salmon"
@@ -72,7 +72,7 @@ const Chef = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
+            <div className="space-y-6 order-last md:order-first">
               <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">
                 {t("chefPage.culinaryLife.title")}
               </h2>
@@ -97,7 +97,7 @@ const Chef = () => {
       <section className="py-16 bg-accent/5">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl md:order-first order-last">
+            <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl md:order-first">
               <img
                 src={chefMaxim4}
                 alt="Chef Maxim Godigna in his kitchen"
