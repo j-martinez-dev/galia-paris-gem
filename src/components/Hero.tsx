@@ -1,4 +1,4 @@
-import heroImage from "@/assets/hero-restaurant.jpg";
+import heroImage from "@/assets/hero-terrace.jpg";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 

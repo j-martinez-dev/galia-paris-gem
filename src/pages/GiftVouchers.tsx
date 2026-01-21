@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -104,12 +105,10 @@ const GiftVouchers = () => {
     <div className="min-h-screen">
       <Navigation />
       
-      <main className="pt-20 pb-16 bg-background">
+      <PageHero title={t("giftVouchers.title")} />
+      
+      <main className="py-16 bg-background">
         <div className="container mx-auto px-4 max-w-6xl">
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-8 text-center">
-            {t("giftVouchers.title")}
-          </h1>
-
           {/* Introduction */}
           <div className="mb-12 space-y-6 text-center">
             <p className="text-xl text-foreground/90 leading-relaxed">
