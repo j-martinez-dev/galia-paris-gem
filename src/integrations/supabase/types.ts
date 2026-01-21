@@ -44,6 +44,107 @@ export type Database = {
         }
         Relationships: []
       }
+      gift_voucher_requests: {
+        Row: {
+          created_at: string
+          email: string
+          first_name: string
+          gift_voucher_id: string
+          id: string
+          last_name: string
+          phone: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          first_name: string
+          gift_voucher_id: string
+          id?: string
+          last_name: string
+          phone: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          first_name?: string
+          gift_voucher_id?: string
+          id?: string
+          last_name?: string
+          phone?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_voucher_requests_gift_voucher_id_fkey"
+            columns: ["gift_voucher_id"]
+            isOneToOne: false
+            referencedRelation: "gift_vouchers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gift_vouchers: {
+        Row: {
+          created_at: string
+          display_order: number
+          id: string
+          image_url: string
+          inclusions_en: Json
+          inclusions_es: Json
+          inclusions_fr: Json
+          is_active: boolean
+          options_en: Json
+          options_es: Json
+          options_fr: Json
+          price: number
+          title_en: string
+          title_es: string
+          title_fr: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          display_order?: number
+          id?: string
+          image_url: string
+          inclusions_en?: Json
+          inclusions_es?: Json
+          inclusions_fr?: Json
+          is_active?: boolean
+          options_en?: Json
+          options_es?: Json
+          options_fr?: Json
+          price: number
+          title_en: string
+          title_es: string
+          title_fr: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_order?: number
+          id?: string
+          image_url?: string
+          inclusions_en?: Json
+          inclusions_es?: Json
+          inclusions_fr?: Json
+          is_active?: boolean
+          options_en?: Json
+          options_es?: Json
+          options_fr?: Json
+          price?: number
+          title_en?: string
+          title_es?: string
+          title_fr?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       group_reservations: {
         Row: {
           allergies: string | null
@@ -52,7 +153,9 @@ export type Database = {
           date: string
           email: string
           flexibility: string | null
+          gift_voucher_number: string | null
           guests: number
+          has_gift_voucher: boolean | null
           id: string
           meal_type: string
           message: string | null
@@ -70,7 +173,9 @@ export type Database = {
           date: string
           email: string
           flexibility?: string | null
+          gift_voucher_number?: string | null
           guests: number
+          has_gift_voucher?: boolean | null
           id?: string
           meal_type: string
           message?: string | null
@@ -88,7 +193,9 @@ export type Database = {
           date?: string
           email?: string
           flexibility?: string | null
+          gift_voucher_number?: string | null
           guests?: number
+          has_gift_voucher?: boolean | null
           id?: string
           meal_type?: string
           message?: string | null
@@ -247,7 +354,9 @@ export type Database = {
           created_at: string
           date: string
           email: string
+          gift_voucher_number: string | null
           guests: number
+          has_gift_voucher: boolean | null
           id: string
           message: string | null
           name: string
@@ -260,7 +369,9 @@ export type Database = {
           created_at?: string
           date: string
           email: string
+          gift_voucher_number?: string | null
           guests: number
+          has_gift_voucher?: boolean | null
           id?: string
           message?: string | null
           name: string
@@ -273,7 +384,9 @@ export type Database = {
           created_at?: string
           date?: string
           email?: string
+          gift_voucher_number?: string | null
           guests?: number
+          has_gift_voucher?: boolean | null
           id?: string
           message?: string | null
           name?: string
