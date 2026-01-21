@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import { useTranslation } from "react-i18next";
 import chefMaxim1 from "@/assets/chef-maxim-1.jpeg";
 import chefMaxim2 from "@/assets/chef-maxim-2.jpeg";
@@ -13,14 +14,7 @@ const Chef = () => {
     <div className="min-h-screen">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-background to-accent/5">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-center text-foreground mb-4">
-            {t("chefPage.mainTitle")}
-          </h1>
-        </div>
-      </section>
+      <PageHero title={t("chefPage.mainTitle")} />
 
       {/* Block 1: Origines */}
       <section className="py-16 bg-background">
