@@ -15,6 +15,7 @@ export default defineConfig({
   // para no romper enlaces ni posicionamiento.
   build: { format: 'file' },
   trailingSlash: 'never',
-  integrations: [sitemap()],
+  // El back office (/admin) no va en el sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin') })],
   vite: { plugins: [tailwindcss()] },
 });
