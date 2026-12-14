@@ -4,14 +4,14 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { tr, type Lang } from '../i18n';
 type T = { fr: string; es: string; en: string };
-interface Props { lang: Lang; blocs: { titre?: T; image: ImageMetadata; texte: T }[]; numeros?: boolean }
+interface Props { lang: Lang; blocs: { titre?: T; image: ImageMetadata; alt?: T; texte: T }[]; numeros?: boolean }
 const { lang, blocs, numeros = false } = Astro.props;
 ---
 <div class="pb-24 sm:pb-32">
   {blocs.map((b, i) => (
     <section class="mx-auto grid grid-cols-1 max-w-6xl items-center gap-10 px-6 py-12 md:grid-cols-12 md:gap-0 md:py-20">
       <div data-reveal class:list={['md:col-span-5', i % 2 ? 'md:col-start-8' : 'md:col-start-1']}>
-        <Image src={b.image} alt={b.titre ? tr(lang, b.titre) : ''} widths={[480, 800, 1100]} sizes="(min-width: 768px) 40vw, 100vw" class="aspect-[4/5] w-full object-cover object-top" />
+        <Image src={b.image} alt={b.alt ? tr(lang, b.alt) : b.titre ? tr(lang, b.titre) : ''} widths={[480, 800, 1100]} sizes="(min-width: 768px) 40vw, 100vw" class="aspect-[4/5] w-full object-cover object-top" />
       </div>
       <div data-reveal class:list={['md:col-span-6 md:row-start-1', i % 2 ? 'md:col-start-1' : 'md:col-start-7']}>
         {numeros && <p class="font-serif text-6xl text-laiton/60 italic">{String(i + 1).padStart(2, '0')}</p>}

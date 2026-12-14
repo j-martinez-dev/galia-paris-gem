@@ -1,6 +1,7 @@
 # Página "Galia" (/galia). Cada bloque = una imagen + un texto (en fr, es, en).
 # Los bloques se muestran alternando imagen a la izquierda / derecha.
 # Separa párrafos con una línea en blanco.
+# "alt" (opcional): descripción de la foto para Google y lectores de pantalla.
 
 titre:
   fr: Galia c'est la rencontre de deux cultures...
@@ -8,6 +9,10 @@ titre:
   en: Galia is where two cultures meet...
 blocs:
 - image: ../../assets/galia/chef-assis.jpg
+  alt:
+    fr: Le chef Maxim Godigna assis dans la salle du restaurant Galia
+    es: El chef Maxim Godigna sentado en la sala del restaurante Galia
+    en: Chef Maxim Godigna seated in the dining room of Restaurant Galia
   texte:
     fr: |-
       Aux fourneaux de son restaurant depuis septembre 2015, le chef Godigna propose une carte bistronomique qui change toutes les semaines en fonction de son inspiration. Les assiettes de ce jeune et talentueux cuisinier vous invitent à une découverte culinaire caractérisée par une fusion mêlant tradition et exotisme, le tout préparé à base de produits frais et raffinés. Galia c'est la Gaule en Espagnol, les racines de la France et le prénom de sa fille.
@@ -22,6 +27,10 @@ blocs:
 
       To start your journey, a menu filled with homemade aperitifs: the chef's Venezuelan arranged rum, his ponche crema, the Galia Colada or the cane cocktail.
 - image: ../../assets/chef/portrait.jpg
+  alt:
+    fr: Portrait du chef Maxim Godigna
+    es: Retrato del chef Maxim Godigna
+    en: Portrait of chef Maxim Godigna
   texte:
     fr: |-
       Au programme d'un voyage gustatif exceptionnel, vous pourrez déguster les incontournables de cette carte changeante dans laquelle les fruits et les légumes d'Amérique du sud sont à l'honneur. Avec un peu de chance, vous pourrez déguster ses plats signature: le foie gras avec anguille fumée et tamarin, les calamars laqués aux fruits de la passion et son incontournable ceviche à la goyave.

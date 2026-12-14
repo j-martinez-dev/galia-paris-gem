@@ -48,6 +48,7 @@ Los textos fijos de la interfaz (menú, botones, etiquetas de formularios) está
 | `src/content/pages/accueil.yaml` | Textos e imágenes de la página de inicio |
 | `src/content/pages/galia.yaml` | Página "Galia" (bloques imagen + texto) |
 | `src/content/pages/chef.yaml` | Página "Le Chef" (bloques título + imagen + texto) |
+| `src/content/seo.yaml` | Título y descripción que Google muestra de cada página, en los tres idiomas |
 
 ## Recetas
 

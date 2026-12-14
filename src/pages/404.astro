@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { DEFAULT_LANG, url, useT } from '../i18n';
 const t = useT(DEFAULT_LANG);
 ---
-<Base lang={DEFAULT_LANG} title={t('404.title')}>
+<Base lang={DEFAULT_LANG} title={t('404.title')} noindex>
   <PageHero title={t('404.title')} />
   <div class="py-16 text-center"><a href={url(DEFAULT_LANG)} class="btn btn-encre">{t('404.back')}</a></div>
 </Base>
