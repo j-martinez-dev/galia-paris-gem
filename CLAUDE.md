@@ -84,6 +84,22 @@ Los pedidos de cheques regalo van a Formspree (`formulaires.formspree`), que los
 El envío está aislado en `src/scripts/form.ts`; la lógica de fechas y horas en `src/scripts/reservation.ts`
 (lee `horaires.yaml`, no hay fechas escritas en el código).
 
+## Back office (solo lectura)
+
+`/admin` (`src/pages/admin.astro`) muestra las reservas y pedidos de un día (de los dos restaurantes) y los
+correos que Hermes aún no ha procesado. Es el respaldo por si Hermes no responde: **no permite cambiar nada**;
+anular, confirmar o mover se pide a Hermes. Los datos los da `functions/api/admin/dia.ts`, que solo hace SELECT
+en la base D1 `galia`. Solo funciona en Cloudflare Pages.
+
+Configuración (una vez, en Cloudflare):
+1. Pages → proyecto → Settings → Bindings → **D1 database**: nombre `DB`, base de datos `galia`.
+2. Zero Trust → Access → Applications → **Self-hosted**: dominio del proyecto (`<proyecto>.pages.dev`, y más
+   adelante `www.restaurantgalia.com`) con las rutas `admin` y `api/admin/*`; política "Allow" con los emails
+   del equipo (login con código por email).
+3. Pages → Settings → Variables: `ACCESS_TEAM_DOMAIN` (`https://<equipo>.cloudflareaccess.com`) y
+   `ACCESS_AUD` (el "Application Audience (AUD) Tag" de esa aplicación). Sin ellas la función responde 503
+   y no da datos.
+
 ## Comandos
 
 ```bash
@@ -108,7 +124,8 @@ No hay tests; la validación es `npm run build` (incluye `astro check`).
 - `src/components/`, `src/layouts/Base.astro`: cabecera, pie, SEO (hreflang, Open Graph, JSON-LD `Restaurant`
   generado desde `restaurant.yaml` + `horaires.yaml`).
 - `src/styles/global.css`: paleta y tipografías (Cormorant Garamond + Inter).
-- `functions/`: funciones de Cloudflare Pages (no forman parte de la build de Astro).
+- `functions/`: funciones de Cloudflare Pages (no forman parte de la build de Astro): `api/reservas.ts`
+  (formulario de reservas) y `api/admin/dia.ts` (datos del back office).
 
 ## Flujo de trabajo recomendado para agentes
 

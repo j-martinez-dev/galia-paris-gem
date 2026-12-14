@@ -1,0 +1,231 @@
+---
+// Back office de SOLO LECTURA: reservas y pedidos del día, como respaldo si Hermes no responde.
+// Los datos los sirve functions/api/admin/dia.ts. Esta página y esa función están protegidas por
+// Cloudflare Access (ver CLAUDE.md → "Back office"). No hay botones para cambiar nada:
+// anular, confirmar o mover una reserva se pide a Hermes.
+import '../styles/global.css';
+import logo from '../assets/logo.png';
+import { getImage } from 'astro:assets';
+
+const favicon = await getImage({ src: logo, width: 64, format: 'png' });
+const api = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/admin/dia`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Back office · Galia</title>
+    <link rel="icon" type="image/png" href={favicon.src} />
+  </head>
+  <body class="min-h-dvh bg-ivoire">
+    <header class="border-b border-filet bg-encre text-ivoire">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+        <div>
+          <p class="font-serif text-2xl leading-none">Galia · Back office</p>
+          <p class="mt-1 text-xs text-ivoire/60">Solo lectura. Para cambiar algo, pídeselo a Hermes.</p>
+        </div>
+        <div class="flex items-center gap-2 text-sm">
+          <button type="button" data-dia="-1" class="border border-ivoire/30 px-3 py-1.5 hover:border-laiton" aria-label="Día anterior">←</button>
+          <input type="date" id="fecha" class="border border-ivoire/30 bg-transparent px-2 py-1 text-ivoire [color-scheme:dark]" />
+          <button type="button" data-dia="1" class="border border-ivoire/30 px-3 py-1.5 hover:border-laiton" aria-label="Día siguiente">→</button>
+          <button type="button" id="hoy" class="border border-ivoire/30 px-3 py-1.5 hover:border-laiton">Hoy</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-5 py-8" data-api={api}>
+      <p id="estado" class="mb-8 text-sm text-pierre" role="status">Cargando…</p>
+      <div id="contenido" class="space-y-12"></div>
+    </main>
+
+    <script>
+      type Fila = Record<string, unknown>;
+      type Datos = {
+        fecha: string;
+        usuario: string;
+        generado: string;
+        restaurantes: { id: string; nombre: string; tipo: 'sala' | 'para_llevar' }[];
+        reservas: Fila[];
+        pedidos: Fila[];
+        correosPendientes: Fila[];
+      };
+
+      const main = document.querySelector<HTMLElement>('main')!;
+      const API = main.dataset.api!;
+      const $fecha = document.querySelector<HTMLInputElement>('#fecha')!;
+      const $estado = document.querySelector<HTMLElement>('#estado')!;
+      const $contenido = document.querySelector<HTMLElement>('#contenido')!;
+
+      const hoy = () =>
+        new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+
+      /** Crea un elemento con clases y texto (siempre textContent: los datos vienen de formularios públicos). */
+      function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', texto?: unknown, ...hijos: Node[]) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (texto !== undefined && texto !== null && texto !== '') e.textContent = String(texto);
+        e.append(...hijos);
+        return e;
+      }
+
+      const COLOR_ESTADO: Record<string, string> = {
+        pendiente: 'bg-amber-100 text-amber-900',
+        confirmada: 'bg-emerald-100 text-emerald-900',
+        completada: 'bg-stone-200 text-stone-700',
+        no_presentado: 'bg-rose-100 text-rose-900',
+        anulada: 'bg-stone-100 text-stone-500 line-through',
+        recibido: 'bg-amber-100 text-amber-900',
+        en_preparacion: 'bg-sky-100 text-sky-900',
+        listo: 'bg-emerald-100 text-emerald-900',
+        entregado: 'bg-stone-200 text-stone-700',
+        anulado: 'bg-stone-100 text-stone-500 line-through',
+      };
+      const etiqueta = (estado: unknown) =>
+        el('span', `inline-block whitespace-nowrap rounded px-2 py-0.5 text-xs ${COLOR_ESTADO[String(estado)] ?? 'bg-stone-100'}`, String(estado).replace('_', ' '));
+
+      const ANULADOS = ['anulada', 'anulado'];
+      const hora = (s: unknown) => (typeof s === 'string' ? s.slice(-5) : '');
+      const extra = (s: unknown): string => {
+        if (typeof s !== 'string' || !s) return '';
+        try {
+          return Object.entries(JSON.parse(s) as Record<string, string>)
+            .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`)
+            .join(' · ');
+        } catch {
+          return s;
+        }
+      };
+
+      function tabla(cabeceras: string[], filas: Fila[], celdas: (f: Fila) => (Node | string)[]) {
+        const thead = el('thead', '', undefined, el('tr', '', undefined, ...cabeceras.map((c) => el('th', 'bg-papier px-3 py-2 text-left text-[0.7rem] font-medium uppercase tracking-[0.15em] text-pierre', c))));
+        const tbody = el('tbody');
+        for (const f of filas) {
+          const tr = el('tr', `border-t border-filet align-top ${ANULADOS.includes(String(f.estado)) ? 'opacity-50' : ''}`);
+          for (const c of celdas(f)) tr.append(el('td', 'px-3 py-2', undefined, typeof c === 'string' ? document.createTextNode(c) : c));
+          tbody.append(tr);
+        }
+        const t = el('table', 'w-full min-w-[44rem] text-sm', undefined, thead, tbody);
+        return el('div', 'overflow-x-auto border border-filet bg-white/60', undefined, t);
+      }
+
+      const contacto = (f: Fila) =>
+        el('div', '', undefined, ...[f.telefono, f.email].filter(Boolean).map((v) => {
+          const a = el('a', 'block text-laiton-fonce hover:underline', v);
+          a.setAttribute('href', String(v).includes('@') ? `mailto:${v}` : `tel:${String(v).replace(/\s/g, '')}`);
+          return a;
+        }));
+
+      const texto = (...partes: unknown[]) =>
+        el('div', 'max-w-sm whitespace-pre-line text-pierre', partes.filter(Boolean).join('\n'));
+
+      function seccionReservas(r: Datos['restaurantes'][number], filas: Fila[]) {
+        const activas = filas.filter((f) => !ANULADOS.includes(String(f.estado)));
+        const cubiertos = (desde: string, hasta: string) =>
+          activas.filter((f) => String(f.hora) >= desde && String(f.hora) < hasta).reduce((n, f) => n + Number(f.personas), 0);
+        const resumen = `${activas.length} reservas · ${cubiertos('00:00', '17:00')} cubiertos mediodía · ${cubiertos('17:00', '24:00')} cubiertos noche`;
+        const s = el('section', '', undefined,
+          el('h2', 'text-3xl', `${r.nombre}: reservas`),
+          el('p', 'mb-4 mt-1 text-sm text-pierre', resumen));
+        if (!filas.length) s.append(el('p', 'text-sm text-pierre', 'No hay reservas este día.'));
+        else
+          s.append(tabla(['Hora', 'Pers.', 'Nombre', 'Contacto', 'Estado', 'Mensaje y notas', 'N.º'], filas, (f) => [
+            el('strong', 'font-medium', f.hora),
+            String(f.personas),
+            el('div', '', undefined, el('div', 'font-medium', f.nombre), el('div', 'text-xs text-pierre', `${f.tipo === 'grupo' ? 'Grupo · ' : ''}${f.origen}`)),
+            contacto(f),
+            etiqueta(f.estado),
+            texto(f.mensaje, extra(f.extra), f.notas_internas ? `Notas: ${f.notas_internas}` : ''),
+            el('span', 'text-pierre', f.id),
+          ]));
+        return s;
+      }
+
+      function seccionPedidos(r: Datos['restaurantes'][number], filas: Fila[]) {
+        const activos = filas.filter((f) => !ANULADOS.includes(String(f.estado)));
+        const total = activos.reduce((n, f) => n + (Number(f.total_eur) || 0), 0);
+        const s = el('section', '', undefined,
+          el('h2', 'text-3xl', `${r.nombre}: pedidos`),
+          el('p', 'mb-4 mt-1 text-sm text-pierre', `${activos.length} pedidos · ${total.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}`));
+        if (!filas.length) s.append(el('p', 'text-sm text-pierre', 'No hay pedidos este día.'));
+        else
+          s.append(tabla(['Recogida', 'Cliente', 'Contacto', 'Detalle', 'Total', 'Estado', 'N.º'], filas, (f) => [
+            el('strong', 'font-medium', f.recogida_en ? hora(f.recogida_en) : '—'),
+            el('div', '', undefined, el('div', 'font-medium', f.cliente), el('div', 'text-xs text-pierre', f.origen)),
+            contacto(f),
+            texto(f.detalle, f.notas ? `Notas: ${f.notas}` : ''),
+            f.total_eur == null ? '—' : Number(f.total_eur).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }),
+            etiqueta(f.estado),
+            el('span', 'text-pierre', f.id),
+          ]));
+        return s;
+      }
+
+      function seccionCorreos(filas: Fila[]) {
+        const s = el('section', '', undefined,
+          el('h2', 'text-3xl', 'Correos sin procesar'),
+          el('p', 'mb-4 mt-1 text-sm text-pierre', 'Correos de pedidos o reservas que Hermes todavía no ha pasado a la base de datos (todas las fechas).'));
+        s.append(tabla(['Recibido', 'De', 'Asunto'], filas, (f) => [
+          new Date(String(f.recibido_en)).toLocaleString('es-ES', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' }),
+          String(f.remitente ?? ''),
+          String(f.asunto ?? ''),
+        ]));
+        return s;
+      }
+
+      let peticion = 0;
+      async function cargar() {
+        const fecha = $fecha.value || hoy();
+        const n = ++peticion;
+        $estado.textContent = 'Cargando…';
+        try {
+          const res = await fetch(`${API}?fecha=${encodeURIComponent(fecha)}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+          const d = (await res.json().catch(() => ({ error: `Error ${res.status}` }))) as Datos & { error?: string };
+          if (n !== peticion) return;
+          if (!res.ok || d.error) throw new Error(d.error ?? `Error ${res.status}`);
+          const largo = new Date(`${d.fecha}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+          const act = new Date(d.generado).toLocaleTimeString('es-ES', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
+          $estado.textContent = `${largo} · actualizado a las ${act} · ${d.usuario}`;
+          const bloques: Node[] = [];
+          for (const r of d.restaurantes) {
+            const reservas = d.reservas.filter((f) => f.restaurante === r.id);
+            const pedidos = d.pedidos.filter((f) => f.restaurante === r.id);
+            if (r.tipo === 'sala' || reservas.length) bloques.push(seccionReservas(r, reservas));
+            if (r.tipo === 'para_llevar' || pedidos.length) bloques.push(seccionPedidos(r, pedidos));
+          }
+          if (d.correosPendientes.length) bloques.push(seccionCorreos(d.correosPendientes));
+          $contenido.replaceChildren(...bloques);
+        } catch (e) {
+          if (n !== peticion) return;
+          $estado.textContent = `No se pudieron cargar los datos. ${(e as Error).message}`;
+          $estado.className = 'mb-8 text-sm text-rose-800';
+          return;
+        }
+        $estado.className = 'mb-8 text-sm text-pierre';
+      }
+
+      function irA(fecha: string) {
+        $fecha.value = fecha;
+        history.replaceState(null, '', `?fecha=${fecha}`);
+        cargar();
+      }
+
+      $fecha.addEventListener('change', () => $fecha.value && irA($fecha.value));
+      document.querySelector('#hoy')!.addEventListener('click', () => irA(hoy()));
+      document.querySelectorAll<HTMLButtonElement>('[data-dia]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const d = new Date(`${$fecha.value || hoy()}T12:00:00Z`);
+          d.setUTCDate(d.getUTCDate() + Number(b.dataset.dia));
+          irA(d.toISOString().slice(0, 10));
+        }),
+      );
+
+      const inicial = new URLSearchParams(location.search).get('fecha');
+      $fecha.value = inicial && /^\d{4}-\d{2}-\d{2}$/.test(inicial) ? inicial : hoy();
+      cargar();
+      // Se refresca sola cada 2 minutos mientras la pestaña está visible.
+      setInterval(() => document.visibilityState === 'visible' && cargar(), 120_000);
+    </script>
+  </body>
+</html>
