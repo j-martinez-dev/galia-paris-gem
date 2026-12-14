@@ -15,7 +15,7 @@ const creneaux = JSON.stringify(r.groupes.creneaux.map((c) => ({ service: c.serv
 const msgs = { 'data-sending': t('form.sending'), 'data-success': t('form.success'), 'data-error': t('form.error') };
 const card = 'border-t border-filet pt-12';
 ---
-<Base lang={lang} title={t('resa.title')}>
+<Base lang={lang} seo="reservation" title={t('resa.title')}>
   <PageHero eyebrow={r.nom} title={t('resa.title')} subtitle={t('resa.subtitle')} />
 
   <div class="mx-auto grid grid-cols-1 max-w-6xl gap-16 px-6 pb-28 lg:grid-cols-[1fr_17rem] lg:gap-24">

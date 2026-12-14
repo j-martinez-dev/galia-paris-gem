@@ -13,7 +13,7 @@ const { formules } = await single('carte');
 const { distinctions } = await single('distinctions');
 const [intro, ...suite] = tr(lang, p.chef.texte).split(/\n\s*\n/);
 ---
-<Base lang={lang} sombre>
+<Base lang={lang} seo="accueil" sombre>
   <!-- Hero: texto a la izquierda, plato a la derecha -->
   <section class="relative isolate overflow-hidden">
     <div class="mx-auto grid grid-cols-1 min-h-[100svh] max-w-7xl items-end gap-10 px-6 pt-28 pb-16 lg:grid-cols-12 lg:items-center lg:pb-24">
@@ -82,7 +82,7 @@ const [intro, ...suite] = tr(lang, p.chef.texte).split(/\n\s*\n/);
       <ul class="mt-16 flex flex-wrap items-start justify-center gap-x-6 gap-y-12 sm:mt-20">
         {distinctions.map((d) => (
           <li class="group flex w-[calc(50%-0.75rem)] flex-col items-center sm:w-48">
-            {d.logo && <Image src={d.logo} alt="" height={96} class="h-20 w-auto object-contain opacity-80 mix-blend-multiply grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0" />}
+            {d.logo && <Image src={d.logo} alt={tr(lang, d.titre)} height={96} class="h-20 w-auto object-contain opacity-80 mix-blend-multiply grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0" />}
             <h3 class="mt-6 font-sans text-[0.7rem] font-medium uppercase tracking-[0.2em] text-encre">{tr(lang, d.titre)}</h3>
             <p class="mt-2 max-w-[14rem] text-sm text-pierre">{tr(lang, d.texte)}</p>
           </li>

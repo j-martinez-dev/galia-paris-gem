@@ -11,7 +11,7 @@ const t = useT(lang);
 const r = await single('restaurant');
 const c = await single('chequesCadeaux');
 ---
-<Base lang={lang} title={t('gift.title')}>
+<Base lang={lang} seo="chequesCadeaux" title={t('gift.title')}>
   <PageHero eyebrow={r.nom} title={t('gift.title')} subtitle={tr(lang, c.intro)} />
   <div class="mx-auto max-w-6xl px-6 pb-28">
     <p class="text-center text-[0.7rem] uppercase tracking-[0.25em] text-pierre">
@@ -27,7 +27,7 @@ const c = await single('chequesCadeaux');
           {c.bons.map((b) => (
             <label data-reveal class="group flex cursor-pointer flex-col">
               <span class="relative block overflow-hidden">
-                <Image src={b.image} alt="" widths={[480, 900]} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class="aspect-[4/5] w-full object-cover transition duration-[1.2s] ease-[var(--ease-doux)] group-hover:scale-[1.04]" />
+                <Image src={b.image} alt={tr(lang, b.titre)} widths={[480, 900]} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class="aspect-[4/5] w-full object-cover transition duration-[1.2s] ease-[var(--ease-doux)] group-hover:scale-[1.04]" />
                 <span class="absolute inset-0 ring-2 ring-inset ring-transparent transition group-has-[:checked]:ring-laiton"></span>
               </span>
               <span class="mt-6 flex items-baseline justify-between gap-4 border-b border-filet pb-4">

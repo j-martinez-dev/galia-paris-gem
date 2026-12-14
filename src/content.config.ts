@@ -111,6 +111,13 @@ const chequesCadeaux = defineCollection({
     }),
 });
 
+/** Título y descripción para Google de cada página (seo.yaml). */
+const seoPage = z.object({ titre: t, description: t });
+const seo = defineCollection({
+  loader: single('seo.yaml'),
+  schema: z.object({ accueil: seoPage, galia: seoPage, chef: seoPage, gallery: seoPage, reservation: seoPage, chequesCadeaux: seoPage }),
+});
+
 const page = (file: string) => single(file, './src/content/pages');
 
 const accueil = defineCollection({
@@ -125,11 +132,11 @@ const accueil = defineCollection({
 });
 const galia = defineCollection({
   loader: page('galia.yaml'),
-  schema: ({ image }) => z.object({ titre: t, blocs: z.array(z.object({ titre: t.optional(), image: image(), texte: t })).min(1) }),
+  schema: ({ image }) => z.object({ titre: t, blocs: z.array(z.object({ titre: t.optional(), image: image(), alt: t.optional(), texte: t })).min(1) }),
 });
 const chef = defineCollection({
   loader: page('chef.yaml'),
   schema: ({ image }) => z.object({ titre: t, blocs: z.array(z.object({ titre: t.optional(), image: image(), texte: t })).min(1) }),
 });
 
-export const collections = { restaurant, horaires, carte, distinctions, galerie, chequesCadeaux, accueil, galia, chef };
+export const collections = { restaurant, horaires, carte, distinctions, galerie, chequesCadeaux, accueil, galia, chef, seo };

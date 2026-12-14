@@ -1,0 +1,65 @@
+# Lo que Google muestra en sus resultados para cada página: el título (la línea azul)
+# y la descripción (el texto de debajo), en los tres idiomas.
+# - titre: 50-60 caracteres como máximo; incluye "Restaurant Galia" y "Paris" si cabe.
+# - description: 120-160 caracteres; una frase que invite a hacer clic.
+# Las claves (accueil, galia, chef...) corresponden a las páginas de la web.
+
+accueil:
+  titre:
+    fr: Restaurant Galia · Cuisine fusion franco-sud-américaine, Paris 14
+    es: Restaurant Galia · Cocina fusión franco-sudamericana, París 14
+    en: Restaurant Galia · French-South American fusion, Paris 14
+  description:
+    fr: Le chef Maxim Godigna marie la cuisine française et les saveurs d'Amérique du Sud, rue Didot dans le 14ᵉ. Menu midi, carte de saison, réservation en ligne.
+    es: El chef Maxim Godigna une la cocina francesa y los sabores de Sudamérica en la rue Didot, París 14. Menú del día, carta de temporada y reserva online.
+    en: Chef Maxim Godigna blends French cooking with South American flavours on rue Didot, Paris 14th. Lunch menu, seasonal à la carte and online booking.
+
+galia:
+  titre:
+    fr: Le restaurant · Galia, bistronomie fusion à Paris 14
+    es: El restaurante · Galia, bistronomía fusión en París 14
+    en: The restaurant · Galia, fusion bistronomy in Paris 14
+  description:
+    fr: Galia, c'est la rencontre de la France et de l'Amérique du Sud. Une carte bistronomique qui change chaque semaine et des apéritifs faits maison.
+    es: Galia es el encuentro de Francia y Sudamérica. Una carta bistronómica que cambia cada semana y aperitivos caseros.
+    en: Galia is where France meets South America. A bistronomic menu that changes every week and homemade aperitifs.
+
+chef:
+  titre:
+    fr: Le chef Maxim Godigna · Restaurant Galia, Paris 14
+    es: El chef Maxim Godigna · Restaurant Galia, París 14
+    en: Chef Maxim Godigna · Restaurant Galia, Paris 14
+  description:
+    fr: Découvrez le parcours du chef Maxim Godigna, qui a grandi au Venezuela, et sa cuisine fusion entre tradition française et produits d'Amérique du Sud.
+    es: Conoce la trayectoria del chef Maxim Godigna, que creció en Venezuela, y su cocina fusión entre la tradición francesa y los productos de Sudamérica.
+    en: Discover the story of chef Maxim Godigna, who grew up in Venezuela, and his fusion cooking between French tradition and South American produce.
+
+gallery:
+  titre:
+    fr: Galerie photos · Restaurant Galia, Paris 14
+    es: Galería de fotos · Restaurant Galia, París 14
+    en: Photo gallery · Restaurant Galia, Paris 14
+  description:
+    fr: Les plats, la salle et la terrasse du restaurant Galia, 123 rue Didot à Paris 14ᵉ, en images.
+    es: Los platos, la sala y la terraza del restaurante Galia, 123 rue Didot en París 14, en imágenes.
+    en: Dishes, dining room and terrace of Restaurant Galia, 123 rue Didot in Paris 14th, in pictures.
+
+reservation:
+  titre:
+    fr: Réserver une table · Restaurant Galia, Paris 14
+    es: Reservar mesa · Restaurant Galia, París 14
+    en: Book a table · Restaurant Galia, Paris 14
+  description:
+    fr: Réservez votre table en ligne au restaurant Galia (Paris 14ᵉ), pour le déjeuner ou le dîner. Groupes, anniversaires et repas d'entreprise bienvenus.
+    es: Reserva tu mesa online en el restaurante Galia (París 14), para comer o cenar. Grupos, cumpleaños y comidas de empresa bienvenidos.
+    en: Book your table online at Restaurant Galia (Paris 14th), for lunch or dinner. Groups, birthdays and business meals welcome.
+
+chequesCadeaux:
+  titre:
+    fr: Chèques cadeaux · Restaurant Galia, Paris 14
+    es: Bonos regalo · Restaurant Galia, París 14
+    en: Gift vouchers · Restaurant Galia, Paris 14
+  description:
+    fr: "Offrez un repas au restaurant Galia à Paris 14ᵉ. Chèques cadeaux pour une ou deux personnes : menu à la carte ou menu dégustation."
+    es: "Regala una comida en el restaurante Galia en París 14. Bonos regalo para una o dos personas: menú a la carta o menú degustación."
+    en: "Give a meal at Restaurant Galia in Paris 14th. Gift vouchers for one or two: à la carte or tasting menu."

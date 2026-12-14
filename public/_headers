@@ -1,0 +1,8 @@
+# Cabeceras de Cloudflare Pages.
+# La copia en *.pages.dev (y sus versiones de prueba) no debe aparecer en Google:
+# solo se indexa el dominio oficial www.restaurantgalia.com.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

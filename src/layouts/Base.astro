@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { single } from '../lib/data';
+import { single, fermeturesAVenir } from '../lib/data';
 import { LANGS, DEFAULT_LANG, url, stripLang, tr, type Lang } from '../i18n';
 import logo from '../assets/logo.png';
 import ogImage from '../assets/accueil/terrasse.jpg';
@@ -14,18 +14,27 @@ interface Props {
   description?: string;
   /** Ambiente oscuro (inicio): fondo nuit y cabecera clara sobre oscuro. */
   sombre?: boolean;
+  /** Página con título y descripción propios en src/content/seo.yaml. */
+  seo?: 'accueil' | 'galia' | 'chef' | 'gallery' | 'reservation' | 'chequesCadeaux';
+  /** Página que Google no debe indexar (p. ej. la 404). */
+  noindex?: boolean;
 }
-const { lang, title, description, sombre = false } = Astro.props;
+const { lang, title, description, sombre = false, seo: seoKey, noindex = false } = Astro.props;
 const r = await single('restaurant');
 const h = await single('horaires');
+const c = await single('carte');
+const seo = seoKey ? (await single('seo'))[seoKey] : undefined;
 const base = `${r.nom} ${tr(lang, r.sousTitre)}`;
-const fullTitle = title ? `${title} · ${base}` : `Restaurant ${base} · Paris 14`;
-const desc = description ?? tr(lang, r.description);
+const fullTitle = seo ? tr(lang, seo.titre) : title ? `${title} · ${base}` : `Restaurant ${base} · Paris 14`;
+const desc = seo ? tr(lang, seo.description) : (description ?? tr(lang, r.description));
 const path = stripLang(Astro.url.pathname);
 const abs = (l: Lang) => new URL(url(l, path), Astro.site).href;
 const favicon = await getImage({ src: logo, width: 64, format: 'png' });
 const og = await getImage({ src: ogImage, width: 1200, format: 'jpeg' });
 
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const prixCarte = c.formules.map((f) => f.prix);
+const OG_LOCALE = { fr: 'fr_FR', es: 'es_ES', en: 'en_GB' } as const;
 const EN_DAYS = { lundi: 'Monday', mardi: 'Tuesday', mercredi: 'Wednesday', jeudi: 'Thursday', vendredi: 'Friday', samedi: 'Saturday', dimanche: 'Sunday' } as const;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -36,7 +45,10 @@ const jsonLd = {
   telephone: r.telephone.replace(/\s/g, ''),
   email: r.email,
   servesCuisine: ['French', 'South American', 'Fusion'],
-  acceptsReservations: true,
+  acceptsReservations: new URL(url(DEFAULT_LANG, '/reservation'), Astro.site).href,
+  hasMenu: new URL(`${url(DEFAULT_LANG)}#menu`, Astro.site).href,
+  priceRange: `${Math.min(...prixCarte)}–${Math.max(...prixCarte)} €`,
+  hasMap: r.adresse.carte,
   address: { '@type': 'PostalAddress', streetAddress: r.adresse.rue, postalCode: r.adresse.codePostal, addressLocality: r.adresse.ville, addressCountry: 'FR' },
   sameAs: r.reseaux.map((s) => s.url),
   founder: { '@type': 'Person', name: r.chef },
@@ -46,6 +58,10 @@ const jsonLd = {
     opens: s.ouverture,
     closes: s.fermeture,
   })),
+  // Cierres excepcionales de todo el día (vacaciones, festivos): abre y cierra a las 00:00 = cerrado.
+  specialOpeningHoursSpecification: fermeturesAVenir(h)
+    .filter((f) => !f.services?.length)
+    .map((f) => ({ '@type': 'OpeningHoursSpecification', validFrom: iso(f.du), validThrough: iso(f.au), opens: '00:00', closes: '00:00' })),
 };
 ---
 <!doctype html>
@@ -55,19 +71,21 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
-    {!Astro.site?.href.includes('restaurantgalia.com') && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={abs(lang)} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}
-    <link rel="alternate" hreflang="x-default" href={abs(DEFAULT_LANG)} />
+    {!Astro.site?.href.includes('restaurantgalia.com') ? <meta name="robots" content="noindex, nofollow" /> : noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={abs(lang)} />}
+    {!noindex && LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={abs(DEFAULT_LANG)} />}
     <link rel="icon" type="image/png" href={favicon.src} />
     <meta name="theme-color" content={sombre ? '#15120f' : '#f7f3ec'} />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <meta property="og:type" content="restaurant" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
-    <meta property="og:url" content={abs(lang)} />
+    {!noindex && <meta property="og:url" content={abs(lang)} />}
     <meta property="og:image" content={new URL(og.src, Astro.site).href} />
-    <meta property="og:locale" content={{ fr: 'fr_FR', es: 'es_ES', en: 'en_GB' }[lang]} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+    <meta property="og:site_name" content={`Restaurant ${r.nom}`} />
     <meta name="twitter:card" content="summary_large_image" />
     {r.googleSiteVerification && <meta name="google-site-verification" content={r.googleSiteVerification} />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
