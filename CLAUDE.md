@@ -91,14 +91,17 @@ correos que Hermes aún no ha procesado. Es el respaldo por si Hermes no respond
 anular, confirmar o mover se pide a Hermes. Los datos los da `functions/api/admin/dia.ts`, que solo hace SELECT
 en la base D1 `galia`. Solo funciona en Cloudflare Pages.
 
-Configuración (una vez, en Cloudflare):
-1. Pages → proyecto → Settings → Bindings → **D1 database**: nombre `DB`, base de datos `galia`.
-2. Zero Trust → Access → Applications → **Self-hosted**: dominio del proyecto (`<proyecto>.pages.dev`, y más
-   adelante `www.restaurantgalia.com`) con las rutas `admin` y `api/admin/*`; política "Allow" con los emails
-   del equipo (login con código por email).
-3. Pages → Settings → Variables: `ACCESS_TEAM_DOMAIN` (`https://<equipo>.cloudflareaccess.com`) y
-   `ACCESS_AUD` (el "Application Audience (AUD) Tag" de esa aplicación). Sin ellas la función responde 503
-   y no da datos.
+**Login con usuario y contraseña** (`functions/api/admin/sesion.ts` y `functions/_lib/sesion.ts`):
+- Los usuarios están en el secreto `ADMIN_USUARIOS` de Pages (Settings → Variables and secrets, tipo *Secret*),
+  una línea por persona: `usuario:pbkdf2$100000$<sal>$<hash>`. Nunca se guardan contraseñas en claro.
+- La línea se genera en `/admin-usuario.html`: la contraseña se cifra en el navegador y no se envía a ningún sitio.
+- Para añadir, cambiar o quitar a alguien, edita `ADMIN_USUARIOS` y vuelve a desplegar. Al cambiar el secreto
+  se cierran todas las sesiones abiertas.
+- La sesión es una cookie firmada (HttpOnly, Secure, SameSite=Strict) que dura 12 horas.
+
+Configuración (una vez, en Cloudflare Pages → Settings):
+1. Bindings → **D1 database**: nombre `DB`, base de datos `galia`.
+2. Variables and secrets → secreto **`ADMIN_USUARIOS`**. Sin él, el back office responde 503 y no da datos.
 
 ## Comandos
 
