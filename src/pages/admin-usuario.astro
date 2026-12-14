@@ -1,0 +1,66 @@
+---
+// Generador de usuarios del back office. Todo se calcula en el navegador: la contraseña
+// no se envía a ningún sitio. Da una línea "usuario:hash" para el secreto ADMIN_USUARIOS
+// de Cloudflare Pages (ver CLAUDE.md → "Back office").
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Crear usuario · Back office Galia</title>
+  </head>
+  <body class="min-h-dvh bg-ivoire">
+    <main class="mx-auto max-w-xl px-5 py-12">
+      <h1 class="text-4xl">Crear usuario del back office</h1>
+      <p class="mt-3 text-sm text-pierre">
+        La contraseña se cifra aquí mismo, en tu navegador, y no se envía a ningún sitio. Copia la línea que sale
+        y pégala en Cloudflare: Workers &amp; Pages → galia-paris-gem → Settings → Variables and secrets →
+        <strong>ADMIN_USUARIOS</strong> (tipo Secret). Una línea por persona. Después, vuelve a desplegar.
+      </p>
+      <form id="f" class="mt-10 space-y-6">
+        <label class="label">Usuario<input name="usuario" required pattern="[A-Za-z0-9._\-]{2,40}" autocapitalize="none" autocomplete="off" class="field" /></label>
+        <label class="label">Contraseña (mínimo 10 caracteres)<input name="clave" type="password" required minlength="10" autocomplete="new-password" class="field" /></label>
+        <label class="label">Repite la contraseña<input name="repite" type="password" required minlength="10" autocomplete="new-password" class="field" /></label>
+        <p id="error" class="text-sm text-rose-800" role="alert"></p>
+        <button class="btn btn-encre">Generar línea</button>
+      </form>
+      <div id="resultado" hidden class="mt-10">
+        <p class="label">Línea para ADMIN_USUARIOS</p>
+        <textarea id="linea" readonly rows="3" class="mt-2 w-full border border-filet bg-white p-3 font-mono text-xs"></textarea>
+        <button type="button" id="copiar" class="btn btn-ligne mt-3">Copiar</button>
+      </div>
+    </main>
+    <script>
+      const f = document.querySelector<HTMLFormElement>('#f')!;
+      const $error = document.querySelector<HTMLElement>('#error')!;
+      const $linea = document.querySelector<HTMLTextAreaElement>('#linea')!;
+      const b64 = (b: ArrayBuffer | Uint8Array) => btoa(String.fromCharCode(...new Uint8Array(b)));
+
+      f.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const d = new FormData(f);
+        const usuario = String(d.get('usuario')).trim().toLowerCase();
+        const clave = String(d.get('clave'));
+        if (clave !== String(d.get('repite'))) {
+          $error.textContent = 'Las contraseñas no coinciden.';
+          return;
+        }
+        $error.textContent = '';
+        const sal = crypto.getRandomValues(new Uint8Array(16));
+        const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveBits']);
+        const hash = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: 100_000 }, k, 256);
+        $linea.value = `${usuario}:pbkdf2$100000$${b64(sal)}$${b64(hash)}`;
+        document.querySelector<HTMLElement>('#resultado')!.hidden = false;
+        f.reset();
+      });
+
+      document.querySelector('#copiar')!.addEventListener('click', () => {
+        $linea.select();
+        navigator.clipboard?.writeText($linea.value);
+      });
+    </script>
+  </body>
+</html>

@@ -1,14 +1,15 @@
 ---
 // Back office de SOLO LECTURA: reservas y pedidos del día, como respaldo si Hermes no responde.
-// Los datos los sirve functions/api/admin/dia.ts. Esta página y esa función están protegidas por
-// Cloudflare Access (ver CLAUDE.md → "Back office"). No hay botones para cambiar nada:
+// Los datos los sirve functions/api/admin/dia.ts y exige sesión con usuario y contraseña
+// (functions/api/admin/sesion.ts; ver CLAUDE.md → "Back office"). No hay botones para cambiar nada:
 // anular, confirmar o mover una reserva se pide a Hermes.
 import '../styles/global.css';
 import logo from '../assets/logo.png';
 import { getImage } from 'astro:assets';
 
 const favicon = await getImage({ src: logo, width: 64, format: 'png' });
-const api = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/admin/dia`;
+const raiz = import.meta.env.BASE_URL.replace(/\/$/, '');
+const api = `${raiz}/api/admin`;
 ---
 <!doctype html>
 <html lang="es">
@@ -26,16 +27,24 @@ const api = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/admin/dia`;
           <p class="font-serif text-2xl leading-none">Galia · Back office</p>
           <p class="mt-1 text-xs text-ivoire/60">Solo lectura. Para cambiar algo, pídeselo a Hermes.</p>
         </div>
-        <div class="flex items-center gap-2 text-sm">
+        <div id="controles" hidden class="flex flex-wrap items-center gap-2 text-sm">
           <button type="button" data-dia="-1" class="border border-ivoire/30 px-3 py-1.5 hover:border-laiton" aria-label="Día anterior">←</button>
           <input type="date" id="fecha" class="border border-ivoire/30 bg-transparent px-2 py-1 text-ivoire [color-scheme:dark]" />
           <button type="button" data-dia="1" class="border border-ivoire/30 px-3 py-1.5 hover:border-laiton" aria-label="Día siguiente">→</button>
           <button type="button" id="hoy" class="border border-ivoire/30 px-3 py-1.5 hover:border-laiton">Hoy</button>
+          <button type="button" id="salir" class="ml-2 px-2 py-1.5 text-ivoire/70 underline-offset-4 hover:text-laiton hover:underline">Salir</button>
         </div>
       </div>
     </header>
 
     <main class="mx-auto max-w-6xl px-5 py-8" data-api={api}>
+      <form id="login" hidden class="mx-auto mt-10 max-w-sm space-y-6 border border-filet bg-white/60 p-8">
+        <h1 class="text-3xl">Iniciar sesión</h1>
+        <label class="label">Usuario<input name="usuario" autocomplete="username" required maxlength="100" autocapitalize="none" class="field" /></label>
+        <label class="label">Contraseña<input name="clave" type="password" autocomplete="current-password" required maxlength="200" class="field" /></label>
+        <p id="login-error" class="text-sm text-rose-800" role="alert"></p>
+        <button type="submit" class="btn btn-encre w-full">Entrar</button>
+      </form>
       <p id="estado" class="mb-8 text-sm text-pierre" role="status">Cargando…</p>
       <div id="contenido" class="space-y-12"></div>
     </main>
@@ -57,6 +66,51 @@ const api = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/admin/dia`;
       const $fecha = document.querySelector<HTMLInputElement>('#fecha')!;
       const $estado = document.querySelector<HTMLElement>('#estado')!;
       const $contenido = document.querySelector<HTMLElement>('#contenido')!;
+      const $login = document.querySelector<HTMLFormElement>('#login')!;
+      const $loginError = document.querySelector<HTMLElement>('#login-error')!;
+      const $controles = document.querySelector<HTMLElement>('#controles')!;
+
+      /** Sin sesión: muestra el formulario de login y oculta los datos. */
+      function pedirLogin(mensaje = '') {
+        $login.hidden = false;
+        $controles.hidden = true;
+        $estado.hidden = true;
+        $contenido.replaceChildren();
+        $loginError.textContent = mensaje;
+        $login.querySelector<HTMLInputElement>('[name=usuario]')!.focus();
+      }
+
+      $login.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const datos = Object.fromEntries(new FormData($login));
+        const boton = $login.querySelector('button')!;
+        boton.disabled = true;
+        $loginError.textContent = '';
+        try {
+          const res = await fetch(`${API}/sesion`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(datos),
+          });
+          const d = (await res.json().catch(() => ({}))) as { error?: string };
+          if (!res.ok) throw new Error(d.error ?? `Error ${res.status}`);
+          $login.reset();
+          $login.hidden = true;
+          $controles.hidden = false;
+          $estado.hidden = false;
+          cargar();
+        } catch (e) {
+          $loginError.textContent = (e as Error).message;
+        } finally {
+          boton.disabled = false;
+        }
+      });
+
+      document.querySelector('#salir')!.addEventListener('click', async () => {
+        await fetch(`${API}/sesion`, { method: 'DELETE', credentials: 'same-origin' }).catch(() => {});
+        pedirLogin();
+      });
 
       const hoy = () =>
         new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -180,9 +234,11 @@ const api = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/admin/dia`;
         const n = ++peticion;
         $estado.textContent = 'Cargando…';
         try {
-          const res = await fetch(`${API}?fecha=${encodeURIComponent(fecha)}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+          const res = await fetch(`${API}/dia?fecha=${encodeURIComponent(fecha)}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
           const d = (await res.json().catch(() => ({ error: `Error ${res.status}` }))) as Datos & { error?: string };
           if (n !== peticion) return;
+          if (res.status === 401) return pedirLogin();
+          $controles.hidden = false;
           if (!res.ok || d.error) throw new Error(d.error ?? `Error ${res.status}`);
           const largo = new Date(`${d.fecha}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
           const act = new Date(d.generado).toLocaleTimeString('es-ES', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
@@ -225,7 +281,7 @@ const api = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/admin/dia`;
       $fecha.value = inicial && /^\d{4}-\d{2}-\d{2}$/.test(inicial) ? inicial : hoy();
       cargar();
       // Se refresca sola cada 2 minutos mientras la pestaña está visible.
-      setInterval(() => document.visibilityState === 'visible' && cargar(), 120_000);
+      setInterval(() => document.visibilityState === 'visible' && $login.hidden && cargar(), 120_000);
     </script>
   </body>
 </html>
