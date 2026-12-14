@@ -1,0 +1,43 @@
+# Compila la web y publica la versión de pruebas en GitHub Pages
+# (https://j-martinez-dev.github.io/galia-paris-gem/, con noindex y sin dominio propio).
+# - En cada pull request: solo compila (valida el contenido de src/content/).
+# - En cada push a main: compila y publica.
+# Requisito (una vez): Settings → Pages → Source = "GitHub Actions".
+# La web definitiva irá en Cloudflare Pages, que compila el repo por su cuenta (npm run build, salida dist/).
+name: Build & deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: withastro/action@v6
+        with:
+          node-version: 22
+          build-cmd: npm run build:preview
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
