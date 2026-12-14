@@ -47,4 +47,8 @@ note:
 #     au: 2026-12-31
 #     motif: { fr: Réveillon, es: Nochevieja, en: New Year's Eve }
 #     services: [soir]
-fermetures: []
+fermetures:
+  - du: 2026-12-31
+    au: 2026-12-31
+    motif: { fr: Réveillon, es: Nochevieja, en: New Year's Eve }
+    services: [soir]
