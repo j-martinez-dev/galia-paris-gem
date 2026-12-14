@@ -1,0 +1,29 @@
+# Los PR que abre Hermes (ramas hermes/*) solo pueden tocar el contenido:
+# src/content/ (textos, horarios, carta…) y src/assets/ (fotos).
+# La validación del contenido (npm run build) ya la hace "Build & deploy".
+# Márcalo como "required status check" en la protección de la rama main.
+name: Solo contenido
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    if: startsWith(github.head_ref, 'hermes/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Archivos permitidos
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > cambiados.txt
+          echo "Archivos cambiados:"; cat cambiados.txt
+          if grep -v -E '^src/(content|assets)/' cambiados.txt; then
+            echo "::error::Este PR de Hermes toca archivos fuera de src/content/ y src/assets/."
+            exit 1
+          fi
